@@ -49,15 +49,12 @@
     <!-- Main Wrapper -->
     <div class="main-wrapper">
 
-      <!-- Sticky Topbar: Focused Student Controls + Teacher Switch -->
+      <!-- Sticky Topbar: Single-row, uncluttered controls -->
       <header class="topbar">
         <div class="topbar-row">
 
-          <!-- Proficiency Stages (Stufe 1-4; "Alle Stufen" only visible in Teacher Mode) -->
+          <!-- 4 Proficiency Stages -->
           <div class="level-selector" role="group" aria-label="Niveaustufe wählen">
-            <button type="button" class="level-btn teacher-only-inline" data-level="all">
-              Alle Stufen
-            </button>
             <button type="button" class="level-btn active" data-level="1">
               <span class="level-dot"></span> Stufe 1: Basis
             </button>
@@ -72,35 +69,18 @@
             </button>
           </div>
 
-          <!-- Right Actions: Worksheet button is teacher-only; Lehrermodus toggle is subtle -->
+          <!-- Direct Classroom & Export Utilities (No cluttered mode switch) -->
           <div class="topbar-controls">
-            <button type="button" class="btn teacher-only-inline" id="btn-open-worksheet-modal" title="Arbeitsblatt- & PDF-Generator öffnen">
-              Arbeitsblatt / PDF (<span id="worksheet-cart-count">0</span>)
+            <button type="button" class="btn btn-sm presentation-only-inline" id="btn-toggle-all-solutions" title="Musterlösungen an der Tafel ein- oder ausblenden">
+              Lösungen einblenden
             </button>
 
-            <button type="button" class="btn btn-teacher-toggle" id="btn-toggle-teacher" title="Ansicht für Lehrkräfte umschalten">
-              Lehrermodus
+            <button type="button" class="btn btn-sm" id="btn-toggle-presentation" title="Große Schrift und volle Breite für Beamer oder Smartboard">
+              Tafelansicht
             </button>
-          </div>
-        </div>
 
-        <!-- Collapsible Teacher Sub-Toolbar (strictly hidden in Student View) -->
-        <div class="teacher-toolbar" id="teacher-toolbar">
-          <div class="teacher-toolbar-group">
-            <span class="teacher-label">Bildungsgang (MWS):</span>
-            <button type="button" class="track-pill active" data-track="all">Alle</button>
-            <button type="button" class="track-pill" data-track="VABO" title="Vorqualifizierungsjahr Arbeit/Beruf">VABO</button>
-            <button type="button" class="track-pill" data-track="AVDual" title="Ausbildungsvorbereitung Dual (Hauptschulabschluss)">AVDual</button>
-            <button type="button" class="track-pill" data-track="2BFS" title="Zweijährige Berufsfachschule (Pflege / Hauswirtschaft – Mittlere Reife)">2BFS</button>
-            <button type="button" class="track-pill" data-track="BG" title="Berufliches Gymnasium (EG, BTG, SG – Abitur)">BG (EG / BTG / SG)</button>
-          </div>
-
-          <div class="teacher-toolbar-group">
-            <button type="button" class="btn btn-sm" id="btn-toggle-presentation" title="Große Schrift für Beamer und Smartboard">
-              Tafelmodus
-            </button>
-            <button type="button" class="btn btn-sm" id="btn-toggle-all-solutions" title="Musterlösungen aller angezeigten Aufgaben einblenden">
-              Alle Lösungen
+            <button type="button" class="btn btn-sm" id="btn-open-worksheet-modal" title="Aktuelles Thema als DIN-A4-Arbeitsblatt drucken oder für Word/Moodle kopieren">
+              Arbeitsblatt / Export
             </button>
           </div>
         </div>
@@ -114,14 +94,14 @@
     </div>
   </div>
 
-  <!-- Worksheet / PDF Generator Modal (Teacher Tool) -->
+  <!-- Worksheet / Export Modal (Always exports the currently active topic & level) -->
   <div class="modal-backdrop" id="worksheet-modal" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <h2 id="ws-modal-title" style="font-size: 1.2rem; font-weight: 700;">Arbeitsblatt- & PDF-Generator</h2>
-          <p style="font-size: 0.85rem; color: var(--text-secondary);">
-            Kopfbogen anpassen und ausgewähltes Material als Schülerarbeitsblatt (optional mit Lösungsblatt) drucken.
+          <h2 id="ws-modal-title" style="font-size: 1.15rem; font-weight: 700;">Arbeitsblatt & Material-Export</h2>
+          <p style="font-size: 0.84rem; color: var(--text-secondary);">
+            Drucke das aktuelle Thema als DIN-A4-Arbeitsblatt (optional mit Lösungsblatt) oder kopiere den Inhalt für Word und Moodle.
           </p>
         </div>
         <button type="button" class="btn btn-sm" id="btn-close-ws-modal">Schließen</button>
@@ -131,28 +111,45 @@
         <div class="card" style="background: var(--bg-surface-alt); margin-bottom: 1.2rem; padding: 1rem;">
           <div class="grid-3" style="margin-bottom: 0.85rem;">
             <div>
-              <label for="ws-input-school" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Schule</label>
-              <input type="text" id="ws-input-school" class="exercise-input" style="width:100%;" value="Mathilde-Weber-Schule">
+              <label for="ws-select-module" style="display:block; font-size:0.76rem; font-weight:700; margin-bottom:0.25rem;">Thema / Modul</label>
+              <select id="ws-select-module" class="exercise-select" style="width:100%;">
+                <option value="wortarten">Wortarten</option>
+                <option value="satzglieder">Satzglieder</option>
+                <option value="flexionen">Flexionen</option>
+                <option value="feldermodell">Topologisches Feldermodell</option>
+                <option value="satzbau">Satzbau & Komma</option>
+                <option value="wortbildung">Prä- & Suffixe</option>
+                <option value="bildungssprache">Bildungssprache</option>
+                <option value="konnektoren">Konnektoren</option>
+                <option value="operatoren">Operatoren & Lesen</option>
+                <option value="aufsatztrainer">Aufsatztrainer (Aktuelle Textart)</option>
+              </select>
             </div>
             <div>
-              <label for="ws-input-track" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Bildungsgang / Klasse</label>
+              <label for="ws-select-level" style="display:block; font-size:0.76rem; font-weight:700; margin-bottom:0.25rem;">Niveaustufe</label>
+              <select id="ws-select-level" class="exercise-select" style="width:100%;">
+                <option value="1">Stufe 1: Basis</option>
+                <option value="2">Stufe 2: Aufbau</option>
+                <option value="3">Stufe 3: Vertiefung</option>
+                <option value="4">Stufe 4: Experte</option>
+                <option value="all">Alle 4 Stufen zusammen</option>
+              </select>
+            </div>
+            <div>
+              <label for="ws-input-track" style="display:block; font-size:0.76rem; font-weight:700; margin-bottom:0.25rem;">Klasse / Bildungsgang (Kopfbogen)</label>
               <input type="text" id="ws-input-track" class="exercise-input" style="width:100%;" value="Deutsch">
-            </div>
-            <div>
-              <label for="ws-input-title" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Titel des Arbeitsblatts</label>
-              <input type="text" id="ws-input-title" class="exercise-input" style="width:100%;" value="Arbeitsblatt: Grammatik & Sprachbildung">
             </div>
           </div>
 
-          <div style="display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.88rem; font-weight: 500;">
+          <div style="display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.86rem; font-weight: 500;">
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
-              <input type="checkbox" id="ws-cb-theory" checked> Erklärungen & Tabellen
+              <input type="checkbox" id="ws-cb-theory" checked> Erklärung & Übersichtstabelle
             </label>
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
-              <input type="checkbox" id="ws-cb-exercises" checked> Übungsaufgaben
+              <input type="checkbox" id="ws-cb-exercises" checked> Übungsaufgaben (mit Schreiblinien)
             </label>
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
-              <input type="checkbox" id="ws-cb-hints" checked> Tipps & Proben auf Schülerblatt
+              <input type="checkbox" id="ws-cb-hints" checked> Tipps & Proben einblenden
             </label>
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer; font-weight: 700;">
               <input type="checkbox" id="ws-cb-solutions" checked> Separates Lösungsblatt anhängen
@@ -160,18 +157,15 @@
           </div>
         </div>
 
-        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem;">
-          Druckvorschau (DIN A4):
+        <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem;">
+          Vorschau (DIN A4):
         </div>
         <div id="ws-preview-area" style="border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 1.5rem; background: #ffffff;">
           <!-- Populated by js/teacher.js -->
         </div>
       </div>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-sm" id="btn-ws-clear-cart">
-          Auswahl leeren
-        </button>
+      <div class="modal-footer" style="justify-content: flex-end;">
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button type="button" class="btn" id="btn-ws-copy-all">
             Als Text / Markdown kopieren

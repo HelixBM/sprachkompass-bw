@@ -4,21 +4,18 @@
    ========================================================================== */
 
 window.SK_APP = (function () {
-  const STORAGE_KEY = "sprachkompass_bw_state_v2";
+  const STORAGE_KEY = "sprachkompass_mws_state_v3";
 
   const state = {
     currentModule: "dashboard",
     currentTab: "all",        // "all" | "theory" | "exercises" | "labor"
-    selectedLevel: "1",       // "1" | "2" | "3" | "4" (or "all" in teacher mode)
-    selectedTrack: "all",     // "all" | "VABO" | "AVDual" | "2BFS" | "BG"
+    selectedLevel: "1",       // "1" | "2" | "3" | "4"
     selectedGenreId: null,    // Active genre in Aufsatztrainer
-    showAllGenres: false,     // Toggle in Aufsatztrainer to show all 9 genres regardless of level
-    teacherMode: false,
-    presentationMode: false,
-    showAllSolutions: false,
+    showAllGenres: false,     // Toggle in Aufsatztrainer to show all genres across levels
+    presentationMode: false,  // Tafelansicht (große Schrift, volle Breite)
+    showAllSolutions: false,  // Lösungen in der Tafelansicht einblenden
     solvedExercises: {},      // { [exId]: true }
-    checkedChecklists: {},    // { [checkId]: true }
-    worksheetCart: []         // Array of { type: 'theory'|'genre'|'exercise', id, moduleId }
+    checkedChecklists: {}     // { [checkId]: true }
   };
 
   /* ------------------------------------------------------------------------
@@ -32,16 +29,8 @@ window.SK_APP = (function () {
         if (parsed && typeof parsed === "object") {
           state.solvedExercises = parsed.solvedExercises || {};
           state.checkedChecklists = parsed.checkedChecklists || {};
-          state.worksheetCart = Array.isArray(parsed.worksheetCart) ? parsed.worksheetCart : [];
-          if (typeof parsed.teacherMode === "boolean") state.teacherMode = parsed.teacherMode;
-          if (parsed.selectedLevel) {
+          if (parsed.selectedLevel && ["1", "2", "3", "4"].includes(String(parsed.selectedLevel))) {
             state.selectedLevel = String(parsed.selectedLevel);
-          }
-          if (!state.teacherMode && state.selectedLevel === "all") {
-            state.selectedLevel = "1";
-          }
-          if (state.teacherMode && parsed.selectedTrack) {
-            state.selectedTrack = parsed.selectedTrack;
           }
         }
       }
@@ -55,10 +44,7 @@ window.SK_APP = (function () {
       const toSave = {
         solvedExercises: state.solvedExercises,
         checkedChecklists: state.checkedChecklists,
-        worksheetCart: state.worksheetCart,
-        selectedLevel: state.selectedLevel,
-        selectedTrack: state.selectedTrack,
-        teacherMode: state.teacherMode
+        selectedLevel: state.selectedLevel
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (e) {
@@ -71,8 +57,7 @@ window.SK_APP = (function () {
       app: "SprachKompass MWS",
       exportedAt: new Date().toISOString(),
       solvedExercises: state.solvedExercises,
-      checkedChecklists: state.checkedChecklists,
-      worksheetCart: state.worksheetCart
+      checkedChecklists: state.checkedChecklists
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -94,7 +79,6 @@ window.SK_APP = (function () {
         const data = JSON.parse(ev.target.result);
         if (data.solvedExercises) state.solvedExercises = data.solvedExercises;
         if (data.checkedChecklists) state.checkedChecklists = data.checkedChecklists;
-        if (Array.isArray(data.worksheetCart)) state.worksheetCart = data.worksheetCart;
         saveState();
         renderAll();
         showToast("Lernstand erfolgreich geladen.");
@@ -145,15 +129,7 @@ window.SK_APP = (function () {
   }
 
   function matchesFilters(item) {
-    if (state.selectedLevel !== "all" && String(item.level) !== String(state.selectedLevel)) {
-      return false;
-    }
-    if (state.teacherMode && state.selectedTrack !== "all" && Array.isArray(item.tracks)) {
-      if (!item.tracks.includes(state.selectedTrack)) {
-        return false;
-      }
-    }
-    return true;
+    return String(item.level) === String(state.selectedLevel);
   }
 
   function getModuleStats(moduleId) {
@@ -201,7 +177,6 @@ window.SK_APP = (function () {
         html += `
           <button type="button" class="nav-item ${isActive ? "active" : ""}" data-module="${escapeHtml(m.id)}">
             <span class="nav-item-left">
-              <span class="nav-code">${escapeHtml(m.code)}</span>
               <span>${escapeHtml(m.title)}</span>
             </span>
             ${indicatorHtml}
@@ -222,67 +197,45 @@ window.SK_APP = (function () {
   }
 
   function syncTopbarControls() {
-    document.body.classList.toggle("teacher-mode", state.teacherMode);
     document.body.classList.toggle("presentation-mode", state.presentationMode);
+    document.documentElement.classList.toggle("presentation-mode", state.presentationMode);
 
     document.querySelectorAll(".level-btn").forEach((btn) => {
       const lv = btn.getAttribute("data-level");
       btn.classList.toggle("active", lv === String(state.selectedLevel));
     });
 
-    const teacherBtn = document.getElementById("btn-toggle-teacher");
-    if (teacherBtn) {
-      teacherBtn.classList.toggle("active", state.teacherMode);
-      teacherBtn.textContent = state.teacherMode
-        ? "Lehrermodus aktiv"
-        : "Lehrermodus";
-    }
-
     const presBtn = document.getElementById("btn-toggle-presentation");
     if (presBtn) {
       presBtn.classList.toggle("btn-primary", state.presentationMode);
       presBtn.textContent = state.presentationMode
-        ? "Tafelmodus: Aktiv"
-        : "Tafelmodus";
+        ? "Tafelansicht beenden"
+        : "Tafelansicht";
     }
 
     const solBtn = document.getElementById("btn-toggle-all-solutions");
     if (solBtn) {
       solBtn.classList.toggle("btn-success", state.showAllSolutions);
       solBtn.textContent = state.showAllSolutions
-        ? "Lösungen: Sichtbar"
-        : "Alle Lösungen";
-    }
-
-    document.querySelectorAll(".track-pill").forEach((pill) => {
-      const tr = pill.getAttribute("data-track");
-      pill.classList.toggle("active", tr === state.selectedTrack);
-    });
-
-    const cartCountEl = document.getElementById("worksheet-cart-count");
-    if (cartCountEl) {
-      cartCountEl.textContent = String(state.worksheetCart.length);
+        ? "Lösungen ausblenden"
+        : "Lösungen einblenden";
     }
   }
 
   /* ------------------------------------------------------------------------
-     Dashboard Rendering (Focused Student Start Page vs. Teacher Compass)
+     Dashboard Rendering (Calm Overview + Discreet Curriculum Reference)
      ------------------------------------------------------------------------ */
   function renderDashboard() {
     const overall = getAllStats();
     const percent = overall.total > 0 ? Math.round((overall.solved / overall.total) * 100) : 0;
-    const currentLvMeta = state.selectedLevel === "all" ? null : getLevelMeta(state.selectedLevel);
+    const currentLvMeta = getLevelMeta(state.selectedLevel);
 
     let html = `
       <div class="module-header">
         <div>
           <h1 class="module-title">Deutsch & Sprachbildung</h1>
           <p class="module-desc">
-            ${
-              currentLvMeta
-                ? `Du arbeitest aktuell auf <strong>${escapeHtml(currentLvMeta.short)}</strong>: ${escapeHtml(currentLvMeta.description)}`
-                : "Gesamtübersicht über alle vier Niveaustufen."
-            }
+            Gewählte Niveaustufe: <strong>${escapeHtml(currentLvMeta.short)}</strong> — ${escapeHtml(currentLvMeta.description)}
           </p>
         </div>
         <div style="min-width: 210px;">
@@ -304,50 +257,11 @@ window.SK_APP = (function () {
       </div>
     `;
 
-    // Teacher-Only Track Compass (strictly hidden in Student View)
-    if (state.teacherMode) {
-      html += `
-        <div class="card teacher-only" style="background: var(--bg-surface-alt); padding: 1.25rem;">
-          <div style="margin-bottom: 0.85rem;">
-            <h2 style="font-size: 1.05rem; font-weight: 700;">Bildungsgang-Orientierung (Lehrermodus – Mathilde-Weber-Schule)</h2>
-            <p style="font-size: 0.86rem; color: var(--text-secondary);">
-              Allgemeinbildender Deutschunterricht: Empfohlene Niveaustufen und Prüfungsanforderungen je Bildungsgang.
-            </p>
-          </div>
-          <div class="grid-2">
-      `;
-
-      ["VABO", "AVDual", "2BFS", "BG"].forEach((trKey) => {
-        const tr = window.SK_DATA.meta.tracks[trKey];
-        const isSelected = state.selectedTrack === tr.id;
-        const lvText = tr.defaultLevels.map((lv) => `Stufe ${lv}`).join(" & ");
-        html += `
-          <div style="background: var(--bg-surface); border: 1px solid ${isSelected ? "var(--accent-teacher)" : "var(--border-color)"}; border-radius: var(--radius-md); padding: 1rem;">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
-              <strong style="font-size: 0.96rem;">${escapeHtml(tr.fullName)}</strong>
-              <span class="badge badge-track">${escapeHtml(lvText)}</span>
-            </div>
-            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.65rem;">
-              ${escapeHtml(tr.examInfo)}
-            </p>
-            <button type="button" class="btn btn-sm ${isSelected ? "btn-primary" : ""} dash-track-select" data-track="${escapeHtml(tr.id)}">
-              ${isSelected ? "Filter aufheben" : "Inhalte für " + escapeHtml(tr.label) + " filtern"}
-            </button>
-          </div>
-        `;
-      });
-
-      html += `
-          </div>
-        </div>
-      `;
-    }
-
-    // Clean, Calm Topic Grid for Students
+    // Clean Topic Grid
     window.SK_DATA.meta.pillars.forEach((pillar) => {
       if (pillar.id === "uebersicht") return;
       html += `
-        <h2 style="font-size: 1.05rem; font-weight: 700; color: var(--text-secondary); margin: 1.75rem 0 0.75rem;">
+        <h2 style="font-size: 1.02rem; font-weight: 700; color: var(--text-secondary); margin: 1.65rem 0 0.75rem;">
           ${escapeHtml(pillar.title)}
         </h2>
         <div class="grid-3">
@@ -357,11 +271,11 @@ window.SK_APP = (function () {
         const stats = getModuleStats(m.id);
         const isDone = stats.total > 0 && stats.solved >= stats.total;
         html += `
-          <div class="card dash-topic-card" data-module="${escapeHtml(m.id)}" style="margin-bottom: 0; padding: 1.25rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s, transform 0.15s;">
+          <div class="card dash-topic-card" data-module="${escapeHtml(m.id)}" style="margin-bottom: 0; padding: 1.25rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s;">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
                 <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-main);">
-                  <span class="teacher-only-inline" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); margin-right: 0.35rem;">[${escapeHtml(m.code)}]</span>${escapeHtml(m.title)}
+                  ${escapeHtml(m.title)}
                 </h3>
                 ${
                   stats.solved > 0
@@ -373,11 +287,6 @@ window.SK_APP = (function () {
                 ${escapeHtml(m.shortDesc)}
               </p>
             </div>
-            <div class="teacher-only" style="margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-color);">
-              <button type="button" class="btn btn-sm dash-print-module" data-module="${escapeHtml(m.id)}" style="width: 100%;">
-                Arbeitsblatt erstellen
-              </button>
-            </div>
           </div>
         `;
       });
@@ -385,60 +294,67 @@ window.SK_APP = (function () {
       html += `</div>`;
     });
 
+    // Discreet collapsible reference table for teachers & students (no clutter!)
+    html += `
+      <details class="disclosure-panel" style="margin-top: 2.25rem;">
+        <summary>Orientierung: Zuordnung der Niveaustufen zu den Bildungsgängen (VABO, AVDual, 2BFS, BG)</summary>
+        <div class="disclosure-body">
+          <div class="table-responsive" style="margin: 0;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bildungsgang an der Mathilde-Weber-Schule</th>
+                  <th>Empfohlene Stufen</th>
+                  <th>Schwerpunkte & Prüfungsformate im Fach Deutsch</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${["VABO", "AVDual", "2BFS", "BG"]
+                  .map((trKey) => {
+                    const tr = window.SK_DATA.meta.tracks[trKey];
+                    const lvText = tr.defaultLevels.map((lv) => `Stufe ${lv}`).join(" & ");
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(tr.fullName)}</strong></td>
+                        <td style="white-space: nowrap;">${escapeHtml(lvText)}</td>
+                        <td>${escapeHtml(tr.examInfo)}</td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    `;
+
     const container = document.getElementById("main-content");
     container.innerHTML = html;
 
     const resBtn = document.getElementById("dash-reset-btn");
     if (resBtn) resBtn.addEventListener("click", resetProgress);
 
-    container.querySelectorAll(".dash-track-select").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tr = btn.getAttribute("data-track");
-        state.selectedTrack = state.selectedTrack === tr ? "all" : tr;
-        saveState();
-        renderAll();
-      });
-    });
-
     container.querySelectorAll(".dash-topic-card").forEach((card) => {
-      card.addEventListener("click", (e) => {
-        if (e.target.closest(".dash-print-module")) return;
+      card.addEventListener("click", () => {
         state.currentModule = card.getAttribute("data-module");
         state.currentTab = "all";
         renderAll();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
-
-    container.querySelectorAll(".dash-print-module").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const modId = btn.getAttribute("data-module");
-        if (window.SK_TEACHER) {
-          window.SK_TEACHER.openWorksheetForModule(modId);
-        }
-      });
-    });
   }
 
   /* ------------------------------------------------------------------------
-     Theory Card Rendering with Progressive Disclosure
+     Theory Card Rendering with Progressive Disclosure (Zero Badge Clutter)
      ------------------------------------------------------------------------ */
-  function renderTheoryCard(th, moduleId) {
-    const lvMeta = getLevelMeta(th.level);
-    const inCart = state.worksheetCart.some((c) => c.id === th.id);
-    const trackBadges = (th.tracks || [])
-      .map((t) => `<span class="badge badge-track">${escapeHtml(t)}</span>`)
-      .join(" ");
-
-    // Layer 1: Always visible Core Rule
+  function renderTheoryCard(th) {
     let innerHtml = `
       <div class="rule-box">
         <strong>Grundregel:</strong> ${escapeHtml(th.rule).replace(/\n/g, "<br>")}
       </div>
     `;
 
-    // Main Table or Feldermodell Demo (Layer 1 visual anchor)
     if (th.table && Array.isArray(th.table.headers)) {
       innerHtml += `
         <div class="table-responsive">
@@ -496,9 +412,8 @@ window.SK_APP = (function () {
       `;
     }
 
-    // Layer 2 (Progressive Disclosure): Bestimmungs-Probe & Merkhilfe
     if (th.probe) {
-      const openAttr = state.teacherMode ? "open" : "";
+      const openAttr = state.presentationMode ? "open" : "";
       innerHtml += `
         <details class="disclosure-panel" ${openAttr}>
           <summary>Bestimmungs-Probe & Merkhilfe anzeigen</summary>
@@ -509,11 +424,10 @@ window.SK_APP = (function () {
       `;
     }
 
-    // Layer 2 (Progressive Disclosure): Style Comparison & Context Examples
     const hasStyle = Boolean(th.styleComparison);
     const hasExamples = Array.isArray(th.examples) && th.examples.length > 0;
     if (hasStyle || hasExamples) {
-      const openAttr = state.teacherMode || (!th.table && !th.felderDemos) ? "open" : "";
+      const openAttr = state.presentationMode || (!th.table && !th.felderDemos) ? "open" : "";
       let extraBody = "";
       if (hasStyle) {
         extraBody += `
@@ -550,21 +464,7 @@ window.SK_APP = (function () {
     return `
       <div class="card" id="card-${escapeHtml(th.id)}">
         <div class="card-header">
-          <div>
-            <div class="teacher-only-flex" style="gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="badge ${lvMeta.badgeClass}">${escapeHtml(lvMeta.short)}</span>
-              ${trackBadges}
-            </div>
-            <h2 class="card-title">${escapeHtml(th.title)}</h2>
-          </div>
-          <div class="card-actions teacher-only-flex no-print">
-            <button type="button" class="btn btn-sm btn-copy-item" data-type="theory" data-id="${escapeHtml(th.id)}" data-module="${escapeHtml(moduleId)}">
-              Kopieren
-            </button>
-            <button type="button" class="btn btn-sm ${inCart ? "btn-primary" : ""} btn-cart-toggle" data-type="theory" data-id="${escapeHtml(th.id)}" data-module="${escapeHtml(moduleId)}">
-              ${inCart ? "Im Arbeitsblatt" : "+ Arbeitsblatt"}
-            </button>
-          </div>
+          <h2 class="card-title">${escapeHtml(th.title)}</h2>
         </div>
         ${innerHtml}
       </div>
@@ -639,7 +539,6 @@ window.SK_APP = (function () {
             ${optionsHtml}
           </select>
           <button type="button" class="btn btn-sm" id="btn-labor-clear">Leeren</button>
-          <button type="button" class="btn btn-sm teacher-only-inline" id="btn-labor-copy">Tabelle kopieren</button>
         </div>
 
         <div class="felder-builder-row">
@@ -736,33 +635,14 @@ window.SK_APP = (function () {
       });
     }
 
-    const copyBtn = document.getElementById("btn-labor-copy");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
-        const md = [
-          "| Vorfeld (VF) | Linke Satzklammer (LSK) | Mittelfeld (MF) | Rechte Satzklammer (RSK) | Nachfeld (NF) |",
-          "| --- | --- | --- | --- | --- |",
-          `| ${vfEl.value.trim() || "—"} | ${lskEl.value.trim() || "—"} | ${mfEl.value.trim() || "—"} | ${rskEl.value.trim() || "—"} | ${nfEl.value.trim() || "—"} |`
-        ].join("\n");
-        navigator.clipboard.writeText(md).then(() => {
-          showToast("Feldermodell-Tabelle kopiert.");
-        });
-      });
-    }
-
     updateDiagnosis();
   }
 
   /* ------------------------------------------------------------------------
-     Interactive Exercise Card Rendering
+     Interactive Exercise Card Rendering (Zero Badge Clutter)
      ------------------------------------------------------------------------ */
   function renderExerciseCard(ex, moduleId) {
-    const lvMeta = getLevelMeta(ex.level);
     const isSolved = Boolean(state.solvedExercises[ex.id]);
-    const inCart = state.worksheetCart.some((c) => c.id === ex.id);
-    const trackBadges = (ex.tracks || [])
-      .map((t) => `<span class="badge badge-track">${escapeHtml(t)}</span>`)
-      .join(" ");
 
     let bodyHtml = "";
 
@@ -894,28 +774,12 @@ window.SK_APP = (function () {
     return `
       <div class="exercise-card ${isSolved ? "solved" : ""}" id="ex-${escapeHtml(ex.id)}" data-ex-id="${escapeHtml(ex.id)}" data-module="${escapeHtml(moduleId)}" data-level="${ex.level}">
         <div class="card-header">
-          <div>
-            <div class="teacher-only-flex" style="gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="badge ${lvMeta.badgeClass}">${escapeHtml(lvMeta.short)}</span>
-              ${trackBadges}
-            </div>
-            <h2 class="card-title">Übung: ${escapeHtml(ex.title)}</h2>
-          </div>
-          <div class="card-actions no-print">
-            ${
-              isSolved
-                ? `<span style="font-size: 0.8rem; font-weight: 600; color: var(--success);">Gelöst</span>`
-                : ""
-            }
-            <div class="teacher-only-flex" style="gap: 0.4rem;">
-              <button type="button" class="btn btn-sm btn-copy-item" data-type="exercise" data-id="${escapeHtml(ex.id)}" data-module="${escapeHtml(moduleId)}">
-                Kopieren
-              </button>
-              <button type="button" class="btn btn-sm ${inCart ? "btn-primary" : ""} btn-cart-toggle" data-type="exercise" data-id="${escapeHtml(ex.id)}" data-module="${escapeHtml(moduleId)}">
-                ${inCart ? "Im Arbeitsblatt" : "+ Arbeitsblatt"}
-              </button>
-            </div>
-          </div>
+          <h2 class="card-title">Übung: ${escapeHtml(ex.title)}</h2>
+          ${
+            isSolved
+              ? `<span style="font-size: 0.82rem; font-weight: 600; color: var(--success);">Gelöst</span>`
+              : ""
+          }
         </div>
 
         <p class="exercise-prompt">${escapeHtml(ex.prompt).replace(/\n/g, "<br>")}</p>
@@ -1086,7 +950,7 @@ window.SK_APP = (function () {
             resBox.className = "feedback-box ex-result-box visible success";
 
             let nextStageHtml = "";
-            if (exLevel < 4 && state.selectedLevel !== "all") {
+            if (exLevel < 4) {
               const nextLvMeta = getLevelMeta(exLevel + 1);
               nextStageHtml = `
                 <div class="next-stage-banner no-print">
@@ -1124,9 +988,6 @@ window.SK_APP = (function () {
      Aufsatztrainer Card Rendering (Focused Master-Detail & Progressive Disclosure)
      ------------------------------------------------------------------------ */
   function renderGenreCard(g) {
-    const lvMeta = getLevelMeta(g.level);
-    const inCart = state.worksheetCart.some((c) => c.id === g.id);
-
     const rulesHtml = g.rules
       .map((r) => `<li style="margin-bottom: 0.4rem;">${escapeHtml(r).replace(/\n/g, "<br>")}</li>`)
       .join("");
@@ -1174,24 +1035,9 @@ window.SK_APP = (function () {
     return `
       <div class="card" id="genre-${escapeHtml(g.id)}">
         <div class="card-header">
-          <div>
-            <div class="teacher-only-flex" style="gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="badge ${lvMeta.badgeClass}">${escapeHtml(lvMeta.short)}</span>
-              <span class="badge badge-track">${escapeHtml(g.badgeTrack)}</span>
-            </div>
-            <h2 class="card-title">${escapeHtml(g.title)}</h2>
-          </div>
-          <div class="card-actions teacher-only-flex no-print">
-            <button type="button" class="btn btn-sm btn-copy-item" data-type="genre" data-id="${escapeHtml(g.id)}" data-module="aufsatztrainer">
-              Kopieren
-            </button>
-            <button type="button" class="btn btn-sm ${inCart ? "btn-primary" : ""} btn-cart-toggle" data-type="genre" data-id="${escapeHtml(g.id)}" data-module="aufsatztrainer">
-              ${inCart ? "Im Arbeitsblatt" : "+ Arbeitsblatt"}
-            </button>
-          </div>
+          <h2 class="card-title">${escapeHtml(g.title)}</h2>
         </div>
 
-        <!-- Layer 1: Steckbrief & Grundregeln -->
         <div class="rule-box">
           <strong>Zeitform (Tempus):</strong> ${escapeHtml(g.profile.tempus)}<br>
           <strong>Sprachstil:</strong> ${escapeHtml(g.profile.stil)}
@@ -1204,7 +1050,6 @@ window.SK_APP = (function () {
           </ul>
         </div>
 
-        <!-- Layer 2 (Progressive Disclosure): Bauplan, Stil-Vergleich, Checkliste -->
         <details class="disclosure-panel" open>
           <summary>Bauplan & Formulierungshilfen (Einleitung – Hauptteil – Schluss)</summary>
           <div class="disclosure-body">
@@ -1219,7 +1064,7 @@ window.SK_APP = (function () {
           </div>
         </details>
 
-        <details class="disclosure-panel" ${state.teacherMode ? "open" : ""}>
+        <details class="disclosure-panel" ${state.presentationMode ? "open" : ""}>
           <summary>Stil-Gegenüberstellung: Schwach vs. Stark</summary>
           <div class="disclosure-body">
             ${styleHtml}
@@ -1261,14 +1106,8 @@ window.SK_APP = (function () {
           <h1 class="module-title">${escapeHtml(mod.title)}</h1>
           <p class="module-desc">${escapeHtml(mod.description)}</p>
         </div>
-        <div class="teacher-only no-print">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-module-worksheet">
-            Arbeitsblatt für diese Auswahl erstellen
-          </button>
-        </div>
       </div>
 
-      <!-- Clean Sub-Tabs without distracting counters -->
       <div class="module-tabs no-print">
         <button type="button" class="module-tab ${state.currentTab === "all" ? "active" : ""}" data-tab="all">
           Erklärung & Übung
@@ -1292,7 +1131,6 @@ window.SK_APP = (function () {
     if (isFelder && state.currentTab === "labor") {
       html += renderFelderLabor();
     } else if (isAufsatz && (state.currentTab === "all" || state.currentTab === "theory")) {
-      // Focused Master-Detail Selector for Aufsatztrainer so only 1 Genre is shown at a time in Student View
       if (filteredGenres.length > 0) {
         const validSelected = filteredGenres.find((g) => g.id === state.selectedGenreId) || filteredGenres[0];
         state.selectedGenreId = validSelected.id;
@@ -1300,7 +1138,7 @@ window.SK_APP = (function () {
         html += `
           <div class="no-print" style="margin-bottom: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
-              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Wähle eine Textart:</span>
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Wähle ein Format:</span>
               <button type="button" class="btn-teacher-toggle" id="btn-toggle-all-genres" style="font-size: 0.78rem; padding: 0.2rem 0.5rem;">
                 ${state.showAllGenres ? "Nur aktuelle Stufe zeigen" : "Alle " + (mod.genres || []).length + " Themen anzeigen"}
               </button>
@@ -1328,10 +1166,9 @@ window.SK_APP = (function () {
         });
       }
     } else {
-      // Standard Grammar & Sprachbildung Modules
       if (state.currentTab === "all" || state.currentTab === "theory") {
         filteredTheory.forEach((th) => {
-          html += renderTheoryCard(th, moduleId);
+          html += renderTheoryCard(th);
         });
       }
       if (isFelder && state.currentTab === "all") {
@@ -1354,7 +1191,6 @@ window.SK_APP = (function () {
     const container = document.getElementById("main-content");
     container.innerHTML = html;
 
-    // Sub-tab clicks
     container.querySelectorAll(".module-tab").forEach((tabBtn) => {
       tabBtn.addEventListener("click", () => {
         state.currentTab = tabBtn.getAttribute("data-tab");
@@ -1362,7 +1198,6 @@ window.SK_APP = (function () {
       });
     });
 
-    // Genre selector pills in Aufsatztrainer
     container.querySelectorAll(".genre-pill-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.selectedGenreId = btn.getAttribute("data-genre-id");
@@ -1378,15 +1213,6 @@ window.SK_APP = (function () {
       });
     }
 
-    // Worksheet button
-    const wsBtn = document.getElementById("btn-module-worksheet");
-    if (wsBtn && window.SK_TEACHER) {
-      wsBtn.addEventListener("click", () => {
-        window.SK_TEACHER.openWorksheetForModule(moduleId);
-      });
-    }
-
-    // Checklist persistence
     container.querySelectorAll(".genre-checklist-cb").forEach((cb) => {
       cb.addEventListener("change", () => {
         const chkId = cb.getAttribute("data-chk-id");
@@ -1396,46 +1222,11 @@ window.SK_APP = (function () {
       });
     });
 
-    // Teacher copy & cart buttons
-    container.querySelectorAll(".btn-copy-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (window.SK_TEACHER) {
-          window.SK_TEACHER.copySingleItem(
-            btn.getAttribute("data-type"),
-            btn.getAttribute("data-id"),
-            btn.getAttribute("data-module")
-          );
-        }
-      });
-    });
-
-    container.querySelectorAll(".btn-cart-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const itemType = btn.getAttribute("data-type");
-        const itemId = btn.getAttribute("data-id");
-        const modId = btn.getAttribute("data-module");
-        toggleCartItem(itemType, itemId, modId);
-      });
-    });
-
     if (isFelder) {
       bindFelderLaborEvents();
     }
 
     bindExerciseEvents(container);
-  }
-
-  function toggleCartItem(type, id, moduleId) {
-    const idx = state.worksheetCart.findIndex((c) => c.id === id);
-    if (idx >= 0) {
-      state.worksheetCart.splice(idx, 1);
-      showToast("Aus dem Arbeitsblatt entfernt.");
-    } else {
-      state.worksheetCart.push({ type, id, moduleId });
-      showToast("Zum Arbeitsblatt hinzugefügt.");
-    }
-    saveState();
-    renderAll();
   }
 
   /* ------------------------------------------------------------------------
@@ -1460,25 +1251,13 @@ window.SK_APP = (function () {
       });
     });
 
-    const teacherBtn = document.getElementById("btn-toggle-teacher");
-    if (teacherBtn) {
-      teacherBtn.addEventListener("click", () => {
-        state.teacherMode = !state.teacherMode;
-        if (!state.teacherMode) {
-          // Return to clean single-level focus when leaving teacher mode
-          if (state.selectedLevel === "all") state.selectedLevel = "1";
-          state.selectedTrack = "all";
-          state.showAllSolutions = false;
-        }
-        saveState();
-        renderAll();
-      });
-    }
-
     const presBtn = document.getElementById("btn-toggle-presentation");
     if (presBtn) {
       presBtn.addEventListener("click", () => {
         state.presentationMode = !state.presentationMode;
+        if (!state.presentationMode) {
+          state.showAllSolutions = false;
+        }
         renderAll();
       });
     }
@@ -1490,19 +1269,6 @@ window.SK_APP = (function () {
         renderAll();
       });
     }
-
-    document.querySelectorAll(".track-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const tr = pill.getAttribute("data-track");
-        state.selectedTrack = tr;
-        if (tr !== "all" && window.SK_DATA.meta.tracks[tr]) {
-          // Show all levels belonging to this track
-          state.selectedLevel = "all";
-        }
-        saveState();
-        renderAll();
-      });
-    });
 
     const openWsBtn = document.getElementById("btn-open-worksheet-modal");
     if (openWsBtn) {

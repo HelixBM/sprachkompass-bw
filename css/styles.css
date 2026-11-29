@@ -85,8 +85,21 @@
   --base-font-size: 16px;
 }
 
-body.presentation-mode {
+html.presentation-mode {
   --base-font-size: 21px;
+  font-size: 21px;
+}
+
+body.presentation-mode .sidebar {
+  display: none;
+}
+
+body.presentation-mode .content-container {
+  max-width: 1280px !important;
+}
+
+body.presentation-mode .card-actions {
+  display: none !important;
 }
 
 * {
@@ -111,24 +124,14 @@ body {
 }
 
 /* ==========================================================================
-   Strict Visibility Separation: Student View vs. Teacher Mode
+   Presentation / Tafelansicht Visibility
    ========================================================================== */
-.teacher-only,
-.teacher-only-inline,
-.teacher-only-flex {
+.presentation-only-inline {
   display: none !important;
 }
 
-body.teacher-mode .teacher-only {
-  display: block !important;
-}
-
-body.teacher-mode .teacher-only-inline {
+body.presentation-mode .presentation-only-inline {
   display: inline-flex !important;
-}
-
-body.teacher-mode .teacher-only-flex {
-  display: flex !important;
 }
 
 /* ==========================================================================

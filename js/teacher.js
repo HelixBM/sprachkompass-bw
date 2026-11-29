@@ -1,34 +1,59 @@
 /* ==========================================================================
-   SprachKompass BW – Lehrer-Werkzeuge:
-   - Druck- & PDF-Arbeitsblatt-Generator (mit/ohne Lösungsblatt)
-   - Kopierbare Text- & Markdown-Bausteine für Word, Moodle & IServ
+   SprachKompass – Mathilde-Weber-Schule
+   Direkter Arbeitsblatt- & Material-Export (Druck / PDF / Word / Moodle)
    ========================================================================== */
 
 window.SK_TEACHER = (function () {
-  let activeItems = []; // Array of { type, id, moduleId, obj }
+  function getSelectedItems() {
+    const modSelect = document.getElementById("ws-select-module");
+    const lvSelect = document.getElementById("ws-select-level");
+    const moduleId = modSelect ? modSelect.value : "wortarten";
+    const levelVal = lvSelect ? lvSelect.value : "1";
 
-  function findItemObject(type, id, moduleId) {
     const mod = window.SK_DATA.modules[moduleId];
-    if (!mod) return null;
-    if (type === "theory" && Array.isArray(mod.theory)) {
-      return mod.theory.find((t) => t.id === id) || null;
+    if (!mod) return { modTitle: "Arbeitsblatt", items: [] };
+
+    const items = [];
+    const matchLv = (item) => levelVal === "all" || String(item.level) === String(levelVal);
+
+    if (moduleId === "aufsatztrainer") {
+      const activeGenreId = window.SK_APP.state.selectedGenreId;
+      const genres = mod.genres || [];
+      if (levelVal === "all") {
+        genres.forEach((g) => items.push({ type: "genre", obj: g }));
+      } else {
+        const activeG = genres.find((g) => g.id === activeGenreId && String(g.level) === String(levelVal));
+        if (activeG) {
+          items.push({ type: "genre", obj: activeG });
+        } else {
+          genres.filter(matchLv).forEach((g) => items.push({ type: "genre", obj: g }));
+        }
+      }
+    } else {
+      (mod.theory || []).filter(matchLv).forEach((t) => {
+        items.push({ type: "theory", obj: t });
+      });
     }
-    if (type === "genre" && Array.isArray(mod.genres)) {
-      return mod.genres.find((g) => g.id === id) || null;
-    }
-    if (type === "exercise" && Array.isArray(mod.exercises)) {
-      return mod.exercises.find((e) => e.id === id) || null;
-    }
-    return null;
+
+    (mod.exercises || []).filter(matchLv).forEach((e) => {
+      items.push({ type: "exercise", obj: e });
+    });
+
+    const lvLabel =
+      levelVal === "all"
+        ? "Stufe 1–4"
+        : window.SK_APP.getLevelMeta(levelVal).short;
+
+    return {
+      modTitle: `${mod.title} (${lvLabel})`,
+      items
+    };
   }
 
-  /* ------------------------------------------------------------------------
-     Format Item as Clean Copyable Text / Markdown (for Word / Moodle / IServ)
-     ------------------------------------------------------------------------ */
   function formatItemAsText(type, obj, includeSolutions) {
     if (!obj) return "";
     const lvMeta = window.SK_APP.getLevelMeta(obj.level);
-    let lines = [];
+    const lines = [];
 
     if (type === "theory") {
       lines.push(`### ${obj.title} (${lvMeta.short})`);
@@ -62,11 +87,11 @@ window.SK_TEACHER = (function () {
         obj.examples.forEach((e) => lines.push(`- ${e.text}`));
       }
     } else if (type === "genre") {
-      lines.push(`### ${obj.title} (${obj.badgeTrack} • ${lvMeta.short})`);
-      lines.push(`- **Prüfungsanforderung (BW):** ${obj.examRelevance}`);
+      lines.push(`### ${obj.title} (${lvMeta.short})`);
+      lines.push(`- **Anforderung:** ${obj.examRelevance}`);
       lines.push(`- **Zeitform (Tempus):** ${obj.profile.tempus}`);
       lines.push(`- **Sprachstil:** ${obj.profile.stil}`);
-      lines.push(`\n**Grundregeln & Merkmale:**`);
+      lines.push(`\n**Grundregeln:**`);
       obj.rules.forEach((r) => lines.push(`- ${r}`));
       if (obj.structureTable) {
         lines.push(`\n**Bauplan & Formulierungshilfen:**`);
@@ -81,11 +106,11 @@ window.SK_TEACHER = (function () {
           lines.push(`\n**Stil-Gegenüberstellung (${sc.aspect}):**`);
           lines.push(`- Schwach: „${sc.weak}“`);
           lines.push(`- Stark: „${sc.strong}“`);
-          lines.push(`- Begründung: ${sc.reason}`);
+          lines.push(`- Erklärung: ${sc.reason}`);
         });
       }
       if (Array.isArray(obj.checklist)) {
-        lines.push(`\n**Prüfungs-Checkliste:**`);
+        lines.push(`\n**Checkliste:**`);
         obj.checklist.forEach((c) => lines.push(`[ ] ${c}`));
       }
     } else if (type === "exercise") {
@@ -145,85 +170,19 @@ window.SK_TEACHER = (function () {
     return lines.join("\n");
   }
 
-  function copySingleItem(type, id, moduleId) {
-    const obj = findItemObject(type, id, moduleId);
-    if (!obj) return;
-    const text = formatItemAsText(type, obj, true);
-    navigator.clipboard.writeText(text).then(() => {
-      window.SK_APP.showToast("Baustein in die Zwischenablage kopiert (für Word, Moodle, IServ).");
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Worksheet Generator Modal & Printable HTML Builder
-     ------------------------------------------------------------------------ */
-  function collectItemsForModule(moduleId) {
-    const mod = window.SK_DATA.modules[moduleId];
-    if (!mod) return [];
-    const items = [];
-    (mod.theory || []).filter(window.SK_APP.matchesFilters).forEach((t) => {
-      items.push({ type: "theory", id: t.id, moduleId, obj: t });
-    });
-    (mod.genres || []).filter(window.SK_APP.matchesFilters).forEach((g) => {
-      items.push({ type: "genre", id: g.id, moduleId, obj: g });
-    });
-    (mod.exercises || []).filter(window.SK_APP.matchesFilters).forEach((e) => {
-      items.push({ type: "exercise", id: e.id, moduleId, obj: e });
-    });
-    return items;
-  }
-
-  function collectItemsFromCartOrCurrent() {
-    const cart = window.SK_APP.state.worksheetCart;
-    if (cart.length > 0) {
-      const resolved = [];
-      cart.forEach((c) => {
-        const obj = findItemObject(c.type, c.id, c.moduleId);
-        if (obj) resolved.push({ type: c.type, id: c.id, moduleId: c.moduleId, obj });
-      });
-      if (resolved.length > 0) return resolved;
-    }
-    const curMod = window.SK_APP.state.currentModule;
-    if (curMod && curMod !== "dashboard") {
-      return collectItemsForModule(curMod);
-    }
-    return collectItemsForModule("wortarten");
-  }
-
-  function openWorksheetForModule(moduleId) {
-    activeItems = collectItemsForModule(moduleId);
-    const mod = window.SK_DATA.modules[moduleId];
-    const titleInput = document.getElementById("ws-input-title");
-    if (titleInput && mod) {
-      titleInput.value = `Arbeitsblatt: ${mod.title}`;
-    }
-    showModalAndRenderPreview();
-  }
-
   function openWorksheetModal() {
-    activeItems = collectItemsFromCartOrCurrent();
-    const curMod = window.SK_DATA.modules[window.SK_APP.state.currentModule];
-    const titleInput = document.getElementById("ws-input-title");
-    if (titleInput && (!titleInput.value || titleInput.value.startsWith("Arbeitsblatt:"))) {
-      if (window.SK_APP.state.worksheetCart.length > 0) {
-        titleInput.value = `Arbeitsblatt: Sprachbildung & Grammatik (${window.SK_APP.state.worksheetCart.length} Bausteine)`;
-      } else if (curMod) {
-        titleInput.value = `Arbeitsblatt: ${curMod.title}`;
-      } else {
-        titleInput.value = "Arbeitsblatt: Deutsch & Durchgängige Sprachbildung";
-      }
-    }
-    showModalAndRenderPreview();
-  }
-
-  function showModalAndRenderPreview() {
     const modal = document.getElementById("worksheet-modal");
     if (!modal) return;
 
-    // Pre-fill track input if filtered
-    const trackInput = document.getElementById("ws-input-track");
-    if (trackInput && window.SK_APP.state.selectedTrack !== "all") {
-      trackInput.value = window.SK_DATA.meta.tracks[window.SK_APP.state.selectedTrack].label;
+    const modSelect = document.getElementById("ws-select-module");
+    const lvSelect = document.getElementById("ws-select-level");
+
+    const curMod = window.SK_APP.state.currentModule;
+    if (modSelect) {
+      modSelect.value = curMod && curMod !== "dashboard" ? curMod : "wortarten";
+    }
+    if (lvSelect) {
+      lvSelect.value = window.SK_APP.state.selectedLevel || "1";
     }
 
     modal.classList.add("open");
@@ -232,25 +191,24 @@ window.SK_TEACHER = (function () {
 
   function buildWorksheetHtml() {
     const esc = window.SK_APP.escapeHtml;
-    const school = document.getElementById("ws-input-school")?.value || "Mathilde-Weber-Schule";
-    const track = document.getElementById("ws-input-track")?.value || "VABO / AVDual / 2BFS / BG";
-    const title = document.getElementById("ws-input-title")?.value || "Arbeitsblatt Deutsch & Sprachbildung";
+    const { modTitle, items } = getSelectedItems();
+    const track = document.getElementById("ws-input-track")?.value || "Deutsch";
     const incTheory = document.getElementById("ws-cb-theory")?.checked !== false;
     const incEx = document.getElementById("ws-cb-exercises")?.checked !== false;
     const incHints = document.getElementById("ws-cb-hints")?.checked !== false;
     const incSolutions = document.getElementById("ws-cb-solutions")?.checked !== false;
 
-    const theoryItems = activeItems.filter((i) => i.type === "theory" || i.type === "genre");
-    const exItems = activeItems.filter((i) => i.type === "exercise");
+    const theoryItems = items.filter((i) => i.type === "theory" || i.type === "genre");
+    const exItems = items.filter((i) => i.type === "exercise");
 
     let html = `
       <div class="ws-sheet">
         <div class="ws-header" style="border-bottom: 2px solid #9f172f; padding-bottom: 0.6rem; margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #9f172f;">${esc(school)} • Bildungsgang: ${esc(track)}</div>
-            <h1 style="font-size: 1.35rem; font-weight: 800; margin-top: 0.15rem;">${esc(title)}</h1>
+            <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #9f172f;">Mathilde-Weber-Schule • ${esc(track)}</div>
+            <h1 style="font-size: 1.3rem; font-weight: 800; margin-top: 0.15rem;">Arbeitsblatt: ${esc(modTitle)}</h1>
           </div>
-          <img src="assets/mws-logo.png" alt="MWS Logo" style="height: 46px; width: auto; object-fit: contain;">
+          <img src="assets/mws-logo.png" alt="MWS Logo" style="height: 44px; width: auto; object-fit: contain;">
         </div>
 
         <div class="ws-meta-grid" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.75rem; border: 1px solid #94a3b8; padding: 0.5rem 0.75rem; border-radius: 4px; margin-bottom: 1.15rem; font-size: 0.88rem;">
@@ -260,18 +218,16 @@ window.SK_TEACHER = (function () {
         </div>
     `;
 
-    // 1. Theory / Merkblätter / Aufsatz-Leitfäden
     if (incTheory && theoryItems.length > 0) {
-      html += `<div class="ws-section-title" style="font-size: 1.1rem; font-weight: 800; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; margin: 1rem 0 0.75rem;">Teil A: Erklärungen, Grundregeln & Merkblätter</div>`;
+      html += `<div class="ws-section-title" style="font-size: 1.05rem; font-weight: 800; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; margin: 1rem 0 0.75rem;">Erklärungen & Übersicht</div>`;
       theoryItems.forEach((item) => {
         const obj = item.obj;
-        const lvMeta = window.SK_APP.getLevelMeta(obj.level);
         if (item.type === "theory") {
           html += `
             <div class="ws-task-block" style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.85rem; margin-bottom: 0.9rem;">
-              <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.35rem;">${esc(obj.title)} (${esc(lvMeta.short)})</div>
+              <div style="font-weight: 800; font-size: 0.98rem; margin-bottom: 0.35rem;">${esc(obj.title)}</div>
               <div style="margin-bottom: 0.45rem;"><strong>Grundregel:</strong> ${esc(obj.rule).replace(/\n/g, "<br>")}</div>
-              ${obj.probe ? `<div style="margin-bottom: 0.45rem; background: #f8fafc; padding: 0.45rem 0.65rem; border-left: 3px solid #475569;"><strong>Probe / Merkhilfe:</strong><br>${esc(obj.probe).replace(/\n/g, "<br>")}</div>` : ""}
+              ${incHints && obj.probe ? `<div style="margin-bottom: 0.45rem; background: #f8fafc; padding: 0.45rem 0.65rem; border-left: 3px solid #475569;"><strong>Probe / Merkhilfe:</strong><br>${esc(obj.probe).replace(/\n/g, "<br>")}</div>` : ""}
               ${
                 obj.table
                   ? `<table class="data-table" style="margin-top:0.5rem; font-size:0.84rem;">
@@ -293,9 +249,8 @@ window.SK_TEACHER = (function () {
         } else if (item.type === "genre") {
           html += `
             <div class="ws-task-block" style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.85rem; margin-bottom: 0.9rem;">
-              <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.35rem;">${esc(obj.title)} (${esc(obj.badgeTrack)})</div>
+              <div style="font-weight: 800; font-size: 0.98rem; margin-bottom: 0.35rem;">${esc(obj.title)}</div>
               <div style="font-size: 0.88rem; margin-bottom: 0.45rem;">
-                <strong>Prüfungsanforderung:</strong> ${esc(obj.examRelevance)}<br>
                 <strong>Tempus:</strong> ${esc(obj.profile.tempus)} | <strong>Stil:</strong> ${esc(obj.profile.stil)}
               </div>
               <div style="margin-bottom: 0.45rem;"><strong>Grundregeln:</strong><ul style="margin-left:1.2rem; font-size:0.86rem;">${obj.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
@@ -327,16 +282,14 @@ window.SK_TEACHER = (function () {
       });
     }
 
-    // 2. Exercises / Aufgaben auf dem Schülerblatt
     if (incEx && exItems.length > 0) {
-      html += `<div class="ws-section-title" style="font-size: 1.1rem; font-weight: 800; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; margin: 1.2rem 0 0.75rem;">Teil B: Übungsaufgaben</div>`;
+      html += `<div class="ws-section-title" style="font-size: 1.05rem; font-weight: 800; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; margin: 1.2rem 0 0.75rem;">Übungsaufgaben</div>`;
       exItems.forEach((item, idx) => {
         const ex = item.obj;
-        const lvMeta = window.SK_APP.getLevelMeta(ex.level);
         html += `
           <div class="ws-task-block" style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.85rem; margin-bottom: 0.9rem;">
-            <div style="font-weight: 800; font-size: 0.98rem; margin-bottom: 0.25rem;">Aufgabe ${idx + 1}: ${esc(ex.title)} <span style="font-weight: 600; font-size: 0.82rem; color: #475569;">(${esc(lvMeta.short)})</span></div>
-            <div style="margin-bottom: 0.5rem; font-size: 0.92rem;">${esc(ex.prompt)}</div>
+            <div style="font-weight: 800; font-size: 0.96rem; margin-bottom: 0.25rem;">Aufgabe ${idx + 1}: ${esc(ex.title)}</div>
+            <div style="margin-bottom: 0.5rem; font-size: 0.9rem;">${esc(ex.prompt)}</div>
             ${incHints && ex.hint ? `<div style="font-size: 0.82rem; color: #475569; margin-bottom: 0.55rem; font-style: italic;">Tipp / Probe: ${esc(ex.hint)}</div>` : ""}
         `;
 
@@ -384,12 +337,11 @@ window.SK_TEACHER = (function () {
       });
     }
 
-    // 3. Separate Solution Sheet for Teachers
     if (incSolutions && exItems.length > 0) {
       html += `
         <div class="ws-solution-sheet" style="margin-top: 2rem; padding-top: 1rem; border-top: 3px double #0f172a;">
-          <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #475569;">Lösungsblatt für Lehrkräfte & Selbstkontrolle</div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.85rem;">Musterlösungen: ${esc(title)}</h2>
+          <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #475569;">Lösungsblatt</div>
+          <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.85rem;">Musterlösungen: ${esc(modTitle)}</h2>
       `;
 
       exItems.forEach((item, idx) => {
@@ -420,7 +372,7 @@ window.SK_TEACHER = (function () {
           <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.7rem 0.85rem; margin-bottom: 0.65rem; background: #f8fafc;">
             <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 0.25rem;">Lösung zu Aufgabe ${idx + 1}: ${esc(ex.title)}</div>
             ${solDetail}
-            <div style="margin-top: 0.35rem; font-size: 0.84rem; color: #334155;"><strong>Didaktische Erklärung:</strong> ${esc(ex.explanation)}</div>
+            <div style="margin-top: 0.35rem; font-size: 0.84rem; color: #334155;"><strong>Erklärung:</strong> ${esc(ex.explanation)}</div>
           </div>
         `;
       });
@@ -452,13 +404,13 @@ window.SK_TEACHER = (function () {
   }
 
   function copyWorksheetAsText() {
+    const { modTitle, items } = getSelectedItems();
     const incTheory = document.getElementById("ws-cb-theory")?.checked !== false;
     const incEx = document.getElementById("ws-cb-exercises")?.checked !== false;
     const incSolutions = document.getElementById("ws-cb-solutions")?.checked !== false;
-    const title = document.getElementById("ws-input-title")?.value || "Arbeitsblatt";
 
-    let chunks = [`# ${title}\n`];
-    activeItems.forEach((item) => {
+    const chunks = [`# Arbeitsblatt: ${modTitle}\n`];
+    items.forEach((item) => {
       if ((item.type === "theory" || item.type === "genre") && !incTheory) return;
       if (item.type === "exercise" && !incEx) return;
       chunks.push(formatItemAsText(item.type, item.obj, incSolutions));
@@ -466,17 +418,8 @@ window.SK_TEACHER = (function () {
     });
 
     navigator.clipboard.writeText(chunks.join("\n")).then(() => {
-      window.SK_APP.showToast("Gesamtes Arbeitsblatt als Text/Markdown kopiert.");
+      window.SK_APP.showToast("Arbeitsblatt als Text/Markdown kopiert.");
     });
-  }
-
-  function clearWorksheetCart() {
-    window.SK_APP.state.worksheetCart = [];
-    window.SK_APP.saveState();
-    window.SK_APP.renderAll();
-    activeItems = collectItemsFromCartOrCurrent();
-    renderWorksheetPreview();
-    window.SK_APP.showToast("Arbeitsblatt-Sammelkorb geleert.");
   }
 
   function initTeacherModalEvents() {
@@ -492,9 +435,9 @@ window.SK_TEACHER = (function () {
     }
 
     [
-      "ws-input-school",
+      "ws-select-module",
+      "ws-select-level",
       "ws-input-track",
-      "ws-input-title",
       "ws-cb-theory",
       "ws-cb-exercises",
       "ws-cb-hints",
@@ -512,17 +455,12 @@ window.SK_TEACHER = (function () {
 
     const copyAllBtn = document.getElementById("btn-ws-copy-all");
     if (copyAllBtn) copyAllBtn.addEventListener("click", copyWorksheetAsText);
-
-    const clearCartBtn = document.getElementById("btn-ws-clear-cart");
-    if (clearCartBtn) clearCartBtn.addEventListener("click", clearWorksheetCart);
   }
 
   document.addEventListener("DOMContentLoaded", initTeacherModalEvents);
 
   return {
-    copySingleItem,
     openWorksheetModal,
-    openWorksheetForModule,
     printWorksheet
   };
 })();
