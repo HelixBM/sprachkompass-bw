@@ -640,16 +640,19 @@ window.SK_DATA.modules.operatoren = {
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Zitiertechnik & Analyse-Operatoren („Analysieren / Untersuchen“, „Charakterisieren“, „Begründen“)",
-      rule: "In der 2BFS und im BG gilt bei Textaufgaben: Keine Behauptung ohne Textbeleg! Man unterscheidet das direkte Zitat (wörtlich in Anführungszeichen) und das indirekte Zitat (sinngemäß im Konjunktiv I mit „vgl. Z. ...“).",
-      probe: "Der 3-Schritt für „Analysieren / Untersuchen“ (Inhalt – Form – Wirkung):\n1. Was wird gesagt / welches sprachliche Mittel liegt vor? (Benennung + Zitat mit Zeilenangabe)\n2. Wie ist es gestaltet?\n3. Welche Funktion / Wirkung hat das für den Leser oder die Argumentation?",
+      title: "Offizielle Prüfungsoperatoren der 2BFS-Abschlussprüfung (IBBW) & Zitiertechnik",
+      rule: "In der Abschlussprüfung der zweijährigen Berufsfachschule (2BFS) und im BG legen die offiziellen Operatoren des Kultusministeriums (IBBW) genau fest, welche Denkleistung in den Anforderungsbereichen I, II und III erwartet wird. Jede Textaussage in einer Interpretation oder Zusammenfassung muss zudem korrekt am Text (mit Zeilen- bzw. Versangabe) belegt werden.",
+      probe: "Zitier- und Beleg-Regel:\n• Direktes Zitat: Wörtliche Übernahme in Anführungszeichen mit Zeilen- oder Versangabe, z. B. Ben fühlt sich „wie eine verdammte Braut“ (Z. 10).\n• Indirektes Zitat (Sinngemäße Wiedergabe): Eigene Worte im Konjunktiv I mit vgl.-Angabe, z. B. Laut der Studie denke jedes siebte Kind über einen Eingriff nach (vgl. Z. 15).",
       table: {
-        headers: ["Zitierform / Operator", "Korrekte Umsetzung", "Musterbeispiel mit korrekter Zeichensetzung"],
+        headers: ["Operator (IBBW)", "Anforderungsbereich", "Offizielle Definition & Erwartung in der Prüfung", "Formulierungshilfe"],
         rows: [
-          ["Direktes Zitat (ganzer Satz / Wortgruppe)", "In „...“, Auslassungen mit [...], dahinter (Z. X–Y)", "Die Autorin warnt vor einem „schleichenden Verlust sozialer Kompetenzen“ (Z. 14 f.)."],
-          ["Indirektes Zitat (Paraphrase)", "Eigene Worte + Konjunktiv I + (vgl. Z. X)", "Laut dem Verfasser nehme die Zahl pflegebedürftiger Menschen stetig zu (vgl. Z. 22–25)."],
-          ["Operator: Analysieren / Untersuchen", "Merkmale von Inhalt, Aufbau und Sprache herausarbeiten und ihre Funktion deuten", "Durch die Metapher „Bildung als Schlüssel“ (Z. 8) verdeutlicht der Autor anschaulich, dass Sprachkompetenz den Zugang zum Arbeitsmarkt eröffnet."],
-          ["Operator: Begründen", "Eine Aussage durch sachliche Argumente, Fachwissen und Beispiele absichern", "Diese Maßnahme ist notwendig, da wissenschaftliche Untersuchungen belegen, dass ..."]
+          ["nutzen", "AFB I", "Informationen aus unterschiedlichen Quellen, Materialien oder Texten zielgerichtet für die eigene Argumentation verwenden", "Wie aus der Statistik des Umweltbundesamtes (Material 3) hervorgeht, ..."],
+          ["zusammenfassen", "AFB I, II", "Inhalt oder Hauptaussagen komprimiert, sachlich, im Präsens und in eigenen Worten (bei Sachtexten im Konjunktiv I) wiedergeben", "Die Autorin legt zunächst dar, dass ... Darüber hinaus verweist sie darauf, dass ..."],
+          ["sich auseinandersetzen mit", "AFB II, III", "Eine Aussage oder Problemstellung argumentativ und urteilend abwägen", "Gegen die Annahme, dass ..., spricht jedoch die Tatsache, dass ..."],
+          ["beurteilen", "AFB II, III", "Einen Sachverhalt, eine Aussage oder eine Figur auf Basis von Kriterien bzw. begründeten Wertmaßstäben einschätzen", "Beurteilt man dieses Verhalten unter dem Aspekt des Gesundheitsschutzes, so zeigt sich ..."],
+          ["interpretieren", "AFB I, II, III", "Auf Grundlage einer Analyse Sinnzusammenhänge erschließen und durch das Zusammenspiel von Inhalt, Form und Sprache zu einer Gesamtdeutung gelangen", "Durch den Kontrast zwischen „Glückspilz“ und „Krüppel“ (Z. 57) wird Bens innere Zerrissenheit deutlich."],
+          ["entwickeln", "AFB III", "Wissen, Analyseergebnisse und eigene Ideen zusammenführen und zu einem eigenständigen Konzept oder Text (Gestaltendes Interpretieren) gelangen", "Beim Verfassen des Tagebucheintrags / Dialogs wird die Gefühlslage der Figur durch ... gestaltet."],
+          ["verfassen", "AFB I, II, III", "Auf Grundlage von Materialien oder Texten wesentliche Aspekte in informierender oder argumentierender Form adressatenbezogen und zielorientiert darlegen", "Zusammenfassend lässt sich der Standpunkt vertreten, dass ..."]
         ]
       }
     },

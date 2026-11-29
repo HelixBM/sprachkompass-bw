@@ -69,16 +69,16 @@ window.SK_DATA.meta = {
     "2BFS": {
       id: "2BFS",
       label: "2BFS",
-      fullName: "Zweijährige Berufsfachschule (Schwerpunkte Pflege / Hauswirtschaft – Mittlerer Bildungsabschluss)",
+      fullName: "Zweijährige Berufsfachschule (Schwerpunkte Pflege / Hauswirtschaft – Fachschulreife)",
       defaultLevels: [2, 3],
-      examInfo: "Mittlerer Bildungsabschluss BW (allgemeinbildendes Fach Deutsch): Textbeschreibung (Kurzprosa/Lyrik), Sachtextanalyse mit Erörterung, Ganzschrift."
+      examInfo: "Abschlussprüfung Deutsch (180 Min., Wahl 1 aus 4 Aufgaben): Typ I Materialgestützte Stellungnahme, Typ II Stellungnahme auf Grundlage eines Sachtextes, Typ III Textinterpretation (Prosa/Lyrik), Typ IV Gestaltendes Interpretieren."
     },
     "BG": {
       id: "BG",
       label: "BG (EG / BTG / SG)",
       fullName: "Berufliches Gymnasium (Ernährungswissenschaftliches EG, Biotechnologisches BTG, Sozialwissenschaftliches SG)",
       defaultLevels: [3, 4],
-      examInfo: "Abitur BW (allgemeinbildendes Fach Deutsch): Werkimmanente Interpretation & Werkvergleich, Gedichtinterpretation, Analyse & Erörterung pragmatischer Texte, Materialgestütztes Schreiben."
+      examInfo: "Abitur BW (Wahl aus den offiziellen Aufgabenarten): 1. Interpretation im Kontext (Drama/Roman & Werkvergleich), 2. Interpretation Kurzprosa (Kurzgeschichte/Parabel), 3. Gedichtinterpretation & Gedichtvergleich, 4. Erörterung literarischer Texte, 5. Analyse & Erörterung pragmatischer Texte, 6. Materialgestütztes argumentierendes Schreiben, 7. Materialgestütztes informierendes Schreiben, 8. Dossiergestützter Essay."
     }
   },
 

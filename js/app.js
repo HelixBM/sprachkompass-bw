@@ -1302,7 +1302,7 @@ window.SK_APP = (function () {
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
               <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Wähle eine Textart:</span>
               <button type="button" class="btn-teacher-toggle" id="btn-toggle-all-genres" style="font-size: 0.78rem; padding: 0.2rem 0.5rem;">
-                ${state.showAllGenres ? "Nur aktuelle Stufe zeigen" : "Alle 9 Textarten anzeigen"}
+                ${state.showAllGenres ? "Nur aktuelle Stufe zeigen" : "Alle " + (mod.genres || []).length + " Themen anzeigen"}
               </button>
             </div>
             <div class="genre-selector-bar">
