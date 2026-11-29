@@ -1,6 +1,6 @@
 /* ==========================================================================
    SprachKompass – Mathilde-Weber-Schule
-   Hauptanwendung, Progressive Disclosure, Übungs-Engines & LocalStorage
+   Hauptanwendung, Worked Examples, Retrieval Practice & Diagnostisches Feedback
    ========================================================================== */
 
 window.SK_APP = (function () {
@@ -223,7 +223,7 @@ window.SK_APP = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Dashboard Rendering (Calm Overview + Discreet Curriculum Reference)
+     Dashboard Rendering
      ------------------------------------------------------------------------ */
   function renderDashboard() {
     const overall = getAllStats();
@@ -257,7 +257,6 @@ window.SK_APP = (function () {
       </div>
     `;
 
-    // Clean Topic Grid
     window.SK_DATA.meta.pillars.forEach((pillar) => {
       if (pillar.id === "uebersicht") return;
       html += `
@@ -294,7 +293,6 @@ window.SK_APP = (function () {
       html += `</div>`;
     });
 
-    // Discreet collapsible reference table for teachers & students (no clutter!)
     html += `
       <details class="disclosure-panel" style="margin-top: 2.25rem;">
         <summary>Orientierung: Zuordnung der Niveaustufen zu den Bildungsgängen (VABO, AVDual, 2BFS, BG)</summary>
@@ -346,7 +344,7 @@ window.SK_APP = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Theory Card Rendering with Progressive Disclosure (Zero Badge Clutter)
+     Theory Card Rendering with Worked Examples & Retrieval Practice Trigger
      ------------------------------------------------------------------------ */
   function renderTheoryCard(th) {
     let innerHtml = `
@@ -354,6 +352,19 @@ window.SK_APP = (function () {
         <strong>Grundregel:</strong> ${escapeHtml(th.rule).replace(/\n/g, "<br>")}
       </div>
     `;
+
+    // Worked Example (Schritt-für-Schritt-Lösungsweg)
+    if (th.workedExample && Array.isArray(th.workedExample.steps)) {
+      innerHtml += `
+        <div class="worked-example-box">
+          <div class="worked-example-title">Beispiel-Lösungsweg Schritt für Schritt</div>
+          <div><strong>Beispiel:</strong> ${escapeHtml(th.workedExample.sentence)}</div>
+          <ol class="worked-steps-list">
+            ${th.workedExample.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ol>
+        </div>
+      `;
+    }
 
     if (th.table && Array.isArray(th.table.headers)) {
       innerHtml += `
@@ -460,6 +471,18 @@ window.SK_APP = (function () {
         </details>
       `;
     }
+
+    // Active Retrieval Practice Trigger (hides the reference sheet so the learner retrieves from memory)
+    innerHtml += `
+      <div class="retrieval-cta-bar no-print">
+        <span style="font-size: 0.85rem; color: var(--text-secondary);">
+          Tipp für besseren Lernerfolg: Übe möglichst aus dem Gedächtnis, ohne oben in der Tabelle nachzuschauen.
+        </span>
+        <button type="button" class="btn btn-sm btn-start-retrieval">
+          Erklärung ausblenden & üben
+        </button>
+      </div>
+    `;
 
     return `
       <div class="card" id="card-${escapeHtml(th.id)}">
@@ -639,10 +662,11 @@ window.SK_APP = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Interactive Exercise Card Rendering (Zero Badge Clutter)
+     Interactive Exercise Card Rendering with Elaborative Feedback & Reset
      ------------------------------------------------------------------------ */
-  function renderExerciseCard(ex, moduleId) {
+  function renderExerciseCard(ex, moduleId, indexInLevel, totalInLevel) {
     const isSolved = Boolean(state.solvedExercises[ex.id]);
+    const numberPrefix = totalInLevel > 1 ? `Übung ${indexInLevel + 1}: ` : "Übung: ";
 
     let bodyHtml = "";
 
@@ -723,7 +747,7 @@ window.SK_APP = (function () {
         bodyHtml += `
           <div class="felder-slot ${fm.cls}">
             <div class="felder-slot-header">${fm.label}</div>
-            <select class="exercise-select ex-field-select" data-field="${fm.key}" style="width: 100%; font-size: 0.85rem;">
+            <select class="exercise-select ex-field-select" data-field="${fm.key}" data-label="${escapeHtml(fm.label)}" style="width: 100%; font-size: 0.85rem;">
               <option value="">— Wählen —</option>
               ${opts}
             </select>
@@ -774,7 +798,7 @@ window.SK_APP = (function () {
     return `
       <div class="exercise-card ${isSolved ? "solved" : ""}" id="ex-${escapeHtml(ex.id)}" data-ex-id="${escapeHtml(ex.id)}" data-module="${escapeHtml(moduleId)}" data-level="${ex.level}">
         <div class="card-header">
-          <h2 class="card-title">Übung: ${escapeHtml(ex.title)}</h2>
+          <h2 class="card-title">${escapeHtml(numberPrefix + ex.title)}</h2>
           ${
             isSolved
               ? `<span style="font-size: 0.82rem; font-weight: 600; color: var(--success);">Gelöst</span>`
@@ -785,14 +809,19 @@ window.SK_APP = (function () {
         <p class="exercise-prompt">${escapeHtml(ex.prompt).replace(/\n/g, "<br>")}</p>
         ${bodyHtml}
 
-        <div class="no-print" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.15rem;">
-          <button type="button" class="btn btn-primary btn-check-exercise">Überprüfen</button>
-          <button type="button" class="btn btn-hint-exercise">Tipp anzeigen</button>
-          <button type="button" class="btn btn-solve-exercise">Lösung zeigen</button>
+        <div class="no-print" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.15rem; justify-content: space-between;">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-check-exercise">Überprüfen</button>
+            <button type="button" class="btn btn-hint-exercise">Tipp / Probe</button>
+            <button type="button" class="btn btn-solve-exercise">Lösung zeigen</button>
+          </div>
+          <button type="button" class="btn btn-reset-exercise" title="Auswahl leeren und Aufgabe noch einmal aus dem Gedächtnis üben">
+            Noch einmal üben
+          </button>
         </div>
 
         <div class="feedback-box hint ex-hint-box">
-          <strong>Tipp / Probe:</strong> ${escapeHtml(ex.hint)}
+          <strong>Denk-Hilfe & Probe:</strong> ${escapeHtml(ex.hint)}
         </div>
         <div class="feedback-box ex-result-box ${state.showAllSolutions ? "visible success" : ""}">
           ${state.showAllSolutions ? `<strong>Erklärung:</strong> ${escapeHtml(ex.explanation)}` : ""}
@@ -802,6 +831,15 @@ window.SK_APP = (function () {
   }
 
   function bindExerciseEvents(container) {
+    // Bind Retrieval Practice Button on Theory cards
+    container.querySelectorAll(".btn-start-retrieval").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.currentTab = "exercises";
+        renderModulePage(state.currentModule);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
     container.querySelectorAll(".exercise-card").forEach((card) => {
       const exId = card.getAttribute("data-ex-id");
       const modId = card.getAttribute("data-module");
@@ -829,8 +867,31 @@ window.SK_APP = (function () {
         });
       }
 
-      const solveBtn = card.querySelector(".btn-solve-exercise");
       const resBox = card.querySelector(".ex-result-box");
+
+      // Reset / Retry Exercise button (for Retrieval Practice)
+      const resetExBtn = card.querySelector(".btn-reset-exercise");
+      if (resetExBtn) {
+        resetExBtn.addEventListener("click", () => {
+          card.querySelectorAll("select").forEach((sel) => {
+            sel.value = "";
+            sel.style.borderColor = "";
+          });
+          card.querySelectorAll(".mc-option-btn").forEach((b) => {
+            b.classList.remove("selected", "correct", "wrong");
+          });
+          if (resBox) {
+            resBox.className = "feedback-box ex-result-box";
+            resBox.innerHTML = "";
+          }
+          if (hintBox) {
+            hintBox.classList.remove("visible");
+          }
+        });
+      }
+
+      // Reveal Solution button
+      const solveBtn = card.querySelector(".btn-solve-exercise");
       if (solveBtn && resBox) {
         solveBtn.addEventListener("click", () => {
           if (ex.type === "token_classify") {
@@ -871,17 +932,19 @@ window.SK_APP = (function () {
             });
           }
 
-          resBox.className = "feedback-box ex-result-box visible success";
-          resBox.innerHTML = `<strong>Musterlösung & Erklärung:</strong> ${escapeHtml(ex.explanation)}`;
+          resBox.className = "feedback-box ex-result-box visible hint";
+          resBox.innerHTML = `<strong>Musterlösung eingeblendet:</strong> ${escapeHtml(ex.explanation)}<br><span style="font-size:0.84rem;">Klicke anschließend auf „Noch einmal üben“, um die Aufgabe selbstständig aus dem Gedächtnis zu lösen.</span>`;
         });
       }
 
+      // Check Exercise button with Diagnostic Elaborative Feedback
       const checkBtn = card.querySelector(".btn-check-exercise");
       if (checkBtn && resBox) {
         checkBtn.addEventListener("click", () => {
           let allCorrect = true;
           let correctCount = 0;
           let totalCount = 0;
+          const missedItems = [];
 
           if (ex.type === "token_classify") {
             totalCount = ex.tokens.length;
@@ -889,8 +952,12 @@ window.SK_APP = (function () {
               const idx = Number(sel.getAttribute("data-idx"));
               const isRight = sel.value === ex.tokens[idx].answer;
               sel.style.borderColor = isRight ? "var(--success)" : "var(--danger)";
-              if (isRight) correctCount++;
-              else allCorrect = false;
+              if (isRight) {
+                correctCount++;
+              } else {
+                allCorrect = false;
+                missedItems.push(`„${ex.tokens[idx].word}“`);
+              }
             });
           } else if (ex.type === "cloze_task") {
             totalCount = ex.items.length;
@@ -898,14 +965,19 @@ window.SK_APP = (function () {
               const idx = Number(sel.getAttribute("data-idx"));
               const isRight = sel.value === ex.items[idx].answer;
               sel.style.borderColor = isRight ? "var(--success)" : "var(--danger)";
-              if (isRight) correctCount++;
-              else allCorrect = false;
+              if (isRight) {
+                correctCount++;
+              } else {
+                allCorrect = false;
+                missedItems.push(`Satz ${idx + 1}`);
+              }
             });
           } else if (ex.type === "choice_task") {
             totalCount = 1;
             const selectedBtn = card.querySelector(".mc-option-btn.selected");
             if (!selectedBtn) {
               allCorrect = false;
+              missedItems.push("Noch keine Antwort ausgewählt");
             } else {
               const val = selectedBtn.getAttribute("data-val");
               if (val === ex.answer) {
@@ -914,23 +986,33 @@ window.SK_APP = (function () {
               } else {
                 selectedBtn.classList.add("wrong");
                 allCorrect = false;
+                missedItems.push("Die gewählte Option trifft noch nicht zu");
               }
             }
           } else if (ex.type === "feldermodell_task") {
             totalCount = 6;
             card.querySelectorAll(".ex-field-select").forEach((sel) => {
               const fk = sel.getAttribute("data-field");
+              const label = sel.getAttribute("data-label") || fk;
               const isRight = sel.value === ex.fields[fk].answer;
               sel.style.borderColor = isRight ? "var(--success)" : "var(--danger)";
-              if (isRight) correctCount++;
-              else allCorrect = false;
+              if (isRight) {
+                correctCount++;
+              } else {
+                allCorrect = false;
+                missedItems.push(label);
+              }
             });
             const stSel = card.querySelector(".ex-sentencetype-select");
             if (stSel) {
               const isStRight = stSel.value === ex.sentenceTypeAnswer;
               stSel.style.borderColor = isStRight ? "var(--success)" : "var(--danger)";
-              if (isStRight) correctCount++;
-              else allCorrect = false;
+              if (isStRight) {
+                correctCount++;
+              } else {
+                allCorrect = false;
+                missedItems.push("Stellungstyp des Satzes");
+              }
             }
           } else if (ex.type === "morphology_task") {
             totalCount = ex.items.length;
@@ -938,8 +1020,12 @@ window.SK_APP = (function () {
               const idx = Number(sel.getAttribute("data-idx"));
               const isRight = sel.value === ex.items[idx].answer;
               sel.style.borderColor = isRight ? "var(--success)" : "var(--danger)";
-              if (isRight) correctCount++;
-              else allCorrect = false;
+              if (isRight) {
+                correctCount++;
+              } else {
+                allCorrect = false;
+                missedItems.push(`„${ex.items[idx].stem}“`);
+              }
             });
           }
 
@@ -949,12 +1035,16 @@ window.SK_APP = (function () {
             card.classList.add("solved");
             resBox.className = "feedback-box ex-result-box visible success";
 
+            // Check if all exercises on this level in this module are solved
+            const levelExercises = mod.exercises.filter((e) => Number(e.level) === exLevel);
+            const allLevelSolved = levelExercises.every((e) => state.solvedExercises[e.id]);
+
             let nextStageHtml = "";
-            if (exLevel < 4) {
+            if (allLevelSolved && exLevel < 4) {
               const nextLvMeta = getLevelMeta(exLevel + 1);
               nextStageHtml = `
                 <div class="next-stage-banner no-print">
-                  <span>Stufe ${exLevel} erfolgreich abgeschlossen.</span>
+                  <span>Alle Übungen auf Stufe ${exLevel} erfolgreich gelöst.</span>
                   <button type="button" class="btn btn-sm btn-success btn-advance-level" data-next-level="${exLevel + 1}">
                     Weiter zu ${escapeHtml(nextLvMeta.short)}
                   </button>
@@ -976,8 +1066,11 @@ window.SK_APP = (function () {
 
             renderSidebar();
           } else {
+            // Elaborative diagnostic feedback: tell the learner WHICH items need review + provide the Probe scaffold
             resBox.className = "feedback-box ex-result-box visible error";
-            resBox.innerHTML = `<strong>Noch nicht ganz (${correctCount} von ${totalCount} richtig).</strong> Überprüfe die rot markierten Felder oder klicke auf „Tipp anzeigen“.`;
+            const missedText = missedItems.length > 0 ? `<br><strong>Bitte noch einmal prüfen:</strong> ${escapeHtml(missedItems.join(", "))}` : "";
+            const probeText = ex.hint ? `<br><strong>Denk-Hilfe / Probe zur Lösung:</strong> ${escapeHtml(ex.hint)}` : "";
+            resBox.innerHTML = `<strong>Noch nicht ganz (${correctCount} von ${totalCount} richtig).</strong>${missedText}${probeText}`;
           }
         });
       }
@@ -985,7 +1078,7 @@ window.SK_APP = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Aufsatztrainer Card Rendering (Focused Master-Detail & Progressive Disclosure)
+     Aufsatztrainer Card Rendering
      ------------------------------------------------------------------------ */
   function renderGenreCard(g) {
     const rulesHtml = g.rules
@@ -1065,7 +1158,7 @@ window.SK_APP = (function () {
         </details>
 
         <details class="disclosure-panel" ${state.presentationMode ? "open" : ""}>
-          <summary>Stil-Gegenüberstellung: Schwach vs. Stark</summary>
+          <summary>Stil-Gegenüberstellung: Schwach vs. Stark (Selbst-Check: Überlege erst selbst, wie du den linken Satz verbessern würdest)</summary>
           <div class="disclosure-body">
             ${styleHtml}
           </div>
@@ -1082,7 +1175,7 @@ window.SK_APP = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Module Page Rendering (Low Cognitive Load, Focused per Level)
+     Module Page Rendering
      ------------------------------------------------------------------------ */
   function renderModulePage(moduleId) {
     const mod = window.SK_DATA.modules[moduleId];
@@ -1116,7 +1209,7 @@ window.SK_APP = (function () {
           ${isAufsatz ? "Textarten & Checklisten" : "Nur Erklärung"}
         </button>
         <button type="button" class="module-tab ${state.currentTab === "exercises" ? "active" : ""}" data-tab="exercises">
-          ${isAufsatz ? "Wissens-Check" : "Nur Übung"}
+          ${isAufsatz ? "Wissens-Check" : "Nur Übung (ohne Spickzettel)"}
         </button>
         ${
           isFelder
@@ -1161,8 +1254,8 @@ window.SK_APP = (function () {
       }
 
       if (state.currentTab === "all") {
-        filteredExercises.forEach((ex) => {
-          html += renderExerciseCard(ex, moduleId);
+        filteredExercises.forEach((ex, idx) => {
+          html += renderExerciseCard(ex, moduleId, idx, filteredExercises.length);
         });
       }
     } else {
@@ -1182,8 +1275,8 @@ window.SK_APP = (function () {
         `;
       }
       if (state.currentTab === "all" || state.currentTab === "exercises") {
-        filteredExercises.forEach((ex) => {
-          html += renderExerciseCard(ex, moduleId);
+        filteredExercises.forEach((ex, idx) => {
+          html += renderExerciseCard(ex, moduleId, idx, filteredExercises.length);
         });
       }
     }

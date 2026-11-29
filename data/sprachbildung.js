@@ -26,6 +26,14 @@ window.SK_DATA.modules.wortbildung = {
       context: "all",
       title: "Vorsilben und Nachsilben: Wie aus einem Wort viele neue Wörter werden",
       rule: "Viele deutsche Wörter sind wie ein Baukasten aufgebaut:\n• Vor dem Wortstamm kann eine Vorsilbe (Präfix) stehen. Sie verändert den Sinn des Wortes: z. B. schließen -> auf-schließen, ab-schließen, ver-schließen.\n• Hinter dem Wortstamm kann eine Nachsilbe (Suffix) stehen. Sie macht zum Beispiel aus einem Verb oder Adjektiv ein Nomen (mit festem Artikel!) oder ein neues Adjektiv.",
+      workedExample: {
+        sentence: "Wie knackt man das Wort „die Unpünktlichkeit“?",
+        steps: [
+          "Schritt 1 (Vorsilbe abtrennen): „un-“ bedeutet „nicht“ (Gegenteil).",
+          "Schritt 2 (Wortstamm erkennen): „pünktlich“ (Adjektiv).",
+          "Schritt 3 (Nachsilbe prüfen): „-keit“ macht aus dem Adjektiv ein Nomen mit dem Artikel „die“ -> die Unpünktlichkeit."
+        ]
+      },
       probe: "Drei Nachsilben-Tricks für Nomen und Adjektive:\n1. Wörter mit der Endung -ung, -heit oder -keit sind IMMER Nomen, werden großgeschrieben und haben immer den Artikel „die“! (die Übung, die Gesundheit, die Pünktlichkeit)\n2. Die Endung -bar am Adjektiv bedeutet „man kann es tun“ (mach-bar = man kann es machen; les-bar = man kann es lesen).\n3. Die Endung -los oder -frei am Adjektiv bedeutet „ohne“ (fehler-los = ohne Fehler; kosten-frei = ohne Kosten).",
       table: {
         headers: ["Baustein", "Silbe", "Was bewirkt sie?", "Beispiele"],
@@ -422,6 +430,14 @@ window.SK_DATA.modules.konnektoren = {
       context: "all",
       title: "Sätze verbinden mit „und, aber, denn“, „deshalb“ und „weil“",
       rule: "Wenn du zwei Sätze mit einem Bindewort verbindest, musst du aufpassen, wo das Verb im zweiten Satz steht! Es gibt drei einfache Muster:\n1. Nach und, oder, aber, denn bleibt der Satz ganz normal: Zuerst kommt die Person (Subjekt), dann das Verb.\n2. Nach deshalb, trotzdem, danach, außerdem kommt SOFORT das Verb!\n3. Nach weil, dass, wenn, obwohl wandert das Verb ganz ans ENDE!",
+      workedExample: {
+        sentence: "Zwei Sätze verbinden: „Es regnet stark.“ + „Ich nehme einen Schirm mit.“",
+        steps: [
+          "Weg 1 mit „denn“ (Person + Verb): „Ich nehme einen Schirm mit, denn es [regnet] stark.“",
+          "Weg 2 mit „weil“ (Verb ans Ende): „Ich nehme einen Schirm mit, weil es stark [regnet].“",
+          "Weg 3 mit „Deshalb“ (Verb sofort danach): „Es regnet stark. Deshalb [nehme] ich einen Schirm mit.“"
+        ]
+      },
       probe: "Vergleiche denselben Satz mit „denn“, „deshalb“ und „weil“:\n• Mit denn: „Ich bleibe zu Hause, denn ich [bin] krank.“\n• Mit deshalb: „Ich bin krank. Deshalb [bleibe] ich zu Hause.“ (Verb direkt nach deshalb!)\n• Mit weil: „Ich bleibe zu Hause, weil ich krank [bin].“ (Verb ganz am Ende!)",
       table: {
         headers: ["Bindewort-Gruppe", "Wichtige Wörter", "Wo steht das Verb danach?", "Beispiel"],

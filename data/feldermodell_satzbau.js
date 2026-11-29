@@ -25,6 +25,14 @@ window.SK_DATA.modules.feldermodell = {
       context: "all",
       title: "Die Satzklammer im Aussagesatz: Warum das Verb den Satz einrahmt",
       rule: "Im deutschen Aussagesatz gibt es eine feste Regel für das Verb:\n• Das erste Verb (das sich an die Person anpasst: ich gehe, sie hat, er muss) steht immer auf Platz 2. Das ist die Linke Satzklammer.\n• Vor diesem Verb ist das Vorfeld (Platz 1). Dort darf immer nur EIN einziger Baustein stehen!\n• Wenn das Verb aus zwei Teilen besteht (z. B. „hat ... gekocht“, „muss ... lernen“, „nimmt ... mit“), wandert der zweite Verbteil ganz ans Ende in die Rechte Satzklammer. Die beiden Verbteile rahmen die Satzmitte (das Mittelfeld) wie eine Klammer ein.",
+      workedExample: {
+        sentence: "„Morgen schreiben wir im Unterricht einen kurzen Test.“",
+        steps: [
+          "Schritt 1 (Verb für die Linke Klammer suchen): Was ist das gebeugte Verb? -> „schreiben“ (Linke Satzklammer, Platz 2).",
+          "Schritt 2 (Vorfeld prüfen): Was steht allein vor dem Verb? -> „Morgen“ (Vorfeld, Platz 1).",
+          "Schritt 3 (Mittelfeld & Rechte Klammer): Alles nach „schreiben“ („wir im Unterricht einen kurzen Test“) steht im Mittelfeld; die Rechte Klammer bleibt hier leer, weil es nur ein Verb gibt."
+        ]
+      },
       probe: "Die Platz-1-Regel (Vorfeld):\nEgal ob am Satzanfang nur ein kurzes Wort („Heute“) oder eine längere Gruppe („Die neue Schülerin aus meiner Klasse“) steht – direkt danach muss immer das Verb in der Linken Satzklammer folgen!",
       felderDemos: [
         {
@@ -171,6 +179,24 @@ window.SK_DATA.modules.feldermodell = {
       sentenceTypeOptions: ["Aussagesatz (Verb auf Platz 2)", "Ja/Nein-Fragesatz (Verb auf Platz 1)", "Nebensatz (Verb am Ende)"],
       sentenceTypeAnswer: "Aussagesatz (Verb auf Platz 2)",
       explanation: "„Die Schülerin“ steht auf Platz 1 im Vorfeld. „hat“ steht in der Linken Klammer und „gekocht.“ am Ende in der Rechten Klammer. Dazwischen liegt das Mittelfeld."
+    },
+    {
+      id: "fm-ex-1b",
+      level: 1,
+      tracks: ["VABO", "AVDual"],
+      context: "all",
+      type: "choice_task",
+      title: "Die Platz-1-Regel (Vorfeld) beim Satzbau anwenden",
+      prompt: "Du stellst den Satz „Der Schüler fährt heute mit dem Bus zur Schule“ so um, dass „Heute“ am Anfang (im Vorfeld) steht. Welcher Satz ist richtig gebaut?",
+      hint: "Im Vorfeld hat nur EIN Baustein („Heute“) Platz! Direkt danach muss in der Linken Klammer sofort das Verb „fährt“ kommen.",
+      options: [
+        "Heute fährt der Schüler mit dem Bus zur Schule.",
+        "Heute der Schüler fährt mit dem Bus zur Schule.",
+        "Heute mit dem Bus fährt der Schüler zur Schule.",
+        "Heute fährt mit dem Bus zur Schule der."
+      ],
+      answer: "Heute fährt der Schüler mit dem Bus zur Schule.",
+      explanation: "Weil „Heute“ bereits das Vorfeld (Platz 1) besetzt, muss direkt danach das Verb „fährt“ in der Linken Satzklammer folgen. Das Subjekt „der Schüler“ rückt in das Mittelfeld."
     },
     {
       id: "fm-ex-2",

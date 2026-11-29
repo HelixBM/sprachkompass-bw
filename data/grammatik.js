@@ -25,6 +25,14 @@ window.SK_DATA.modules.wortarten = {
       context: "all",
       title: "Die 4 wichtigsten Wortarten: Nomen, Artikel, Verb und Adjektiv",
       rule: "Fast jeder Satz besteht aus diesen vier Grundbausteinen:\n• Nomen (Namenwörter) bezeichnen Menschen, Dinge oder Ideen. Man schreibt sie immer groß.\n• Artikel (Begleiter) stehen vor dem Nomen: der, die, das oder ein, eine.\n• Verben (Tuwörter) sagen, was jemand tut oder was passiert.\n• Adjektive (Wiewörter) beschreiben, wie jemand oder etwas ist.",
+      workedExample: {
+        sentence: "„Der schnelle Bus fährt.“",
+        steps: [
+          "Schritt 1 (Artikel & Nomen suchen): „Der“ ist der Begleiter (Artikel) zum großgeschriebenen Ding „Bus“ (Nomen).",
+          "Schritt 2 (Wie-Frage für das Adjektiv): Wie ist der Bus? -> „schnelle“ (Adjektiv, steht zwischen Artikel und Nomen).",
+          "Schritt 3 (Verb-Probe): Was tut der Bus? -> „fährt“ (Verb: ich fahre, er fährt)."
+        ]
+      },
       probe: "Drei einfache Tests:\n1. Nomen-Test: Kannst du der, die oder das davor setzen? (der Tisch, die Schule, das Buch)\n2. Verb-Test: Kannst du ich, du oder er/sie davor setzen? (ich lerne, du lernst, sie lernt)\n3. Adjektiv-Test: Frage „Wie ist es?“ und mache den Vergleichstest (schnell – schneller – am schnellsten).",
       table: {
         headers: ["Wortart", "Frage / Merkmal", "Beispiele"],
@@ -135,6 +143,37 @@ window.SK_DATA.modules.wortarten = {
       explanation: "„Die“ und „ein“ sind Artikel (Begleiter). „Schülerin“ und „Projekt“ sind Nomen (man schreibt sie groß). „freundliche“ und „neues“ sagen, wie die Schülerin und das Projekt sind (Adjektive). „beginnt“ sagt, was die Schülerin tut (Verb)."
     },
     {
+      id: "wa-ex-1b",
+      level: 1,
+      tracks: ["VABO", "AVDual"],
+      context: "all",
+      type: "cloze_task",
+      title: "Groß- oder Kleinschreibung mithilfe der Wortart entscheiden",
+      prompt: "Nomen schreibt man groß, Verben und Adjektive im Satz klein. Wähle mit der Artikel- oder Wie-Probe die richtige Schreibweise aus.",
+      hint: "Steht ein Artikel (der, die, das, ein, eine) davor -> Nomen (groß). Sagt es, wie etwas ist -> Adjektiv (klein).",
+      items: [
+        {
+          textBefore: "1. Für das Praktikum braucht er eine schriftliche",
+          options: ["Anmeldung (Nomen – die Anmeldung)", "anmeldung (Verb)", "anmelden (Adjektiv)"],
+          answer: "Anmeldung (Nomen – die Anmeldung)",
+          textAfter: "."
+        },
+        {
+          textBefore: "2. In der Pause trinken wir",
+          options: ["frisches (Adjektiv – wie ist das Wasser?)", "Frisches (Nomen)", "frischen (Verb)"],
+          answer: "frisches (Adjektiv – wie ist das Wasser?)",
+          textAfter: "Wasser."
+        },
+        {
+          textBefore: "3. Morgen",
+          options: ["schreiben (Verb – wir schreiben)", "Schreiben (Nomen)", "schriftlich (Adjektiv)"],
+          answer: "schreiben (Verb – wir schreiben)",
+          textAfter: "wir einen kurzen Text."
+        }
+      ],
+      explanation: "1. „eine schriftliche Anmeldung“ -> wegen „eine“ folgt ein Nomen (groß). 2. „frisches Wasser“ -> „frisches“ beschreibt, wie das Nomen „Wasser“ ist (Adjektiv, klein). 3. „wir schreiben“ -> Verb nach „Morgen“ (klein)."
+    },
+    {
       id: "wa-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
@@ -229,6 +268,14 @@ window.SK_DATA.modules.satzglieder = {
       context: "all",
       title: "Was gehört im Satz zusammen? Umstellprobe, Subjekt und Prädikat",
       rule: "Oft gehören mehrere Wörter im Satz fest zusammen und bilden einen Baustein (ein Satzglied). Welche Wörter zusammengehören, findest du durch Umstellen heraus: Alles, was beim Umstellen des Satzes zusammenbleibt, ist ein gemeinsamer Baustein!\nDie zwei wichtigsten Bausteine in jedem Satz sind:\n• Das Subjekt: Es antwortet auf die Frage „Wer oder was?“\n• Das Prädikat: Es besteht aus dem Verb (oder den Verben) und antwortet auf „Was tut jemand / was passiert?“",
+      workedExample: {
+        sentence: "„Am Morgen trinkt meine Schwester warmen Tee.“",
+        steps: [
+          "Schritt 1 (Prädikat / Verb suchen): Was tut jemand? -> „trinkt“ (steht auf Platz 2).",
+          "Schritt 2 (Subjekt mit Wer-Frage suchen): Wer oder was trinkt? -> „meine Schwester“ (beide Wörter gehören zusammen!).",
+          "Schritt 3 (Umstellprobe zur Kontrolle): „[Meine Schwester] trinkt [am Morgen] [warmen Tee].“"
+        ]
+      },
       probe: "Die Umstellprobe:\n1. [Heute] | [schreibt] | [der Schüler] | [einen Brief].\n2. [Der Schüler] | [schreibt] | [heute] | [einen Brief].\n3. [Einen Brief] | [schreibt] | [der Schüler] | [heute].\nDu siehst: „der Schüler“ und „einen Brief“ wandern immer gemeinsam. Das Verb „schreibt“ bleibt immer auf Platz 2!",
       table: {
         headers: ["Baustein (Satzglied)", "Wie fragst du danach?", "Beispiel"],
@@ -329,6 +376,24 @@ window.SK_DATA.modules.satzglieder = {
       explanation: "Wer erklärt? -> „Der Lehrer“ (Subjekt). Was tut er? -> „erklärt“ (Prädikat). Wem? -> „der Klasse“. Wann? -> „heute“. Wen oder was? -> „die neue Aufgabe“."
     },
     {
+      id: "sg-ex-1b",
+      level: 1,
+      tracks: ["VABO", "AVDual"],
+      context: "all",
+      type: "choice_task",
+      title: "Umstellprobe anwenden: Welche Wörter bilden zusammen ein Satzglied?",
+      prompt: "Gegeben ist der Satz: „Mein älterer Bruder repariert am Wochenende sein Fahrrad.“\nWelche Umstellung (Umstellprobe) ist richtig und zeigt die Satzglieder korrekt?",
+      hint: "Beim Umstellen bleibt das Verb „repariert“ auf Platz 2. Vor dem Verb darf nur EIN gemeinsamer Baustein stehen!",
+      options: [
+        "[Am Wochenende] | [repariert] | [mein älterer Bruder] | [sein Fahrrad].",
+        "[Am] | [Wochenende] | [mein älterer Bruder] | [repariert] | [sein Fahrrad].",
+        "[Fahrrad] | [repariert] | [mein älterer] | [Bruder am Wochenende sein].",
+        "[Am Wochenende] | [mein älterer Bruder] | [repariert] | [sein Fahrrad]."
+      ],
+      answer: "[Am Wochenende] | [repariert] | [mein älterer Bruder] | [sein Fahrrad].",
+      explanation: "„Am Wochenende“ wandert als gemeinsamer Baustein auf Platz 1, direkt danach folgt das Verb „repariert“ auf Platz 2, gefolgt vom Subjekt „mein älterer Bruder“ und „sein Fahrrad“."
+    },
+    {
       id: "sg-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
@@ -406,6 +471,13 @@ window.SK_DATA.modules.flexionen = {
       context: "all",
       title: "Die 4 Fälle (Wer? Wessen? Wem? Wen?): Warum sich der, die, das verändern",
       rule: "Nomen und ihre Begleiter (der, die, das) verändern im Satz ihre Form, je nachdem welche Rolle sie spielen. Es gibt im Deutschen genau 4 Fälle:\n• 1. Fall (Nominativ): Frage „Wer oder was?“ (der Freund, die Schule, das Buch)\n• 2. Fall (Genitiv): Frage „Wessen?“ – zeigt Besitz oder Zugehörigkeit (des Freundes, der Schule, des Buches)\n• 3. Fall (Dativ): Frage „Wem?“ oder „Wo?“ (dem Freund, der Schule, dem Buch)\n• 4. Fall (Akkusativ): Frage „Wen oder was?“ oder „Wohin?“ (den Freund, die Schule, das Buch)",
+      workedExample: {
+        sentence: "„Ich gebe [dem neuen Mitschüler] [den Stift].“",
+        steps: [
+          "Schritt 1 (Frage nach Person 1): WEM gebe ich etwas? -> „dem neuen Mitschüler“ (3. Fall / Dativ mit dem).",
+          "Schritt 2 (Frage nach Sache 2): WEN oder WAS gebe ich ihm? -> „den Stift“ (4. Fall / Akkusativ mit den)."
+        ]
+      },
       probe: "Der „der-Mann“-Trick:\nBei männlichen Wörtern mit „der“ (z. B. der Mann, der Tisch, der Bus) hat jeder der 4 Fälle einen eigenen Artikel: 1. der – 2. des – 3. dem – 4. den.\nWenn du unsicher bist, ob es im 3. oder 4. Fall steht, setze im Kopf kurz „der Mann“ ein:\n„Ich helfe [dem Mann]“ -> 3. Fall! Also heißt es auch im 3. Fall: „Ich helfe der Frau / dem Kind“.",
       table: {
         headers: ["Fall", "Frage", "Männlich (der)", "Weiblich (die)", "Sächlich (das)", "Mehrzahl (die)"],

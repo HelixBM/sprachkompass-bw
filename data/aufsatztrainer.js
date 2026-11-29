@@ -939,6 +939,37 @@ window.SK_DATA.modules.aufsatztrainer = {
       explanation: "Die vier offiziellen Aufgabentypen der 2BFS-Prüfung verlangen: Typ I = eigene These + Argumente aus Materialien & eigenen Gedanken; Typ II = 1. neutrale Zusammenfassung (Konjunktiv I) + 2. Stellungnahme mit Textbezug; Typ III = 1. Inhaltsangabe + 2. Interpretation (Situation/Titel, Figuren/lyrisches Ich, Aufbau, funktionale Sprachdeutung, Aussage); Typ IV = Perspektivwechsel (Tagebuch/Brief) oder Dialog mit Regieanweisungen."
     },
     {
+      id: "at-ex-3b",
+      level: 3,
+      tracks: ["2BFS"],
+      context: "all",
+      type: "cloze_task",
+      title: "Korrekturzeichen-Training (2BFS): Typische Aufsatzfehler erkennen und beheben",
+      prompt: "Die Lehrkraft hat am Rand deines Aufsatzes ein offizielles Korrekturzeichen (`Sb`, `Bl`, `Bg`) notiert. Wähle jeweils die korrigierte Satzfassung aus, die den Mangel behebt!",
+      hint: "Sb = Satzbau (Verbstellung im Nebensatz) | Bl = Fehlender Beleg (Zitat + Zeilenangabe) | Bg = Fehlende Begründung.",
+      items: [
+        {
+          textBefore: "1. Randkorrektur [Sb – Satzbau] bei: *„Obwohl Tanja B. gerne Kaffee trinkt, sie lehnt das Pfandsystem ab.“* -> Richtige Korrektur:",
+          options: ["„Obwohl Tanja B. gerne Kaffee trinkt, lehnt sie das Pfandsystem ab.“ (Verb folgt direkt nach dem Vorfeld-Nebensatz)", "„Obwohl Tanja B. trinkt gerne Kaffee, sie lehnt das Pfandsystem ab.“", "„Trotz Tanja B. gerne Kaffee trinkt, lehnt sie das Pfandsystem ab.“"],
+          answer: "„Obwohl Tanja B. gerne Kaffee trinkt, lehnt sie das Pfandsystem ab.“ (Verb folgt direkt nach dem Vorfeld-Nebensatz)",
+          textAfter: ""
+        },
+        {
+          textBefore: "2. Randkorrektur [Bl – Fehlender Beleg] in der Interpretation bei: *„Ben fühlt sich auf der Treppe hilflos.“* -> Richtige Korrektur:",
+          options: ["„Ben fühlt sich beim Hochtragen auf der Treppe hilflos, was im Vergleich „wie eine verdammte Braut“ (Z. 10) deutlich zum Ausdruck kommt.“", "„Ben fühlt sich auf der Treppe total hilflos und traurig.“", "„Im Text steht irgendwo, dass Ben hilflos ist.“"],
+          answer: "„Ben fühlt sich beim Hochtragen auf der Treppe hilflos, was im Vergleich „wie eine verdammte Braut“ (Z. 10) deutlich zum Ausdruck kommt.“",
+          textAfter: ""
+        },
+        {
+          textBefore: "3. Randkorrektur [Bg – Fehlende Begründung] in der Stellungnahme bei: *„Ein generelles Verbot von Schönheitsoperationen für Jugendliche ist sinnvoll.“* -> Richtige Ergänzung:",
+          options: ["„..., da Heranwachsende in der Pubertät die langfristigen körperlichen und seelischen Risiken eines solchen Eingriffs noch nicht zuverlässig abschätzen können.“", "„..., weil ich Operationen einfach nicht gut finde.“", "„..., und deshalb sollte man es verbieten.“"],
+          answer: "„..., da Heranwachsende in der Pubertät die langfristigen körperlichen und seelischen Risiken eines solchen Eingriffs noch nicht zuverlässig abschätzen können.“",
+          textAfter: ""
+        }
+      ],
+      explanation: "1. Nach einem vorangestellten Nebensatz folgt im Hauptsatz sofort das gebeugte Verb („lehnt sie...“ -> behebt `Sb`). 2. Jede Deutung braucht ein Zitat mit Zeilenangabe (`Bl`). 3. Eine These muss durch ein sachliches Argument begründet werden (`Bg`)."
+    },
+    {
       id: "at-ex-4",
       level: 4,
       tracks: ["BG"],
