@@ -1,109 +1,112 @@
 /* ==========================================================================
-   SprachKompass BW – Grammatik-Säulen 1–3:
-   1. Wortarten & Proben
-   2. Satzglieder & Satzproben
-   3. Flexionen (Deklination, Konjugation, Konjunktiv, Passiv)
+   SprachKompass – Mathilde-Weber-Schule
+   Grammatik-Module A1–A3 (Sprachlich gestuft von einfacher Sprache auf
+   Stufe 1 bis zur Oberstufen-Fachsprache auf Stufe 4)
    ========================================================================== */
 
 window.SK_DATA = window.SK_DATA || {};
 window.SK_DATA.modules = window.SK_DATA.modules || {};
 
 /* --------------------------------------------------------------------------
-   MODUL 1: WORTARTEN & PROBEN
+   MODUL A1: WORTARTEN
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.wortarten = {
   id: "wortarten",
-  title: "Wortarten & Bestimmungsproben",
-  kicker: "Grammatik-Säule 1 • Wortebene",
-  description: "Wörter sind die Bausteine jedes Satzes. Hier lernst du auf 4 Niveaustufen, wie man die 10 Wortarten mit sicheren Proben erkennt – vom Grundwortschatz bis zur Nominalisierung und zu Partizipialattributen in Fachtexten.",
+  title: "Wortarten",
+  kicker: "Grammatik",
+  description: "Wörter haben im Satz unterschiedliche Aufgaben. Hier lernst du Schritt für Schritt, wie du Wortarten sicher erkennst.",
 
   theory: [
+    /* STUFE 1: Einfache, klare Sprache ohne unnötige Fachbegriffe */
     {
       id: "wa-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Grundlagen: Die 4 wichtigsten Wortarten erkennen (Nomen, Verb, Adjektiv, Artikel)",
-      rule: "Mit drei einfachen Proben (Artikelprobe, Personalform-Probe, Wie-Probe/Steigerungsprobe) kannst du über 70 % aller Wörter in einem Text sofort bestimmen.",
-      probe: "1. Artikelprobe (Nomen): Kannst du der/die/das davor setzen? (die Pflege, der Vertrag, das Rezept)\n2. Konjugationsprobe (Verb): Kannst du ich/du/er davor setzen und verändert sich die Endung? (ich messe – er misst)\n3. Treppen-/Wie-Probe (Adjektiv): Passt das Wort zwischen Artikel und Nomen und lässt es sich steigern? (ein sauberer Verband – sauberer – am saubersten)",
+      title: "Die 4 wichtigsten Wortarten: Nomen, Artikel, Verb und Adjektiv",
+      rule: "Fast jeder Satz besteht aus diesen vier Grundbausteinen:\n• Nomen (Namenwörter) bezeichnen Menschen, Dinge oder Ideen. Man schreibt sie immer groß.\n• Artikel (Begleiter) stehen vor dem Nomen: der, die, das oder ein, eine.\n• Verben (Tuwörter) sagen, was jemand tut oder was passiert.\n• Adjektive (Wiewörter) beschreiben, wie jemand oder etwas ist.",
+      probe: "Drei einfache Tests:\n1. Nomen-Test: Kannst du der, die oder das davor setzen? (der Tisch, die Schule, das Buch)\n2. Verb-Test: Kannst du ich, du oder er/sie davor setzen? (ich lerne, du lernst, sie lernt)\n3. Adjektiv-Test: Frage „Wie ist es?“ und mache den Vergleichstest (schnell – schneller – am schnellsten).",
       table: {
-        headers: ["Wortart", "Fachbegriff", "Erkennungs-Probe", "Beispiel (Alltag)", "Beispiel (Gesundheit / Ernährung)"],
+        headers: ["Wortart", "Frage / Merkmal", "Beispiele"],
         rows: [
-          ["Namenwort", "Nomen (Substantiv)", "Artikelprobe (der/die/das), Großschreibung", "der Betrieb, die Bewerbung", "die Hygiene, der Blutdruck, das Eiweiß"],
-          ["Begleiter", "Artikel", "Steht vor dem Nomen (bestimmt / unbestimmt)", "der, die, das / ein, eine", "die Station, eine Tablette"],
-          ["Tuwort / Zeitwort", "Verb", "Ich-/Er-Probe (Personalform & Zeitform)", "arbeiten, schreiben, planen", "pflegen, desinfizieren, kochen"],
-          ["Wiewort", "Adjektiv", "Wie ist etwas? Steht zwischen Artikel & Nomen", "pünktlich, freundlich, neu", "steril, vitaminreich, fiebrig"]
+          ["Nomen (Namenwort)", "Wer oder was? Wird immer großgeschrieben.", "der Schüler, die Pause, das Heft, die Hilfe"],
+          ["Artikel (Begleiter)", "Steht vor dem Nomen.", "Bestimmt: der, die, das | Unbestimmt: ein, eine"],
+          ["Verb (Tuwort)", "Was tut jemand? Verändert seine Endung.", "lernen, schreiben, kochen, helfen, sein"],
+          ["Adjektiv (Wiewort)", "Wie ist etwas?", "neu, freundlich, pünktlich, warm, gesund"]
         ]
       },
       examples: [
-        { context: "alltag", text: "Die neue Praktikantin (Nomen) schreibt (Verb) heute einen kurzen Bericht (Nomen)." },
-        { context: "pflege", text: "Der erfahrene Pfleger (Nomen) kontrolliert (Verb) den niedrigen Puls (Nomen)." }
+        { context: "all", text: "Die neue Schülerin (Artikel + Adjektiv + Nomen) schreibt (Verb) einen kurzen Text (Artikel + Adjektiv + Nomen)." }
       ]
     },
+
+    /* STUFE 2: Verständliche Schulsprache (AVDual / Einstieg 2BFS) */
     {
       id: "wa-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Pronomen, Präpositionen mit Kasus-Signal & Verbgruppen (Voll-, Hilfs-, Modalverb)",
-      rule: "Verben treten oft als Team auf: Vollverben tragen die Bedeutung, Hilfsverben (sein, haben, werden) bilden Zeiten und Passiv, Modalverben (müssen, können, dürfen, sollen, wollen, mögen) drücken Notwendigkeit oder Möglichkeit aus. Präpositionen verlangen immer einen bestimmten Fall (Kasus)!",
-      probe: "Ersatzprobe für Pronomen (Fürwörter): Ein Pronomen steht FÜR ein Nomen (Die Bewohnerin schläft → Sie schläft) oder begleitet es (ihr Zimmer, dieser Verband).\nKasus-Test für Präpositionen: Setze nach der Präposition „der Mann“ ein → wird daraus „dem Mann“ (Dativ), „den Mann“ (Akkusativ) oder „des Mannes“ (Genitiv)?",
+      title: "Verbgruppen (Voll-, Hilfs-, Modalverb), Pronomen und Präpositionen",
+      rule: "Oft stehen zwei Verben in einem Satz. Dann hilft ein Hilfsverb (haben, sein, werden) oder ein Modalverb (müssen, können, dürfen, wollen, sollen) dem Hauptverb (Vollverb).\nPronomen (Fürwörter wie er, sie, mein, dieser) ersetzen oder begleiten ein Nomen, damit du nicht immer dasselbe Wort wiederholen musst.\nPräpositionen (Verhältniswörter wie mit, nach, für, ohne, in, auf) zeigen Ort, Zeit oder Grund an und bestimmen den Fall des nächsten Nomens.",
+      probe: "So unterscheidest du Präpositionen mit dem 3. Fall (Dativ) und 4. Fall (Akkusativ):\n• Nach aus, bei, mit, nach, seit, von, zu folgt immer der 3. Fall (Wem? -> mit dem Bus, nach der Pause).\n• Nach durch, für, gegen, ohne, um folgt immer der 4. Fall (Wen oder was? -> für den Beruf, ohne den Schlüssel).\n• Bei in, an, auf, über, unter, vor, hinter, neben, zwischen gilt: Frage „Wo?“ = 3. Fall (im Raum) | Frage „Wohin?“ = 4. Fall (in den Raum).",
       table: {
-        headers: ["Kategorie", "Unterarten", "Funktion im Satz", "Typische Vertreter & Merkhilfe"],
+        headers: ["Wortart", "Aufgabe im Satz", "Wichtige Wörter"],
         rows: [
-          ["Verbgruppen", "Vollverb / Hilfsverb / Modalverb", "Bedeutung vs. Grammatik (Perfekt/Passiv) vs. Modalität", "Hilfsverben: haben, sein, werden | Modalverben: müssen, dürfen, können, sollen"],
-          ["Pronomen", "Personal-, Possessiv-, Demonstrativ-, Relativpronomen", "Vermeiden Wortwiederholungen, stellen Bezüge im Text her", "ich, ihm, sie | mein, ihr, unser | dieser, jene | der, die, welches"],
-          ["Präpositionen mit Dativ", "Verhältniswörter (Wo? Mit wem?)", "Zwingen das folgende Nomen in den 3. Fall (Dativ)", "aus, bei, mit, nach, seit, von, zu, gegenüber (Merkwort: mit dem...)"],
-          ["Präpositionen mit Akkusativ", "Verhältniswörter (Wohin? Für wen?)", "Zwingen das folgende Nomen in den 4. Fall (Akkusativ)", "durch, für, gegen, ohne, um (Merkwort: DOGFU)"],
-          ["Wechselpräpositionen", "Dativ (Wo?) oder Akkusativ (Wohin?)", "Ort/Stillstand = Dativ | Richtung/Bewegung = Akkusativ", "in, an, auf, über, unter, vor, hinter, neben, zwischen"]
+          ["Hilfsverb", "Bildet zusammengesetzte Zeiten (z. B. ich habe gelernt) und das Passiv", "haben, sein, werden"],
+          ["Modalverb", "Drückt aus, ob man etwas tun muss, kann, darf, soll oder will", "müssen, können, dürfen, sollen, wollen, mögen"],
+          ["Pronomen (Fürwort)", "Steht für ein Nomen (Personalpronomen) oder zeigt Besitz an (Possessivpronomen)", "ich, dir, ihm, sie, wir | mein, dein, ihr, unser | dieser, jeder"],
+          ["Präposition", "Steht vor einem Nomen und verlangt einen festen Fall (3. oder 4. Fall)", "mit, nach, bei, von, zu (3. Fall) | für, ohne, durch, gegen (4. Fall) | in, auf, an (Wo/Wohin?)"]
         ]
       },
       examples: [
-        { context: "alltag", text: "Nach dem Gespräch (Dativ) muss (Modalverb) er (Personalpronomen) den Vertrag für die Ausbildung (Akkusativ) unterschreiben (Vollverb)." },
-        { context: "pflege", text: "Die Fachkraft legt die Kompresse auf die Wunde (Wohin? → Akkusativ). Danach liegt die Kompresse auf der Wunde (Wo? → Dativ)." }
+        { context: "all", text: "Nach dem Unterricht (Präposition + 3. Fall) muss (Modalverb) sie (Pronomen) noch für die Prüfung (Präposition + 4. Fall) lernen (Vollverb)." }
       ]
     },
+
+    /* STUFE 3: Standard-Schulsprache für die 2BFS (Mittlerer Bildungsabschluss) */
     {
       id: "wa-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Die 10 Wortarten im System: Flektierbar vs. Unflektierbar & Konjunktion vs. Adverb",
-      rule: "Die deutsche Grammatik teilt alle 10 Wortarten in zwei Hauptgruppen: 1. Flektierbare (veränderbare) Wortarten (lassen sich deklinieren, konjugieren oder steigern) und 2. Unflektierbare Wortarten (bleiben immer exakt gleich). Besonders wichtig für Aufsätze ist der Unterschied zwischen Adverb, Konjunktion (nebenordnend) und Subjunktion (unterordnend).",
-      probe: "Veränderungsprobe: Kann das Wort seine Endung je nach Fall, Zahl oder Person ändern? Ja → flektierbar. Nein → unflektierbar.\nUnterschied Präposition vs. Subjunktion: Nach einer Präposition folgt ein Nomen/Pronomen (Trotz der Erkältung...). Nach einer Subjunktion folgt ein ganzer Nebensatz mit dem Verb am Ende (Obwohl er erkältet ist...).",
+      title: "Systematik der 10 Wortarten: Veränderbar vs. Unveränderbar & Bindewörter",
+      rule: "Alle zehn Wortarten lassen sich in zwei Gruppen einteilen:\n1. Veränderbare (flektierbare) Wortarten passen ihre Endung im Satz an (Nomen, Artikel, Pronomen, Zahlwort/Numerale, Adjektiv, Verb).\n2. Unveränderbare (unflektierbare) Wortarten behalten immer exakt dieselbe Form (Adverb, Präposition, Konjunktion/Subjunktion, Partikel).\nFür das Schreiben von Aufsätzen ist besonders der Unterschied zwischen Präposition (trotz), Subjunktion (obwohl) und Adverb (trotzdem) wichtig.",
+      probe: "Trotz – Obwohl – Trotzdem sicher unterscheiden:\n• Nach einer Präposition (trotz, wegen) folgt nur ein Nomen im Genitiv: „Trotz des starken Regens...“\n• Nach einer Subjunktion (obwohl, weil) folgt ein Nebensatz mit dem Verb am Ende: „Obwohl es stark regnete,...“\n• Nach einem Konjunktionaladverb (trotzdem, deshalb) im Hauptsatz folgt sofort das gebeugte Verb: „Es regnete stark, trotzdem gingen wir...“",
       table: {
-        headers: ["Hauptgruppe", "Wortart", "Veränderbarkeit (Flexion)", "Beispiele (Alltag & Fachtext)"],
+        headers: ["Gruppe", "Wortart", "Merkmal", "Beispiele"],
         rows: [
-          ["Flektierbar (5)", "1. Nomen | 2. Artikel | 3. Pronomen | 4. Numerale (Zahlwort) | 5. Adjektiv", "Deklinierbar (Kasus, Numerus, Genus); Adjektive auch komparierbar (steigerbar)", "die erste Messung, gesündere Mahlzeiten, jeglicher Kontakt"],
-          ["Flektierbar", "6. Verb", "Konjugierbar (Person, Numerus, Tempus, Modus, Genus Verbi)", "dokumentierte, sei verabreicht worden, erwärmen"],
-          ["Unflektierbar (4)", "7. Adverb (Umstandswort)", "Nicht veränderbar – kann allein im Vorfeld stehen!", "heute, dort, deshalb, trotzdem, sehr, folglich"],
-          ["Unflektierbar", "8. Präposition (Verhältniswort)", "Nicht veränderbar – regiert einen Kasus beim Bezugsnomen", "während (des Dienstes), infolge (eines Mangels), laut (Bericht)"],
-          ["Unflektierbar", "9. Konjunktion / Subjunktion", "Verbindet Hauptsätze (und, denn, aber) oder leitet Nebensätze ein (weil, sodass, obwohl)", "denn, sondern | obwohl, während (er schläft), sofern"],
-          ["Unflektierbar", "10. Partikel / Interjektion", "Grad-, Fokus- oder Abtönungspartikeln ohne Satzgliedwert", "ziemlich, sogar, doch, eben, leider"]
+          ["Veränderbar", "1. Nomen | 2. Artikel | 3. Pronomen | 4. Numerale | 5. Adjektiv", "Deklinierbar (Fall, Zahl, Geschlecht); Adjektive sind steigerbar", "die zweite Aufgabe, ein besseres Ergebnis, dieser Vorschlag"],
+          ["Veränderbar", "6. Verb", "Konjugierbar (Person, Zahl, Zeitform, Aktiv/Passiv, Konjunktiv)", "erklärte, wird geprüft, habe gesagt"],
+          ["Unveränderbar", "7. Adverb (Umstandswort)", "Bezeichnet Ort, Zeit, Grund oder Art; kann allein vor dem Verb stehen", "heute, dort, deshalb, trotzdem, leider, sehr"],
+          ["Unveränderbar", "8. Präposition", "Steht vor einer Nomengruppe und bestimmt deren Fall", "während (der Pause), trotz (des Fehlers), laut (Bericht)"],
+          ["Unveränderbar", "9. Konjunktion & Subjunktion", "Verbindet Hauptsätze (und, aber, denn) oder leitet Nebensätze ein (weil, dass, obwohl)", "und, oder, aber, denn | weil, dass, obwohl, sodass, wenn"],
+          ["Unveränderbar", "10. Partikel / Interjektion", "Verstärkt oder tönt Aussagen ab, kann nicht allein vor dem Verb stehen", "ziemlich, sogar, doch, eben, gar"]
         ]
       },
       styleComparison: {
-        weakTitle: "Typische Verwechslung im Aufsatz",
-        weakText: "„Trotz er hohes Fieber hatte, kam er zum Dienst.“ / „Weil der starken Schmerzen blieb sie liegen.“",
-        strongTitle: "Grammatisch präzise nach Wortart",
-        strongText: "„Obwohl (Subjunktion + Nebensatz) er hohes Fieber hatte...“ ODER „Trotz (Präposition + Genitiv) des hohen Fiebers...“ / „Wegen (Präposition) der starken Schmerzen...“"
+        weakTitle: "Häufige Verwechslung der Wortart im Aufsatz",
+        weakText: "„Trotz er krank war, kam er zur Prüfung.“ / „Weil dem schlechten Wetter fiel das Spiel aus.“",
+        strongTitle: "Grammatisch korrekt nach Wortart",
+        strongText: "„Obwohl (Subjunktion + Nebensatz) er krank war...“ oder „Trotz (Präposition + Nomen) seiner Krankheit...“ / „Wegen des schlechten Wetters...“"
       }
     },
+
+    /* STUFE 4: Oberstufen- & Abiturniveau (BG) */
     {
       id: "wa-th-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
-      title: "Wortartenwechsel in der Wissenschafts- & Fachsprache: Substantivierung & Partizipien",
-      rule: "In Fachtexten der Gesundheits-, Ernährungs- und Sozialwissenschaften wechseln Wörter häufig ihre Wortart (Konversion / Derivation): Verben und Adjektive werden zu Nomen (Nominalisierung), während Partizip I (Präsenspartizip: Infinitiv + -d) und Partizip II (Perfektpartizip) als präzise Adjektiv-Attribute eingesetzt werden.",
-      probe: "Nominalisierungs-Signale: Artikel (das Überwachen), Präposition + Artikel (beim Erhitzen, zum Desinfizieren), Pronomen/Mengenwort (etwas Neues, viel Wichtiges) oder typische Suffixe (-ung, -heit, -keit, -ität, -ismus).\nPartizip-Analyse: Partizip I drückt Gleichzeitigkeit & Aktiv aus (die pflegende Angehörige = sie pflegt gerade). Partizip II drückt Vorzeitigkeit & meist Passiv aus (die versorgte Wunde = sie wurde versorgt).",
+      context: "all",
+      title: "Wortartenwechsel in der Bildungssprache: Nominalisierung (Substantivierung) & Partizipialattribute",
+      rule: "In komplexen Sachtexten und wissenschaftlichen Abhandlungen wechseln Wörter häufig ihre Wortart: Verben und Adjektive werden zu Nomen erhoben (Nominalisierung / Substantivierung), während Partizip I (Infinitiv + -d) und Partizip II als verdichtete Adjektivattribute vor Nomen treten.",
+      probe: "Signale für Nominalisierung: Vorangestellter Artikel (das Analysieren), verschmolzene Präposition + Artikel (beim Lesen, zum Verstehen), unbestimmte Mengenangaben (etwas Entscheidendes, nichts Neues) oder Derivationssuffixe (-ung, -heit, -keit, -ität).\nPartizip-Bestimmung: Partizip I wirkt aktivisch und gleichzeitig (die steigende Nachfrage = sie steigt gerade); Partizip II wirkt bei transitiven Verben passivisch und abgeschlossen (die veröffentlichte Studie = sie wurde veröffentlicht).",
       table: {
-        headers: ["Phänomen", "Bildung", "Funktion im Fachtext", "Beispiel aus Gesundheit / Ernährung / Pädagogik"],
+        headers: ["Phänomen", "Bildung", "Funktion im Sachtext", "Beispiel"],
         rows: [
-          ["Substantiviertes Verb", "Infinitiv + Artikel/Präposition (das/beim/zum)", "Verdichtet Prozesse zu abstrakten Begriffen", "Das frühzeitige Erkennen einer Dehydration; beim Kochen wasserlöslicher Vitamine"],
-          ["Substantiviertes Adjektiv", "Nach Artikel oder unbestimmtem Zahlwort (etwas, nichts, viel)", "Bezeichnet abstrakte Eigenschaften oder Personengruppen", "Die Pflegebedürftigen; etwas Entscheidendes; das psychische Wohlbefinden"],
-          ["Partizip I als Attribut", "Infinitiv + -d + Adjektivendung", "Gleichzeitig & aktiv (ersetzt einen Relativsatz)", "ein fiebersenkendes Medikament (= das Medikament, das Fieber senkt)"],
-          ["Partizip II als Attribut", "ge-...-t / ge-...-en + Adjektivendung", "Abgeschlossen / passivisch (Zustand nach Handlung)", "die dokumentierte Vitalzeichenkontrolle; stark verarbeitete Lebensmittel"]
+          ["Substantiviertes Verb (Konversion)", "Infinitiv mit Artikel oder Präposition (das/beim/zum)", "Verdichtet Handlungen zu abstrakten Sachverhalten", "Das kritische Hinterfragen von Quellen; beim Auswerten der Daten"],
+          ["Substantiviertes Adjektiv", "Nach Artikel oder Pronomen (etwas, viel, nichts)", "Bezeichnet abstrakte Qualitäten oder Personengruppen", "etwas Grundlegendes; die Befragten; das gesellschaftlich Relevante"],
+          ["Partizip I als Attribut", "Infinitiv + -d + Adjektivendung", "Ersetzt einen aktivischen Relativsatz (gleichzeitig)", "ein überzeugendes Argument (= ein Argument, das überzeugt)"],
+          ["Partizip II als Attribut", "Partizip Perfekt + Adjektivendung", "Ersetzt einen passivischen Relativsatz (vorzeitig)", "die im Text genannten Fakten (= die Fakten, die genannt wurden)"]
         ]
       }
     }
@@ -114,88 +117,69 @@ window.SK_DATA.modules.wortarten = {
       id: "wa-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "token_classify",
-      title: "Grundwortarten im Bewerbungskontext bestimmen",
-      prompt: "Bestimme für die markierten Wörter im Satz jeweils die passende Wortart. Nutze bei Unsicherheit die Artikel-, Ich/Er- oder Wie-Probe!",
-      sentence: "Die pünktliche Schülerin beginnt morgen ein spannendes Praktikum.",
-      hint: "Artikelprobe: der/die/das passt vor Nomen. Wie-Probe: Wie ist die Schülerin / das Praktikum? → Adjektiv. Ich/Er-Probe: ich beginne, sie beginnt → Verb.",
+      title: "Die 4 Grundwortarten im Satz erkennen",
+      prompt: "Welche Wortart hat jedes Wort in diesem Satz? Wähle die passende Antwort aus.",
+      sentence: "Die freundliche Schülerin beginnt morgen ein neues Projekt.",
+      hint: "der/die/das oder ein/eine = Artikel. Großgeschriebenes Ding oder Person = Nomen. Wie ist jemand/etwas? = Adjektiv. Was tut jemand? = Verb.",
       tokens: [
-        { word: "Die", options: ["Bestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Bestimmter Artikel" },
-        { word: "pünktliche", options: ["Bestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Adjektiv" },
-        { word: "Schülerin", options: ["Bestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Nomen" },
-        { word: "beginnt", options: ["Unbestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Verb" },
-        { word: "ein", options: ["Unbestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Unbestimmter Artikel" },
-        { word: "spannendes", options: ["Unbestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Adjektiv" },
-        { word: "Praktikum", options: ["Unbestimmter Artikel", "Nomen", "Adjektiv", "Verb"], answer: "Nomen" }
+        { word: "Die", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Artikel (Begleiter)" },
+        { word: "freundliche", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Adjektiv (Wiewort)" },
+        { word: "Schülerin", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Nomen (Namenwort)" },
+        { word: "beginnt", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Verb (Tuwort)" },
+        { word: "ein", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Artikel (Begleiter)" },
+        { word: "neues", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Adjektiv (Wiewort)" },
+        { word: "Projekt", options: ["Artikel (Begleiter)", "Nomen (Namenwort)", "Adjektiv (Wiewort)", "Verb (Tuwort)"], answer: "Nomen (Namenwort)" }
       ],
-      explanation: "„Die“ (bestimmter Artikel) und „ein“ (unbestimmter Artikel) begleiten die Nomen „Schülerin“ und „Praktikum“. „pünktliche“ und „spannendes“ beschreiben näher, wie jemand oder etwas ist (Adjektive). „beginnt“ ist das konjugierte Verb."
+      explanation: "„Die“ und „ein“ sind Artikel (Begleiter). „Schülerin“ und „Projekt“ sind Nomen (man schreibt sie groß). „freundliche“ und „neues“ sagen, wie die Schülerin und das Projekt sind (Adjektive). „beginnt“ sagt, was die Schülerin tut (Verb)."
     },
     {
       id: "wa-ex-2",
-      level: 1,
-      tracks: ["VABO", "AVDual"],
-      context: "pflege",
-      type: "token_classify",
-      title: "Wortarten im Pflege- und Ernährungsalltag",
-      prompt: "Ordne jedem Wort aus dem Hygiene- und Küchenalltag die richtige Wortart zu.",
-      sentence: "Frisches Gemüse enthält viele wichtige Vitamine.",
-      hint: "Frage: Wie ist das Gemüse / wie sind die Vitamine? (Adjektiv). Was kann man mit der/die/das begleiten? (das Gemüse, die Vitamine → Nomen).",
-      tokens: [
-        { word: "Frisches", options: ["Nomen", "Adjektiv", "Verb"], answer: "Adjektiv" },
-        { word: "Gemüse", options: ["Nomen", "Adjektiv", "Verb"], answer: "Nomen" },
-        { word: "enthält", options: ["Nomen", "Adjektiv", "Verb"], answer: "Verb" },
-        { word: "wichtige", options: ["Nomen", "Adjektiv", "Verb"], answer: "Adjektiv" },
-        { word: "Vitamine", options: ["Nomen", "Adjektiv", "Verb"], answer: "Nomen" }
-      ],
-      explanation: "„Gemüse“ (das Gemüse) und „Vitamine“ (die Vitamine) sind Nomen. „Frisches“ und „wichtige“ sind Adjektive. „enthält“ (von enthalten: ich enthalte, es enthält) ist das Verb."
-    },
-    {
-      id: "wa-ex-3",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "Präpositionen und Verbgruppen im Stationsalltag",
-      prompt: "Wähle die korrekte Wortart bzw. die richtige Form nach der Präposition aus.",
-      hint: "Merke: „mit“, „nach“, „bei“, „von“, „zu“ verlangen immer den Dativ! Bei Wechselpräpositionen („in“, „auf“) gilt: Wohin? = Akkusativ, Wo? = Dativ.",
+      title: "Verbgruppen und Präpositionen richtig anwenden",
+      prompt: "Wähle in jedem Satz die richtige Form oder Wortart aus.",
+      hint: "Nach „mit“ und „nach“ folgt immer der 3. Fall (Wem? -> dem). Bei „in“ fragst du: Wohin? = 4. Fall (den) oder Wo? = 3. Fall (dem).",
       items: [
         {
-          textBefore: "1. Vor der Blutentnahme",
+          textBefore: "1. Vor der Prüfung",
           options: ["muss (Modalverb)", "müssen (Vollverb)", "hat (Hilfsverb)"],
           answer: "muss (Modalverb)",
-          textAfter: "die Pflegekraft die Hände gründlich desinfizieren."
+          textAfter: "der Schüler seinen Ausweis vorzeigen."
         },
         {
           textBefore: "2. Nach",
-          options: ["dem Essen (Dativ)", "den Essen (Akkusativ)", "des Essens (Genitiv)"],
-          answer: "dem Essen (Dativ)",
-          textAfter: "wird der Blutzucker gemessen."
+          options: ["dem Unterricht (3. Fall)", "den Unterricht (4. Fall)"],
+          answer: "dem Unterricht (3. Fall)",
+          textAfter: "fährt sie mit dem Bus nach Hause."
         },
         {
-          textBefore: "3. Der Pfleger bringt den Bewohner in",
-          options: ["den Speisesaal (Wohin? → Akkusativ)", "dem Speisesaal (Wo? → Dativ)"],
-          answer: "den Speisesaal (Wohin? → Akkusativ)",
+          textBefore: "3. Der Lehrer geht mit der Klasse in",
+          options: ["den Computerraum (Wohin? -> 4. Fall)", "dem Computerraum (Wo? -> 3. Fall)"],
+          answer: "den Computerraum (Wohin? -> 4. Fall)",
           textAfter: "."
         },
         {
-          textBefore: "4. Im Satz „Sie hat den Verband gewechselt“ ist das Wort „hat“ ein",
-          options: ["Hilfsverb zur Bildung des Perfekts", "Modalverb", "Vollverb", "Adverb"],
-          answer: "Hilfsverb zur Bildung des Perfekts",
+          textBefore: "4. Im Satz „Sie hat die Aufgabe gelöst“ ist das Wort „hat“ ein",
+          options: ["Hilfsverb", "Modalverb", "Pronomen"],
+          answer: "Hilfsverb",
           textAfter: "."
         }
       ],
-      explanation: "„muss“ drückt eine Notwendigkeit zusammen mit dem Infinitiv „desinfizieren“ aus (Modalverb). „Nach“ verlangt stets den Dativ (nach dem Essen). „in den Speisesaal“ antwortet auf die Frage „Wohin?“ (Richtung → Akkusativ). „hat ... gewechselt“ bildet das Perfekt mithilfe des Hilfsverbs „haben“."
+      explanation: "1. „muss“ ist ein Modalverb (zusammen mit „vorzeigen“). 2. Nach „nach“ steht immer der 3. Fall („nach dem Unterricht“). 3. Auf die Frage „Wohin geht er?“ folgt der 4. Fall („in den Computerraum“). 4. „hat“ hilft dabei, die Vergangenheit (Perfekt) zu bilden (Hilfsverb)."
     },
     {
-      id: "wa-ex-4",
+      id: "wa-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "alltag",
+      context: "all",
       type: "choice_task",
-      title: "Präposition, Subjunktion oder Konjunktionaladverb?",
-      prompt: "In Prüfungsaufsätzen werden „trotz“, „obwohl“ und „trotzdem“ oft verwechselt. Welcher Satz verwendet Wortart und Satzbau grammatisch und stilistisch korrekt?",
-      hint: "„Trotz“ ist eine Präposition (+ Nomen im Genitiv). „Obwohl“ ist eine Subjunktion (leitet Nebensatz mit Verb am Ende ein). „Trotzdem“ ist ein Konjunktionaladverb (steht vor dem gebeugten Verb an Position 2).",
+      title: "Präposition (trotz), Subjunktion (obwohl) oder Adverb (trotzdem)?",
+      prompt: "In Aufsätzen werden „trotz“, „obwohl“ und „trotzdem“ häufig verwechselt. Welcher Satz ist grammatisch vollständig richtig gebaut?",
+      hint: "Trotz = Präposition (+ Nomen im Genitiv). Obwohl = Subjunktion (leitet einen Nebensatz mit Verb am Ende ein). Trotzdem = Adverb (danach folgt im Hauptsatz sofort das Verb).",
       options: [
         "Obwohl der steigenden Preise im Supermarkt kaufen viele Familien regionale Produkte.",
         "Trotz der steigenden Preise im Supermarkt kaufen viele Familien regionale Produkte.",
@@ -203,118 +187,122 @@ window.SK_DATA.modules.wortarten = {
         "Weil der steigenden Preise im Supermarkt kaufen viele Familien seltener Bio-Produkte."
       ],
       answer: "Trotz der steigenden Preise im Supermarkt kaufen viele Familien regionale Produkte.",
-      explanation: "„Trotz“ ist eine Präposition und verlangt eine Nomengruppe im Genitiv („trotz der steigenden Preise“). Würde man „obwohl“ nutzen, müsste ein vollständiger Nebensatz folgen („Obwohl die Preise im Supermarkt steigen, kaufen...“)."
+      explanation: "„Trotz“ ist eine Präposition und steht vor einer Nomengruppe im Genitiv („trotz der steigenden Preise“). Mit „obwohl“ müsste ein vollständiger Nebensatz gebildet werden: „Obwohl die Preise im Supermarkt steigen, kaufen viele Familien...“"
     },
     {
-      id: "wa-ex-5",
+      id: "wa-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "token_classify",
-      title: "Feinanalyse im wissenschaftlichen Fachtext (Partizipien & Nominalisierungen)",
-      prompt: "Bestimme die genaue grammatische Kategorie der hervorgehobenen Wörter in diesem Auszug aus einer ernährungs- und gesundheitswissenschaftlichen Analyse.",
-      sentence: "Das frühzeitige Erkennen einer schleichenden Dehydration schützt pflegebedürftige Ältere trotz altersbedingten Durstverlusts.",
-      hint: "Achte auf Endungen wie -d (Partizip I), Artikel vor Verben (Substantivierung) und Präpositionen mit Genitiv.",
+      title: "Feinanalyse im Sachtext: Substantivierungen und Partizipien",
+      prompt: "Bestimme die genaue grammatische Kategorie der hervorgehobenen Wörter in diesem Sachtext-Satz.",
+      sentence: "Das kritische Prüfen einer zunehmenden Informationsflut schützt Jugendliche trotz gezielt eingesetzter Werbestrategien.",
+      hint: "Achte auf Artikel vor Infinitiven (Substantivierung), Endungen auf -d (Partizip I) und Partizipien der Vergangenheit (Partizip II).",
       tokens: [
-        { word: "Erkennen", options: ["Substantiviertes Verb (Nomen)", "Konjugiertes Vollverb", "Partizip I", "Adverb"], answer: "Substantiviertes Verb (Nomen)" },
-        { word: "schleichenden", options: ["Partizip I (attributiv gebraucht)", "Partizip II", "Substantiviertes Adjektiv", "Präposition"], answer: "Partizip I (attributiv gebraucht)" },
-        { word: "Ältere", options: ["Substantiviertes Adjektiv", "Komparativ-Adverb", "Partizip II", "Pronomen"], answer: "Substantiviertes Adjektiv" },
+        { word: "Prüfen", options: ["Substantiviertes Verb (Nomen)", "Konjugiertes Vollverb", "Partizip I", "Adverb"], answer: "Substantiviertes Verb (Nomen)" },
+        { word: "zunehmenden", options: ["Partizip I (attributiv gebraucht)", "Partizip II", "Substantiviertes Adjektiv", "Präposition"], answer: "Partizip I (attributiv gebraucht)" },
+        { word: "Jugendliche", options: ["Substantiviertes Adjektiv", "Adverb", "Partizip II", "Pronomen"], answer: "Substantiviertes Adjektiv" },
         { word: "trotz", options: ["Präposition (mit Genitiv)", "Subjunktion", "Konjunktionaladverb", "Konjunktion"], answer: "Präposition (mit Genitiv)" },
-        { word: "altersbedingten", options: ["Zusammengesetztes Partizip II / Adjektiv", "Partizip I", "Adverb", "Nomen"], answer: "Zusammengesetztes Partizip II / Adjektiv" }
+        { word: "eingesetzter", options: ["Partizip II (attributiv gebraucht)", "Partizip I", "Adverb", "Nomen"], answer: "Partizip II (attributiv gebraucht)" }
       ],
-      explanation: "„Das ... Erkennen“ ist ein substantiviertes Verb. „schleichenden“ stammt von „schleichen“ + -d (Partizip I, aktivisch/gleichzeitig). „Ältere“ ist ein substantiviertes Adjektiv im Akkusativ Plural. „trotz“ ist eine Präposition mit Genitiv („altersbedingten Durstverlusts“)."
+      explanation: "„Das ... Prüfen“ ist ein substantiviertes Verb. „zunehmenden“ ist ein Partizip I (zunehmen + -d, gleichzeitig/aktiv). „Jugendliche“ ist ein substantiviertes Adjektiv. „trotz“ ist eine Präposition mit Genitiv. „eingesetzter“ ist ein attributives Partizip II (passivisch/vorzeitig)."
     }
   ]
 };
 
 /* --------------------------------------------------------------------------
-   MODUL 2: SATZGLIEDER & SATZPROBEN
+   MODUL A2: SATZGLIEDER
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.satzglieder = {
   id: "satzglieder",
-  title: "Satzglieder & die 4 Satzproben",
-  kicker: "Grammatik-Säule 2 • Satzebene",
-  description: "Während Wortarten einzelne Wörter betrachten, zeigen Satzglieder, welche Aufgabe ein Baustein im Satz übernimmt. Mit der Umstell-, Frage-, Ersatz- und Weglassprobe zerlegst du jeden Satz fehlerfrei.",
+  title: "Satzglieder",
+  kicker: "Grammatik",
+  description: "Ein Satz besteht aus Bausteinen, die oft mehrere Wörter umfassen. Mit einfachen Fragen und der Umstellprobe findest du jedes Satzglied.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "sg-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Die 4 großen Satzproben & das Kernduo: Subjekt und Prädikat",
-      rule: "Ein Satzglied besteht oft aus mehreren Wörtern, die fest zusammengehören. Welche Wörter ein gemeinsames Satzglied bilden, beweist die Umstellprobe (Verschiebeprobe): Alles, was nur gemeinsam vor das gebeugte Verb (an Position 1 / ins Vorfeld) verschoben werden kann, ist EIN Satzglied!",
-      probe: "1. Umstellprobe (Verschiebeprobe): Verschiebe Wortgruppen im Satz. Was zusammenbleibt, ist ein Satzglied.\n2. Frageprobe: Wer oder was? → Subjekt. Was tut / was geschieht? → Prädikat.\n3. Weglassprobe (Abstrichprobe): Welche Satzglieder können weggelassen werden, ohne dass der Satz ungrammatisch wird? (Das zeigt das Satzminimum).\n4. Ersatzprobe: Ersetze eine ganze Wortgruppe durch ein einziges Pronomen oder Adverb (Die neue Schülerin aus Ulm → Sie).",
+      title: "Was gehört im Satz zusammen? Umstellprobe, Subjekt und Prädikat",
+      rule: "Oft gehören mehrere Wörter im Satz fest zusammen und bilden einen Baustein (ein Satzglied). Welche Wörter zusammengehören, findest du durch Umstellen heraus: Alles, was beim Umstellen des Satzes zusammenbleibt, ist ein gemeinsamer Baustein!\nDie zwei wichtigsten Bausteine in jedem Satz sind:\n• Das Subjekt: Es antwortet auf die Frage „Wer oder was?“\n• Das Prädikat: Es besteht aus dem Verb (oder den Verben) und antwortet auf „Was tut jemand / was passiert?“",
+      probe: "Die Umstellprobe:\n1. [Heute] | [schreibt] | [der Schüler] | [einen Brief].\n2. [Der Schüler] | [schreibt] | [heute] | [einen Brief].\n3. [Einen Brief] | [schreibt] | [der Schüler] | [heute].\nDu siehst: „der Schüler“ und „einen Brief“ wandern immer gemeinsam. Das Verb „schreibt“ bleibt immer auf Platz 2!",
       table: {
-        headers: ["Satzglied", "Frageprobe", "Merkmale & Tipps", "Beispiel"],
+        headers: ["Baustein (Satzglied)", "Wie fragst du danach?", "Beispiel"],
         rows: [
-          ["Prädikat (Satzkern)", "Was tut das Subjekt? Was geschieht?", "Besteht immer aus dem Verb / den Verben des Satzes (einteilig oder mehrteilig als Satzklammer!)", "Die Schülerin [schreibt] heute einen Text. / Sie [hat] den Text [geschrieben]."],
-          ["Subjekt (Satzgegenstand)", "Wer oder was?", "Steht immer im 1. Fall (Nominativ) und bestimmt die Endung des gebeugten Verbs", "[Die freundliche Ärztin] untersucht den Patienten."]
+          ["Subjekt", "Wer oder was?", "[Die neue Schülerin] lernt heute für den Test."],
+          ["Prädikat (Verb-Baustein)", "Was tut die Person? Was passiert?", "Die neue Schülerin [lernt] heute. / Sie [hat] gestern [gelernt]."]
         ]
       },
       examples: [
-        { context: "alltag", text: "Umstellprobe: [Morgen] | [besucht] | [unsere Klasse] | [die Berufsmesse]. → [Unsere Klasse] | [besucht] | [morgen] | [die Berufsmesse]." },
-        { context: "pflege", text: "Mehrteiliges Prädikat: [Die Pflegefachkraft] (Subjekt) | [misst] (Prädikat Teil 1) | [vor dem Frühstück] | [den Blutdruck] | [nach] (Prädikat Teil 2)." }
+        { context: "all", text: "[Mein bester Freund] (Wer? -> Subjekt) [hilft] (Was tut er? -> Prädikat) mir heute." }
       ]
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "sg-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Die Objekte (Akkusativ-, Dativ-, Genitiv- & Präpositionalobjekt) und die 4 Haupt-Adverbiale",
-      rule: "Verben verlangen oft Ergänzungen (Objekte): Wen oder was? → Akkusativobjekt. Wem? → Dativobjekt. Außerdem geben Adverbiale Bestimmungen die Umstände an (Zeit, Ort, Art & Weise, Grund).",
-      probe: "Objekt-Check: Wird der Fall (Kasus) vom Verb bestimmt? → Objekt.\nAdverbial-Check: Antwortet das Satzglied auf Wann? (temporal), Wo/Wohin? (lokal), Wie/Womit? (modal) oder Warum/Weshalb? (kausal)? → Adverbiale Bestimmung!",
+      title: "Ergänzungen (Objekte mit Wem? / Wen?) und Angaben zu Zeit, Ort, Art und Grund",
+      rule: "Neben Subjekt und Prädikat enthält ein Satz meist zwei weitere Arten von Satzgliedern:\n1. Objekte (Ergänzungen): Viele Verben verlangen eine Ergänzung auf die Frage „Wem?“ (Dativobjekt, 3. Fall) oder „Wen oder was?“ (Akkusativobjekt, 4. Fall).\n2. Angaben der Umstände (Adverbiale): Sie beantworten die Fragen Wann? (Zeit), Wo/Wohin? (Ort), Wie? (Art und Weise) und Warum? (Grund).",
+      probe: "Die Frageprobe für alle wichtigen Satzglieder:\n• Wer oder was? -> Subjekt\n• Wem? -> Dativobjekt (3. Fall)\n• Wen oder was? -> Akkusativobjekt (4. Fall)\n• Wann / Wie lange? -> Angabe der Zeit\n• Wo / Wohin? -> Angabe des Ortes\n• Wie / Womit? -> Angabe der Art und Weise\n• Warum / Weshalb? -> Angabe des Grundes",
       table: {
-        headers: ["Satzglied", "Erfragung (Frageprobe)", "Beispiel (Alltag)", "Beispiel (Gesundheit / Ernährung / Soziales)"],
+        headers: ["Satzglied", "Frage", "Beispiel (Satzglied in Klammern)"],
         rows: [
-          ["Akkusativobjekt (4. Fall)", "Wen oder was?", "Er schreibt [eine Bewerbung].", "Die Köchin schneidet [das frische Gemüse]."],
-          ["Dativobjekt (3. Fall)", "Wem?", "Sie hilft [dem neuen Kollegen].", "Der Pfleger reicht [der Bewohnerin] das Wasser."],
-          ["Genitivobjekt (2. Fall)", "Wessen?", "Wir gedenken [der Opfer].", "Der Patient bedarf [einer intensiven Betreuung]."],
-          ["Präpositionalobjekt", "Präposition + wen/was/wem? (z. B. Worauf? Womit?)", "Sie wartet [auf den Bus].", "Die Erzieherin achtet [auf eine ruhige Atmosphäre]."],
-          ["Adverbiale der Zeit (temporal)", "Wann? Seit wann? Wie lange?", "[Am Montag] beginnt der Kurs.", "[Vor der Medikamentengabe] prüft sie die Dosis."],
-          ["Adverbiale des Ortes (lokal)", "Wo? Wohin? Woher?", "Er arbeitet [in der Werkstatt].", "Die Vitamine werden [im Dünndarm] aufgenommen."],
-          ["Adverbiale der Art & Weise (modal)", "Wie? Auf welche Weise? Womit?", "Sie liest den Text [sorgfältig].", "Er desinfiziert die Fläche [mit einem Tuch]."],
-          ["Adverbiale des Grundes (kausal)", "Warum? Weshalb? Wodurch?", "[Wegen des Staus] kam er spät.", "[Aufgrund von Eisenmangel] fühlt sie sich müde."]
+          ["Dativobjekt (3. Fall)", "Wem?", "Die Lehrerin hilft [dem neuen Schüler]."],
+          ["Akkusativobjekt (4. Fall)", "Wen oder was?", "Er sucht [seinen schwarzen Stift]."],
+          ["Angabe der Zeit (temporal)", "Wann? Seit wann? Wie lange?", "[Am Montagmorgen] beginnt das Praktikum."],
+          ["Angabe des Ortes (lokal)", "Wo? Wohin? Woher?", "Wir treffen uns [in der Sporthalle]."],
+          ["Angabe der Art und Weise (modal)", "Wie? Auf welche Weise?", "Sie erklärt die Aufgabe [sehr geduldig]."],
+          ["Angabe des Grundes (kausal)", "Warum? Weshalb?", "[Wegen des Staus] kam der Bus zu spät."]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Niveau */
     {
       id: "sg-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Präpositionalobjekt vs. Adverbiale Bestimmung & weitere Adverbialtypen (final, konditional, konzessiv)",
-      rule: "Viele Satzglieder beginnen mit einer Präposition (z. B. „auf dem Tisch“ vs. „auf die Laborwerte“). Wie unterscheidet man ein Präpositionalobjekt von einer adverbialen Bestimmung? Beim Präpositionalobjekt ist die Präposition fest an das Verb gebunden (warten auf, achten auf, sich interessieren für) und verliert ihre räumliche Eigenbedeutung!",
-      probe: "Fragewort-Test:\n• Fragst du mit Wo / Wohin / Wann / Warum / Wie? → Adverbiale Bestimmung (Sie steht auf dem Flur → Wo?).\n• Musst du die Präposition in die Frage einbauen (Worauf / Auf wen wartet sie? Wovon hängt die Heilung ab?) → Präpositionalobjekt!",
+      title: "Präpositionalobjekt vs. Adverbiale Bestimmung & weitere Adverbialarten",
+      rule: "Beginnt ein Satzglied mit einer Präposition (z. B. „auf dem Sportplatz“ vs. „auf eine Antwort“), kann es entweder eine adverbiale Bestimmung oder ein Präpositionalobjekt sein. Beim Präpositionalobjekt gehört die Präposition fest zum Verb (warten auf, sich freuen über, achten auf) und hat keine räumliche oder zeitliche Bedeutung mehr.",
+      probe: "Der Fragewort-Test:\n• Fragst du mit Wo, Wohin, Wann, Wie oder Warum? -> Adverbiale Bestimmung („Sie wartet auf dem Schulhof“ -> Wo wartet sie?).\n• Musst du die Präposition in das Fragewort einbauen (Worauf / Auf wen? Worüber? Wovon?) -> Präpositionalobjekt („Sie wartet auf den Beginn der Prüfung“ -> Worauf wartet sie?).",
       table: {
-        headers: ["Satzglied / Unterart", "Frageprobe", "Typische Signalwörter", "Beispiel aus Fachtexten"],
+        headers: ["Satzglied", "Frageprobe", "Typische Verben / Signalwörter", "Beispiel"],
         rows: [
-          ["Präpositionalobjekt", "Worauf? Wovon? Womit? Für wen?", "abhängen von, leiden an, achten auf, warnen vor", "Der Behandlungserfolg hängt [von der Mitarbeit des Patienten] ab."],
-          ["Adverbiale des Zwecks (final)", "Wozu? Zu welchem Zweck?", "zur, zwecks, um ... zu, für", "[Zur Vorbeugung von Infektionen] trägt das Team Handschuhe."],
-          ["Adverbiale der Bedingung (konditional)", "Unter welcher Bedingung? Wann?", "bei, im Falle von, falls", "[Bei anhaltendem Fieber] muss ein Arzt konsultiert werden."],
-          ["Adverbiale des Gegengrundes (konzessiv)", "Trotz welchen Umstands?", "trotz, ungeachtet, obwohl", "[Trotz ausgewogener Kost] trat ein Vitamin-D-Mangel auf."],
-          ["Adverbiale der Folge (konsekutiv)", "Mit welcher Folge?", "sodass, infolgedessen, zur Freude", "Das Protein denaturiert [unter Verlust seiner Funktion]."]
+          ["Präpositionalobjekt", "Worauf? Worüber? Wovon? An wen?", "warten auf, abhängen von, sich beschäftigen mit, achten auf", "Der Erfolg hängt [von einer guten Vorbereitung] ab."],
+          ["Genitivobjekt (2. Fall)", "Wessen?", "bedürfen, gedenken, sich annehmen", "Der Vorschlag bedarf [einer genauen Prüfung]."],
+          ["Finales Adverbial (Zweck/Ziel)", "Wozu? Zu welchem Zweck?", "zur, zwecks, um ... zu", "[Zur Vermeidung von Fehlern] liest er den Text zweimal."],
+          ["Konditionales Adverbial (Bedingung)", "Unter welcher Bedingung?", "bei, im Falle von, falls", "[Bei starkem Regen] findet das Fest in der Halle statt."],
+          ["Konzessives Adverbial (Gegengrund)", "Trotz welchen Umstands?", "trotz, ungeachtet", "[Trotz großer Anstrengung] verpasste das Team den Sieg."]
         ]
       }
     },
+
+    /* STUFE 4: BG / Abitur */
     {
       id: "sg-th-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
-      title: "Attribute (Satzgliedteile) vs. eigenständige Satzglieder & Prädikativum",
-      rule: "Ein Attribut ist KEIN eigenes Satzglied, sondern nur ein Satzgliedteil (eine Beifügung zu einem Nomen). Es lässt sich bei der Umstellprobe NICHT allein ins Vorfeld vor das Verb verschieben, sondern wandert immer zusammen mit seinem Bezugsnomen! Eine Sonderrolle spielt außerdem das Prädikativum (Gleichsetzungsnominativ/Prädikatsadjektiv nach Verben wie sein, werden, bleiben, heißen).",
-      probe: "Allein-ins-Vorfeld-Probe für Attribute:\nSatz: „Die Versorgung [chronischer Wunden] erfordert Fachwissen.“\nVersuch: *„[Chronischer Wunden] erfordert die Versorgung Fachwissen.“ → Ungrammatisch! „chronischer Wunden“ ist kein eigenes Satzglied, sondern ein Genitivattribut zum Subjektkern „Die Versorgung“.",
+      context: "all",
+      title: "Attribute (Satzgliedteile) vs. eigenständige Satzglieder & das Prädikativum",
+      rule: "Ein Attribut ist kein eigenständiges Satzglied, sondern lediglich ein Satzgliedteil (eine nähere Bestimmung zu einem Nomen innerhalb eines Satzglieds). Es lässt sich bei der Umstellprobe nicht allein vor das gebeugte Verb ins Vorfeld verschieben, sondern wandert immer zusammen mit seinem Bezugsnomen. Eine Sonderstellung nimmt das Prädikativum (Gleichsetzungsglied nach Verben wie sein, werden, bleiben) ein.",
+      probe: "Vorfeld-Isolationsprobe für Attribute:\nSatz: „Die Analyse [historischer Quellen] erfordert Sorgfalt.“\nProbe: *„[Historischer Quellen] erfordert die Analyse Sorgfalt.“ -> Ungrammatisch! „historischer Quellen“ ist kein eigenes Satzglied, sondern ein nachgestelltes Genitivattribut zum Subjektkern „Die Analyse“.",
       table: {
-        headers: ["Attribut-Art / Sonderform", "Position & Bauweise", "Beispiel (Attribut in eckigen Klammern)", "Bezugswort (Kern)"],
+        headers: ["Attribut-Art / Sonderform", "Struktur & Stellung", "Beispiel (in eckigen Klammern)", "Bezugswort"],
         rows: [
-          ["Adjektiv-/Partizipialattribut", "Links vom Nomen (vorangestellt)", "Die [fachgerecht dokumentierte] Pflegeplanung", "Pflegeplanung"],
-          ["Genitivattribut", "Meist rechts vom Nomen (Wessen?)", "Die Resorption [wasserlöslicher Vitamine]", "Die Resorption"],
-          ["Präpositionalattribut", "Rechts vom Nomen (Präposition + Nomen)", "Der Bedarf [an essenziellen Aminosäuren]", "Der Bedarf"],
-          ["Apposition (Beisatz)", "Nomen im selben Kasus wie das Bezugswort", "Ascorbinsäure, [ein wichtiges Antioxidans], schützt Zellen.", "Ascorbinsäure"],
-          ["Attributsatz (Relativsatz)", "Nebensatz, der ein Nomen näher bestimmt", "Kinder, [die früh gefördert werden], entwickeln sich sicher.", "Kinder"],
-          ["Prädikativum (Gleichsetzungsglied)", "Nach Kopulaverben (sein, werden, bleiben)", "Empathie ist [eine zentrale Kompetenz] / bleibt [wichtig].", "Bezieht sich über das Verb aufs Subjekt"]
+          ["Adjektiv- / Partizipialattribut", "Links vor dem Nomen", "Die [sorgfältig ausgearbeitete] Argumentation", "Argumentation"],
+          ["Genitivattribut", "Meist rechts nach dem Nomen (Wessen?)", "Die Überprüfung [der genannten Fakten]", "Die Überprüfung"],
+          ["Präpositionalattribut", "Rechts nach dem Nomen (Präposition + Nomen)", "Die Hoffnung [auf eine baldige Einigung]", "Die Hoffnung"],
+          ["Apposition (Beisatz)", "Nachgestelltes Nomen im selben Fall (Kasus)", "Kleist, [ein bedeutender Dramatiker], verfasste das Werk.", "Kleist"],
+          ["Attributsatz (Relativsatz)", "Nebensatz, der ein Nomen näher bestimmt", "Argumente, [die durch Fakten gestützt werden], überzeugen.", "Argumente"],
+          ["Prädikativum", "Nach Kopulaverben (sein, werden, bleiben)", "Sprache ist [der Schlüssel zum Verständnis] / bleibt [zentral].", "Bezieht sich über das Verb auf das Subjekt"]
         ]
       }
     }
@@ -325,172 +313,168 @@ window.SK_DATA.modules.satzglieder = {
       id: "sg-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "token_classify",
-      title: "Subjekt, Prädikat und Objekte mit der Frageprobe bestimmen",
-      prompt: "Bestimme die Satzglieder des folgenden Satzes mithilfe der Frageprobe (Wer oder was? Was tut? Wem? Wen oder was?).",
-      sentence: "Der Ausbilder erklärt den neuen Azubis heute die Sicherheitsregeln.",
-      hint: "Wer oder was erklärt? → Subjekt. Was tut er? → Prädikat. Wem erklärt er es? → Dativobjekt. Wann? → Adverbiale der Zeit. Wen oder was erklärt er? → Akkusativobjekt.",
+      title: "Subjekt, Prädikat und einfache Bausteine mit Fragen finden",
+      prompt: "Frage nach jedem Baustein im Satz und wähle die richtige Bezeichnung aus.",
+      sentence: "Der Lehrer erklärt der Klasse heute die neue Aufgabe.",
+      hint: "Wer oder was erklärt? = Subjekt. Was tut er? = Prädikat. Wem erklärt er es? = Wem-Ergänzung (3. Fall). Wann? = Zeit (Wann?). Wen oder was erklärt er? = Wen-Ergänzung (4. Fall).",
       tokens: [
-        { word: "Der Ausbilder", options: ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt", "Temporales Adverbial"], answer: "Subjekt" },
-        { word: "erklärt", options: ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt", "Temporales Adverbial"], answer: "Prädikat" },
-        { word: "den neuen Azubis", options: ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt", "Temporales Adverbial"], answer: "Dativobjekt" },
-        { word: "heute", options: ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt", "Temporales Adverbial"], answer: "Temporales Adverbial" },
-        { word: "die Sicherheitsregeln", options: ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt", "Temporales Adverbial"], answer: "Akkusativobjekt" }
+        { word: "Der Lehrer", options: ["Subjekt (Wer oder was?)", "Prädikat (Verb)", "Ergänzung: Wem?", "Ergänzung: Wen oder was?", "Angabe: Wann?"], answer: "Subjekt (Wer oder was?)" },
+        { word: "erklärt", options: ["Subjekt (Wer oder was?)", "Prädikat (Verb)", "Ergänzung: Wem?", "Ergänzung: Wen oder was?", "Angabe: Wann?"], answer: "Prädikat (Verb)" },
+        { word: "der Klasse", options: ["Subjekt (Wer oder was?)", "Prädikat (Verb)", "Ergänzung: Wem?", "Ergänzung: Wen oder was?", "Angabe: Wann?"], answer: "Ergänzung: Wem?" },
+        { word: "heute", options: ["Subjekt (Wer oder was?)", "Prädikat (Verb)", "Ergänzung: Wem?", "Ergänzung: Wen oder was?", "Angabe: Wann?"], answer: "Angabe: Wann?" },
+        { word: "die neue Aufgabe", options: ["Subjekt (Wer oder was?)", "Prädikat (Verb)", "Ergänzung: Wem?", "Ergänzung: Wen oder was?", "Angabe: Wann?"], answer: "Ergänzung: Wen oder was?" }
       ],
-      explanation: "„Der Ausbilder“ (Wer oder was? → Subjekt) „erklärt“ (Prädikat) „den neuen Azubis“ (Wem? → Dativobjekt) „heute“ (Wann? → Temporales Adverbial) „die Sicherheitsregeln“ (Wen oder was? → Akkusativobjekt)."
+      explanation: "Wer erklärt? -> „Der Lehrer“ (Subjekt). Was tut er? -> „erklärt“ (Prädikat). Wem? -> „der Klasse“. Wann? -> „heute“. Wen oder was? -> „die neue Aufgabe“."
     },
     {
       id: "sg-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "token_classify",
-      title: "Satzglieder und Adverbiale im Pflegebericht",
-      prompt: "Welche Funktion haben die Satzglieder in diesem Satz aus einer Pflegedokumentation?",
-      sentence: "Wegen starker Halsschmerzen trinkt der Bewohner im Speisesaal langsam warmen Kamillentee.",
-      hint: "Warum trinkt er? → Kausal. Wo trinkt er? → Lokal. Wie trinkt er? → Modal. Wen oder was trinkt er? → Akkusativobjekt.",
+      title: "Objekte und Angaben (Zeit, Ort, Art, Grund) bestimmen",
+      prompt: "Bestimme die Satzglieder mithilfe der Frageprobe (Warum? Wer? Wo? Wie? Wen oder was?).",
+      sentence: "Wegen des Regens liest der Schüler im Klassenzimmer ruhig ein spannendes Buch.",
+      hint: "Warum liest er drinnen? = Grund (kausal). Wo liest er? = Ort (lokal). Wie liest er? = Art und Weise (modal). Wen oder was liest er? = Akkusativobjekt.",
       tokens: [
-        { word: "Wegen starker Halsschmerzen", options: ["Kausales Adverbial (Grund)", "Lokales Adverbial (Ort)", "Modales Adverbial (Art & Weise)", "Subjekt", "Akkusativobjekt"], answer: "Kausales Adverbial (Grund)" },
-        { word: "trinkt", options: ["Prädikat", "Subjekt", "Akkusativobjekt", "Modales Adverbial (Art & Weise)"], answer: "Prädikat" },
-        { word: "der Bewohner", options: ["Subjekt", "Dativobjekt", "Akkusativobjekt", "Lokales Adverbial (Ort)"], answer: "Subjekt" },
-        { word: "im Speisesaal", options: ["Lokales Adverbial (Ort)", "Kausales Adverbial (Grund)", "Modales Adverbial (Art & Weise)", "Dativobjekt"], answer: "Lokales Adverbial (Ort)" },
-        { word: "langsam", options: ["Modales Adverbial (Art & Weise)", "Temporales Adverbial (Zeit)", "Akkusativobjekt", "Prädikat"], answer: "Modales Adverbial (Art & Weise)" },
-        { word: "warmen Kamillentee", options: ["Akkusativobjekt", "Subjekt", "Dativobjekt", "Modales Adverbial (Art & Weise)"], answer: "Akkusativobjekt" }
+        { word: "Wegen des Regens", options: ["Angabe des Grundes (Warum?)", "Angabe des Ortes (Wo?)", "Angabe der Art und Weise (Wie?)", "Subjekt", "Akkusativobjekt (Wen oder was?)"], answer: "Angabe des Grundes (Warum?)" },
+        { word: "liest", options: ["Prädikat", "Subjekt", "Akkusativobjekt (Wen oder was?)", "Angabe der Art und Weise (Wie?)"], answer: "Prädikat" },
+        { word: "der Schüler", options: ["Subjekt", "Dativobjekt (Wem?)", "Akkusativobjekt (Wen oder was?)", "Angabe des Ortes (Wo?)"], answer: "Subjekt" },
+        { word: "im Klassenzimmer", options: ["Angabe des Ortes (Wo?)", "Angabe des Grundes (Warum?)", "Angabe der Art und Weise (Wie?)", "Dativobjekt (Wem?)"], answer: "Angabe des Ortes (Wo?)" },
+        { word: "ruhig", options: ["Angabe der Art und Weise (Wie?)", "Angabe der Zeit (Wann?)", "Akkusativobjekt (Wen oder was?)", "Prädikat"], answer: "Angabe der Art und Weise (Wie?)" },
+        { word: "ein spannendes Buch", options: ["Akkusativobjekt (Wen oder was?)", "Subjekt", "Dativobjekt (Wem?)", "Angabe der Art und Weise (Wie?)"], answer: "Akkusativobjekt (Wen oder was?)" }
       ],
-      explanation: "Warum? → „Wegen starker Halsschmerzen“ (kausal). Wer? → „der Bewohner“ (Subjekt). Wo? → „im Speisesaal“ (lokal). Wie? → „langsam“ (modal). Wen oder was? → „warmen Kamillentee“ (Akkusativobjekt)."
+      explanation: "Warum? -> „Wegen des Regens“ (Grund). Wer? -> „der Schüler“ (Subjekt). Wo? -> „im Klassenzimmer“ (Ort). Wie? -> „ruhig“ (Art und Weise). Wen oder was? -> „ein spannendes Buch“ (Akkusativobjekt)."
     },
     {
       id: "sg-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
+      context: "all",
       type: "choice_task",
-      title: "Präpositionalobjekt oder Adverbiale Bestimmung?",
-      prompt: "In welchem der folgenden Sätze ist die unterstrichene Präpositionalgruppe ein **Präpositionalobjekt** (und KEINE adverbiale Bestimmung)?",
-      hint: "Prüfe, ob das Verb die Präposition fest regiert (Frage: Worauf? Woran? Wovon?) oder ob nach Ort (Wo?), Zeit (Wann?) oder Grund (Warum?) gefragt wird.",
+      title: "Präpositionalobjekt oder adverbiale Bestimmung?",
+      prompt: "In welchem der folgenden Sätze ist der eingeklammerte Baustein ein **Präpositionalobjekt** (und keine adverbiale Bestimmung)?",
+      hint: "Prüfe das Fragewort: Fragst du mit „Auf wen / Worauf?“ (= Präpositionalobjekt) oder mit „Wo / Wann / Wodurch?“ (= adverbiale Bestimmung)?",
       options: [
-        "Die Erzieherin wartet im Gruppenraum [auf die Rückkehr der Eltern].",
-        "Die Medikamente lagern [in einem abschließbaren Schrank].",
-        "[Vor der Operation] darf der Patient keine feste Nahrung zu sich nehmen.",
-        "[Durch regelmäßige Bewegung] lässt sich das Herz-Kreislauf-System stärken."
+        "Die Schülerin wartet vor dem Sekretariat [auf die Rückgabe ihrer Unterlagen].",
+        "Die Bücher liegen [in einem abschließbaren Schrank].",
+        "[Vor der Abschlussprüfung] wiederholt die Klasse die wichtigsten Textarten.",
+        "[Durch regelmäßiges Lesen] vergrößert sich der Wortschatz spürbar."
       ],
-      answer: "Die Erzieherin wartet im Gruppenraum [auf die Rückkehr der Eltern].",
-      explanation: "Bei „warten auf“ gehört die Präposition „auf“ fest zum Verb (Frage: Worauf / Auf wen wartet sie? → Präpositionalobjekt). Die anderen drei Beispiele sind Adverbiale: „in einem Schrank“ (Wo? → lokal), „Vor der Operation“ (Wann? → temporal), „Durch regelmäßige Bewegung“ (Wodurch/Wie? → modal/instrumental)."
+      answer: "Die Schülerin wartet vor dem Sekretariat [auf die Rückgabe ihrer Unterlagen].",
+      explanation: "Bei „warten auf“ gehört die Präposition „auf“ fest zum Verb (Frage: Worauf wartet sie? -> Präpositionalobjekt). Die anderen drei Beispiele antworten auf Wo? (lokal), Wann? (temporal) und Wodurch/Wie? (modal)."
     },
     {
       id: "sg-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "token_classify",
       title: "Attribut (Satzgliedteil) vs. eigenständiges Satzglied unterscheiden",
-      prompt: "Entscheide mithilfe der Umstellprobe für die Bausteine des Satzes: Handelt es sich um ein eigenständiges Satzglied oder um ein nachgestelltes Attribut (Satzgliedteil)?",
-      sentence: "Der Mangel an Vitamin B12 verursacht bei älteren Menschen neurologische Symptome.",
-      hint: "Versuche, „an Vitamin B12“ allein vor das Verb „verursacht“ zu stellen (*„An Vitamin B12 verursacht der Mangel...“). Geht das ohne das Bezugswort „Der Mangel“?",
+      prompt: "Entscheide mithilfe der Umstellprobe: Handelt es sich bei den Bausteinen um ein eigenständiges Satzglied oder um ein nachgestelltes Attribut (Satzgliedteil)?",
+      sentence: "Der Mangel an bezahlbarem Wohnraum verursacht in vielen Großstädten soziale Spannungen.",
+      hint: "Versuche, „an bezahlbarem Wohnraum“ allein vor das Verb „verursacht“ zu stellen (*„An bezahlbarem Wohnraum verursacht der Mangel...“). Funktioniert das ohne das Bezugswort „Der Mangel“?",
       tokens: [
-        { word: "Der Mangel an Vitamin B12", options: ["Gesamtes Subjekt (inkl. Attribut)", "Präpositionalobjekt", "Kausales Adverbial", "Akkusativobjekt"], answer: "Gesamtes Subjekt (inkl. Attribut)" },
-        { word: "an Vitamin B12 (allein betrachtet)", options: ["Präpositionalattribut zum Nomen „Mangel“ (kein eigenes Satzglied)", "Eigenständiges Präpositionalobjekt", "Lokales Adverbial"], answer: "Präpositionalattribut zum Nomen „Mangel“ (kein eigenes Satzglied)" },
+        { word: "Der Mangel an bezahlbarem Wohnraum", options: ["Gesamtes Subjekt (inklusive Attribut)", "Präpositionalobjekt", "Kausales Adverbial", "Akkusativobjekt"], answer: "Gesamtes Subjekt (inklusive Attribut)" },
+        { word: "an bezahlbarem Wohnraum (allein betrachtet)", options: ["Präpositionalattribut zum Nomen „Mangel“ (kein eigenes Satzglied)", "Eigenständiges Präpositionalobjekt", "Lokales Adverbial"], answer: "Präpositionalattribut zum Nomen „Mangel“ (kein eigenes Satzglied)" },
         { word: "verursacht", options: ["Prädikat", "Subjekt", "Attribut"], answer: "Prädikat" },
-        { word: "bei älteren Menschen", options: ["Eigenständiges Satzglied (Adverbial / Präpositionalgruppe)", "Attribut zu „Mangel“", "Subjekt"], answer: "Eigenständiges Satzglied (Adverbial / Präpositionalgruppe)" },
-        { word: "neurologische Symptome", options: ["Akkusativobjekt (mit Adjektivattribut „neurologische“)", "Genitivattribut", "Prädikativum"], answer: "Akkusativobjekt (mit Adjektivattribut „neurologische“)" }
+        { word: "in vielen Großstädten", options: ["Eigenständiges Satzglied (Lokales Adverbial: Wo?)", "Attribut zum Nomen „Mangel“", "Subjekt"], answer: "Eigenständiges Satzglied (Lokales Adverbial: Wo?)" },
+        { word: "soziale Spannungen", options: ["Akkusativobjekt (mit Adjektivattribut „soziale“)", "Genitivattribut", "Prädikativum"], answer: "Akkusativobjekt (mit Adjektivattribut „soziale“)" }
       ],
-      explanation: "„an Vitamin B12“ hängt vom Nomen „Der Mangel“ ab (Welcher Mangel?) und kann nur gemeinsam mit ihm ins Vorfeld verschoben werden → Präpositionalattribut. „bei älteren Menschen“ hingegen lässt sich problemlos allein ins Vorfeld stellen („Bei älteren Menschen verursacht der Mangel an Vitamin B12 neurologische Symptome“) → eigenständiges Satzglied."
+      explanation: "„an bezahlbarem Wohnraum“ bestimmt das Nomen „Der Mangel“ näher (Welcher Mangel?) und kann nur gemeinsam mit ihm verschoben werden -> Präpositionalattribut. „in vielen Großstädten“ lässt sich dagegen allein ins Vorfeld stellen („In vielen Großstädten verursacht der Mangel...“) -> eigenständiges Satzglied."
     }
   ]
 };
 
 /* --------------------------------------------------------------------------
-   MODUL 3: FLEXIONEN (KASUS, TEMPUS, MODUS, AKTIV/PASSIV)
+   MODUL A3: FLEXIONEN (FÄLLE, ZEITFORMEN, PASSIV, INDIREKTE REDE)
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.flexionen = {
   id: "flexionen",
-  title: "Flexionen: Kasus, Tempus, Konjunktiv & Passiv",
-  kicker: "Grammatik-Säule 3 • Wortformen & Beugung",
-  description: "Flexion bedeutet Wortbeugung: Nomen, Artikel, Pronomen und Adjektive werden dekliniert (4 Fälle); Verben werden konjugiert (Zeiten, Indikativ/Konjunktiv für indirekte Rede sowie Aktiv und Passiv für Fachtexte).",
+  title: "Flexionen",
+  kicker: "Grammatik",
+  description: "Wie sich Wörter im Satz verändern: Die vier Fälle bei Nomen und Artikeln sowie Zeitformen, Passiv und indirekte Rede bei Verben.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "fl-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Deklination: Die 4 Fälle (Kasus) sicher beherrschen",
-      rule: "Im Deutschen zeigen Artikel, Pronomen, Adjektive und Nomen durch ihre Endung an, in welchem der 4 Fälle (Kasus) sie stehen. Der Fall verrät die Rolle im Satz!",
-      probe: "Ersatzprobe mit „der gute Mann“ (Maskulinum Singular): Weil nur im Maskulinum Singular alle 4 Artikelformen unterschiedlich lauten (der – des – dem – den), kannst du im Zweifel jedes Nomen im Kopf kurz durch „der Mann“ ersetzen!",
+      title: "Die 4 Fälle (Wer? Wessen? Wem? Wen?): Warum sich der, die, das verändern",
+      rule: "Nomen und ihre Begleiter (der, die, das) verändern im Satz ihre Form, je nachdem welche Rolle sie spielen. Es gibt im Deutschen genau 4 Fälle:\n• 1. Fall (Nominativ): Frage „Wer oder was?“ (der Freund, die Schule, das Buch)\n• 2. Fall (Genitiv): Frage „Wessen?“ – zeigt Besitz oder Zugehörigkeit (des Freundes, der Schule, des Buches)\n• 3. Fall (Dativ): Frage „Wem?“ oder „Wo?“ (dem Freund, der Schule, dem Buch)\n• 4. Fall (Akkusativ): Frage „Wen oder was?“ oder „Wohin?“ (den Freund, die Schule, das Buch)",
+      probe: "Der „der-Mann“-Trick:\nBei männlichen Wörtern mit „der“ (z. B. der Mann, der Tisch, der Bus) hat jeder der 4 Fälle einen eigenen Artikel: 1. der – 2. des – 3. dem – 4. den.\nWenn du unsicher bist, ob es im 3. oder 4. Fall steht, setze im Kopf kurz „der Mann“ ein:\n„Ich helfe [dem Mann]“ -> 3. Fall! Also heißt es auch im 3. Fall: „Ich helfe der Frau / dem Kind“.",
       table: {
-        headers: ["Fall (Kasus)", "Frage", "Maskulinum (der)", "Femininum (die)", "Neutrum (das)", "Plural (die)"],
+        headers: ["Fall", "Frage", "Männlich (der)", "Weiblich (die)", "Sächlich (das)", "Mehrzahl (die)"],
         rows: [
-          ["1. Fall: Nominativ", "Wer oder was?", "der kranke Patient", "die neue Schülerin", "das frische Brot", "die stabilen Werte"],
-          ["2. Fall: Genitiv", "Wessen?", "des kranken Patienten", "der neuen Schülerin", "des frischen Brotes", "der stabilen Werte"],
-          ["3. Fall: Dativ", "Wem? (Wo?)", "dem kranken Patienten", "der neuen Schülerin", "dem frischen Brot", "den stabilen Werten"],
-          ["4. Fall: Akkusativ", "Wen oder was? (Wohin?)", "den kranken Patienten", "die neue Schülerin", "das frische Brot", "die stabilen Werte"]
+          ["1. Fall (Nominativ)", "Wer oder was?", "der gute Freund", "die neue Lehrerin", "das kleine Kind", "die guten Freunde"],
+          ["2. Fall (Genitiv)", "Wessen?", "des guten Freundes", "der neuen Lehrerin", "des kleinen Kindes", "der guten Freunde"],
+          ["3. Fall (Dativ)", "Wem? (Wo?)", "dem guten Freund", "der neuen Lehrerin", "dem kleinen Kind", "den guten Freunden"],
+          ["4. Fall (Akkusativ)", "Wen oder was? (Wohin?)", "den guten Freund", "die neue Lehrerin", "das kleine Kind", "die guten Freunde"]
         ]
-      },
-      examples: [
-        { context: "pflege", text: "Achtung N-Deklination: Maskuline Nomen wie „der Patient“, „der Bewohner“, „der Klient“, „der Kollege“ bekommen im Genitiv, Dativ und Akkusativ die Endung -(e)n: Ich helfe dem Patienten / Ich rufe den Patienten." },
-        { context: "alltag", text: "Männlicher Ersatztest: „Ich helfe [die Frau oder der Frau?]“ → Test mit „der Mann“: „Ich helfe dem Mann“ (Dativ) → Also auch Dativ bei Femininum: „Ich helfe der Frau“." }
-      ]
+      }
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "fl-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Konjugation: Die 6 Zeitformen (Tempora) und ihr Einsatz in Schule & Beruf",
-      rule: "Jede Textart verlangt eine feste Hauptzeitform! Ein Unfall- oder Pflegebericht steht im Präteritum; eine Inhaltsangabe oder Sachtextanalyse steht im Präsens; mündliche Erzählungen nutzen das Perfekt.",
-      probe: "Vorzeitigkeits-Regel:\n• Schreibst du im Präsens und blickst auf etwas Abgeschlossenes zurück → Wechsel ins Perfekt.\n• Schreibst du im Präteritum (Bericht) und blickst auf etwas noch Früheres zurück → Wechsel ins Plusquamperfekt (hatte / war + Partizip II).",
+      title: "Die Zeitformen des Verbs: Wann nutzt man Präsens, Präteritum und Perfekt?",
+      rule: "Verben zeigen durch ihre Form an, wann etwas passiert. Für die Schule brauchst du vor allem diese vier Zeitformen:\n1. Gegenwart (Präsens): Für alles, was jetzt passiert oder immer gilt (und für Inhaltsangaben!).\n2. Erste Vergangenheit (Präteritum): Die schriftliche Vergangenheitsform für sachliche Berichte (Unfallbericht, Praktikumsbericht) und Erzählungen.\n3. Zweite Vergangenheit (Perfekt): Wird mit „haben“ oder „sein“ gebildet (ich habe gelernt, er ist gelaufen). Wir nutzen sie beim Sprechen und in persönlichen Nachrichten.\n4. Vorvergangenheit (Plusquamperfekt): Wird mit „hatte“ oder „war“ gebildet (er hatte vergessen, sie war gestürzt). Man nutzt sie in einem Bericht im Präteritum für etwas, das noch früher passiert war.",
+      probe: "Zeitformen-Kompass für Aufsätze:\n• Schreibst du eine Vorgangsbeschreibung oder Inhaltsangabe? -> Immer Gegenwart (Präsens): „er geht, sie erklärt“.\n• Schreibst du einen Unfall- oder Praktikumsbericht? -> Immer 1. Vergangenheit (Präteritum): „er ging, sie erklärte“.\n• Blickst du im Bericht auf etwas zurück, das schon vorher passiert war (nach „nachdem“)? -> Vorvergangenheit (Plusquamperfekt): „Nachdem es geregnet hatte, war die Straße glatt.“",
       table: {
-        headers: ["Tempus (Zeitform)", "Bildung", "Typische Verwendung in Prüfungen", "Beispiel (3. Person Singular)"],
+        headers: ["Zeitform", "Wie wird sie gebildet?", "Beispiel (machen / gehen)", "Wann benutzt man sie?"],
         rows: [
-          ["Präsens (Gegenwart)", "Verbstamm + Personalendung", "Sachtextanalyse, Inhaltsangabe, Vorgangsbeschreibung, Fachgespräch", "sie misst / sie dokumentiert"],
-          ["Präteritum (1. Vergangenheit)", "Präteritumstamm + Endung", "Sachbericht, Unfallbericht, Pflegebericht, Erzählung", "sie maß / sie dokumentierte"],
-          ["Perfekt (2. Vergangenheit)", "haben/sein (Präsens) + Partizip II", "Mündliche Kommunikation, Rückblick aus dem Präsens", "sie hat gemessen / ist gekommen"],
-          ["Plusquamperfekt (Vorvergangenheit)", "hatte/war (Präteritum) + Partizip II", "Vorzeitigkeit in Berichten im Präteritum (Nachdem er gestürzt war...)", "sie hatte gemessen / war gestürzt"],
-          ["Futur I (Zukunft)", "werden (Präsens) + Infinitiv", "Prognose, Pflegeziel, Absichtserklärung", "sie wird messen"],
-          ["Futur II (vollendete Zukunft)", "werden + Partizip II + haben/sein", "Vermutung über Abgeschlossenes / Abschluss in der Zukunft", "sie wird gemessen haben"]
+          ["Gegenwart (Präsens)", "Grundform-Stamm + Endung", "sie macht / er geht", "Jetzt, allgemeine Fakten, Vorgangsbeschreibung, Inhaltsangabe"],
+          ["1. Vergangenheit (Präteritum)", "Vergangenheitsform (1 Wort)", "sie machte / er ging", "Schriftlicher Bericht (Unfall-/Praktikumsbericht), Erzählung"],
+          ["2. Vergangenheit (Perfekt)", "hat / ist + 2. Mittelwort (ge-...)", "sie hat gemacht / er ist gegangen", "Mündliche Gespräche, persönliche E-Mails, Rückblick aus dem Präsens"],
+          ["Vorvergangenheit (Plusquamperfekt)", "hatte / war + 2. Mittelwort (ge-...)", "sie hatte gemacht / er war gegangen", "Im Bericht für Dinge, die noch vor dem Hauptereignis passiert waren"],
+          ["Zukunft (Futur I)", "wird + Grundform", "sie wird machen / er wird gehen", "Pläne, Vorhersagen und Ziele in der Zukunft"]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Niveau (Aktiv/Passiv & Einstieg Indirekte Rede) */
     {
       id: "fl-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Aktiv vs. Vorgangspassiv & Zustandspassiv (für Sachtexte, Berichte & Vorgangsbeschreibungen)",
-      rule: "Im Aktiv steht der Handelnde (Agens) im Mittelpunkt. Im Passiv steht die Handlung oder das Ergebnis im Mittelpunkt – deshalb ist das Passiv das wichtigste Stilmittel in Fach-, Pflege-, Labor- und Sachtexten! Man unterscheidet Vorgangspassiv (werden + Partizip II) und Zustandspassiv (sein + Partizip II).",
-      probe: "Umwandlungs-Probe (Aktiv → Passiv):\n1. Das Akkusativobjekt des Aktivsatzes wird zum Subjekt (Nominativ!) des Passivsatzes.\n2. Das Verb wird zu „werden + Partizip II“ (Vorgangspassiv).\n3. Das ehemalige Subjekt (der Täter) fällt weg oder wird mit „von / durch“ ergänzt.",
+      title: "Aktiv vs. Passiv (Vorgangs- und Zustandspassiv) & Grundlagen der indirekten Rede",
+      rule: "Im Aktiv steht die handelnde Person im Mittelpunkt („Der Mechaniker repariert das Auto“). Im Passiv steht die Handlung selbst im Mittelpunkt – unabhängig davon, wer sie ausführt („Das Auto wird repariert“). Man unterscheidet:\n• Vorgangspassiv (werden + Partizip II): Beschreibt einen laufenden Vorgang („Das Fenster wird geöffnet“).\n• Zustandspassiv (sein + Partizip II): Beschreibt das fertige Ergebnis („Das Fenster ist geöffnet“).\nZudem brauchst du für Sachtext-Zusammenfassungen (2BFS Aufgabentyp II) die indirekte Rede im Konjunktiv I (er/sie sei, habe, erkläre, könne), um Aussagen eines Autors neutral wiederzugeben.",
+      probe: "Aktiv-zu-Passiv-Umbau:\n1. Das Akkusativobjekt (Wen oder was?) des Aktivsatzes wird zum Subjekt (Wer oder was?) des Passivsatzes.\n2. Das Verb wird zu einer Form von „werden + Partizip II“.\nGrundformen des Konjunktiv I (3. Person Einzahl) für Textzusammenfassungen:\nist -> sei | hat -> habe | kann -> könne | muss -> müsse | will -> wolle | sagt -> sage | führt -> führe.",
       table: {
-        headers: ["Form (Genus Verbi)", "Bauform", "Fokus / Bedeutung", "Beispiel aus Pflege & Ernährung"],
+        headers: ["Form", "Bildung", "Funktion in Sachtext & Prüfung", "Beispiel"],
         rows: [
-          ["Aktiv (Tatform)", "Konjugiertes Vollverb", "Wer tut etwas? (Handelnde Person steht im Fokus)", "Die Pflegekraft versorgt die Wunde steril."],
-          ["Vorgangspassiv (Leideform)", "werden + Partizip II", "Was geschieht gerade? (Prozess / Vorgang steht im Fokus)", "Die Wunde wird (von der Pflegekraft) steril versorgt."],
-          ["Vorgangspassiv Präteritum", "wurde + Partizip II", "Was geschah? (Standard im sachlichen Unfall-/Pflegebericht)", "Die Wunde wurde sofort steril versorgt."],
-          ["Zustandspassiv (Sein-Passiv)", "sein + Partizip II", "Welcher Zustand ist erreicht? (Ergebnis nach Abschluss)", "Die Wunde ist nun steril versorgt."]
+          ["Aktiv", "Konjugiertes Vollverb", "Betont, WER etwas tut", "Die Schule organisiert einen Informationstag."],
+          ["Vorgangspassiv (Präsens / Präteritum)", "wird / wurde + Partizip II", "Betont, WAS geschieht (Vorgang / Bericht)", "Ein Informationstag wird / wurde organisiert."],
+          ["Zustandspassiv", "ist / war + Partizip II", "Betont den erreichten Zustand nach Abschluss", "Der Informationstag ist bereits fertig organisiert."],
+          ["Indirekte Rede (Konjunktiv I)", "Verbstamm + -e (3. Pers. Sg.: er/sie sei, habe, betone)", "Neutrale Wiedergabe von Autoraussagen in Sachtexten", "Die Autorin betont, das Problem sei dringend und habe viele Ursachen."]
         ]
-      },
-      styleComparison: {
-        weakTitle: "Zu persönlich / umgangssprachlich im Fachbericht",
-        weakText: "„Man tut das Gemüse erst waschen und dann schneidet man es klein und kocht es schonend.“",
-        strongTitle: "Sachliches Vorgangs- und Zustandspassiv",
-        strongText: "„Zunächst wird das Gemüse gründlich gewaschen, anschließend zerkleinert und schonend gegart (Vorgangspassiv), bis es bissfest gegart ist (Zustandspassiv).“"
       }
     },
+
+    /* STUFE 4: BG / Abitur (Vollständiges Konjunktiv-System & Ersatzregeln) */
     {
       id: "fl-th-4",
       level: 4,
       tracks: ["BG"],
       context: "all",
-      title: "Modus: Konjunktiv I (Indirekte Rede in Sachtextanalysen) & Konjunktiv II (Ersatzform & Irrealis)",
-      rule: "Wenn du in einer Sachtextanalyse, Erörterung oder im Pflegebericht wiedergibst, was ein Autor, Arzt oder Patient gesagt hat, musst du die indirekte Rede im Konjunktiv I verwenden (Distanzierung / Neutralität!). Nur wenn der Konjunktiv I exakt gleich aussieht wie der Indikativ (oft bei „sie/Plural“), weicht man auf den Konjunktiv II aus.",
-      probe: "3-Stufen-Regel für die indirekte Rede im Abitur & in der Mittleren Reife:\n1. Erste Wahl: Konjunktiv I (Verbstamm + -e / -est / -e / -en / -et / -en; von „sein“: er sei, sie seien).\n2. Ist Konjunktiv I = Indikativ? (z. B. „sie haben“, „sie gehen“) → Zweite Wahl: Konjunktiv II („sie hätten“, „sie gingen“).\n3. Klingt der Konjunktiv II veraltet (z. B. „sie schwömmen“)? → Dritte Wahl: „würde + Infinitiv“.",
+      title: "Modus im Abitur: Konjunktiv I, Konjunktiv II und die Ersatzregeln der indirekten Rede",
+      rule: "In der Sachtextanalyse und der literarischen Erörterung (BG Abitur) markiert die indirekte Rede im Konjunktiv I die analytische Distanz zwischen dem Prüfling und den referierten Thesen des Textes. Ist eine Form des Konjunktiv I jedoch formgleich mit dem Indikativ (was im Plural bei fast allen Verben außer „sein“ der Fall ist), muss zwingend auf den Konjunktiv II als Ersatzform ausgewichen werden.",
+      probe: "Die 3-Stufen-Ersatzregel der indirekten Rede:\n1. Standardform: Konjunktiv I (Präsensstamm + -e/-est/-e/-en/-et/-en; bei „sein“: er sei, sie seien).\n2. Falls Konjunktiv I = Indikativ (z. B. „sie haben“, „sie fordern“): Wechsel in den Konjunktiv II („sie hätten“, „sie forderten“ bzw. „sie würden fordern“, wenn auch der Konjunktiv II mit dem Indikativ Präteritum zusammenfällt).\n3. Zeitstufen in der indirekten Rede: Es gibt kein Präteritum im Konjunktiv! Jede Vergangenheit wird in der indirekten Rede durch „habe / sei (bzw. hätten / wären) + Partizip II“ ausgedrückt!",
       table: {
-        headers: ["Verb", "Indikativ (Direkte Rede)", "Konjunktiv I (1. Wahl: 3. Pers. Sg.)", "Plural (3. Pers. Pl.) mit Ersatzregel", "Vergangenheit der indirekten Rede"],
+        headers: ["Verb", "Indikativ", "Konjunktiv I (3. Pers. Sg. – immer eindeutig)", "3. Pers. Plural (mit Ersatzregel)", "Vergangenheit in der indirekten Rede"],
         rows: [
-          ["sein", "er ist / sie sind", "er sei", "sie seien (eindeutig Konj. I!)", "er sei gewesen / sie seien gewesen"],
+          ["sein", "er ist / sie sind", "er sei", "sie seien (eindeutig Konjunktiv I)", "er sei gewesen / sie seien gewesen"],
           ["haben", "er hat / sie haben", "er habe", "sie hätten (Konj. II, da „sie haben“ = Indikativ)", "er habe gehabt / sie hätten gehabt"],
           ["können", "er kann / sie können", "er könne", "sie könnten (Konj. II als Ersatz)", "er habe gekonnt"],
-          ["führen", "es führt / sie führen", "es führe", "sie führten (oder: würden führen)", "es habe geführt"]
+          ["führen", "es führt / sie führen", "es führe", "sie führten / würden führen (Ersatzform)", "es habe geführt / sie hätten geführt"]
         ]
       }
     }
@@ -501,125 +485,125 @@ window.SK_DATA.modules.flexionen = {
       id: "fl-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "Kasus-Training & N-Deklination im Stationsalltag",
-      prompt: "Setze die Nomen und Artikel im richtigen Fall (Kasus) ein. Achte auch auf die N-Deklination bei „der Patient“ und „der Bewohner“!",
-      hint: "Frage nach dem Satzglied: Wem hilft sie? → Dativ. Wen untersucht der Arzt? → Akkusativ. Wessen Akte? → Genitiv.",
+      title: "Den richtigen Fall (Wem? oder Wen?) im Satz einsetzen",
+      prompt: "Wähle den passenden Artikel und das Nomen im richtigen Fall aus. Nutze bei Unsicherheit die Frage „Wem?“ (3. Fall) oder „Wen oder was?“ (4. Fall).",
+      hint: "Wem hilft sie? -> 3. Fall (dem / der). Wen ruft oder sucht er? -> 4. Fall (den / die / das).",
       items: [
         {
-          textBefore: "1. Die Pflegefachkraft hilft",
-          options: ["dem älteren Patienten (Dativ)", "den älteren Patienten (Akkusativ)", "der ältere Patient (Nominativ)"],
-          answer: "dem älteren Patienten (Dativ)",
-          textAfter: "beim Aufstehen."
+          textBefore: "1. Die Lehrerin hilft",
+          options: ["dem neuen Schüler (Wem? -> 3. Fall)", "den neuen Schüler (Wen? -> 4. Fall)", "der neue Schüler (Wer? -> 1. Fall)"],
+          answer: "dem neuen Schüler (Wem? -> 3. Fall)",
+          textAfter: "bei der Aufgabe."
         },
         {
-          textBefore: "2. Die Ärztin untersucht",
-          options: ["den neuen Bewohner (Akkusativ)", "dem neuen Bewohner (Dativ)", "der neue Bewohner (Nominativ)"],
-          answer: "den neuen Bewohner (Akkusativ)",
-          textAfter: "im Behandlungszimmer."
+          textBefore: "2. Am Nachmittag besucht Tariq",
+          options: ["seinen besten Freund (Wen? -> 4. Fall)", "seinem besten Freund (Wem? -> 3. Fall)", "sein bester Freund (Wer? -> 1. Fall)"],
+          answer: "seinen besten Freund (Wen? -> 4. Fall)",
+          textAfter: "."
         },
         {
-          textBefore: "3. Auf dem Tisch liegt die Akte",
-          options: ["der kranken Frau (Genitiv)", "die kranke Frau (Akkusativ)", "den kranken Frauen (Dativ)"],
-          answer: "der kranken Frau (Genitiv)",
+          textBefore: "3. Auf dem Tisch liegt die Tasche",
+          options: ["der neuen Mitschülerin (Wessen? -> 2. Fall)", "die neue Mitschülerin (4. Fall)", "den neuen Mitschülerinnen (3. Fall)"],
+          answer: "der neuen Mitschülerin (Wessen? -> 2. Fall)",
           textAfter: "."
         }
       ],
-      explanation: "1. „helfen“ verlangt den Dativ (Wem? → dem älteren Patienten). 2. „untersuchen“ verlangt den Akkusativ (Wen oder was? → den neuen Bewohner). 3. „die Akte“ + Wessen? → Genitiv Femininum („der kranken Frau“)."
+      explanation: "1. „helfen“ antwortet auf die Frage „Wem?“ -> 3. Fall (dem neuen Schüler). 2. „besuchen“ antwortet auf „Wen?“ -> 4. Fall (seinen besten Freund). 3. „die Tasche“ + „Wessen Tasche?“ -> 2. Fall (der neuen Mitschülerin)."
     },
     {
       id: "fl-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "alltag",
+      context: "all",
       type: "cloze_task",
-      title: "Zeitformen (Tempora) im Unfall- und Praktikumsbericht",
-      prompt: "Ein sachlicher Bericht wird im Präteritum verfasst. Was zeitlich noch davor passiert ist (Vorzeitigkeit), muss im Plusquamperfekt stehen. Wähle die richtigen Verbformen!",
-      hint: "Präteritum = 1. Vergangenheit (geschah, informierte). Plusquamperfekt = hatte/war + Partizip II (nach „nachdem“!).",
+      title: "Zeitformen im Unfall- und Praktikumsbericht richtig wählen",
+      prompt: "Ein sachlicher Bericht wird in der 1. Vergangenheit (Präteritum) geschrieben. Was zeitlich noch davor passiert war, steht in der Vorvergangenheit (Plusquamperfekt). Wähle die richtigen Formen aus.",
+      hint: "1. Vergangenheit = geschah, verbrannte, kühlte. Vorvergangenheit (nach „Nachdem“) = hatte/war + ge-...",
       items: [
         {
           textBefore: "1. Am 14. November",
-          options: ["ereignete sich (Präteritum)", "hat sich ereignet (Perfekt)", "ereignet sich (Präsens)"],
-          answer: "ereignete sich (Präteritum)",
-          textAfter: "in der Lehrküche ein Arbeitsunfall."
+          options: ["passierte (1. Vergangenheit / Präteritum)", "ist passiert (2. Vergangenheit / Perfekt)", "passiert (Gegenwart / Präsens)"],
+          answer: "passierte (1. Vergangenheit / Präteritum)",
+          textAfter: "in der Schulküche ein kleiner Unfall."
         },
         {
-          textBefore: "2. Nachdem der Schüler das heiße Blech ohne Handschuhe",
-          options: ["angefasst hatte (Plusquamperfekt)", "anfasste (Präteritum)", "angefasst hat (Perfekt)"],
-          answer: "angefasst hatte (Plusquamperfekt)",
+          textBefore: "2. Nachdem der Schüler das heiße Backblech ohne Handschuhe",
+          options: ["angefasst hatte (Vorvergangenheit / Plusquamperfekt)", "anfasste (1. Vergangenheit)", "angefasst hat (2. Vergangenheit)"],
+          answer: "angefasst hatte (Vorvergangenheit / Plusquamperfekt)",
           textAfter: ", verbrannte er sich die Finger."
         },
         {
-          textBefore: "3. Die Lehrkraft kühlte die Hand sofort und",
-          options: ["verständigte (Präteritum)", "verständigt (Präsens)", "wird verständigen (Futur I)"],
-          answer: "verständigte (Präteritum)",
+          textBefore: "3. Die Lehrerin kühlte die Hand sofort mit Wasser und",
+          options: ["informierte (1. Vergangenheit / Präteritum)", "informiert (Gegenwart / Präsens)", "wird informieren (Zukunft / Futur)"],
+          answer: "informierte (1. Vergangenheit / Präteritum)",
           textAfter: "das Sekretariat."
         }
       ],
-      explanation: "Berichte stehen im Präteritum („ereignete sich“, „verbrannte“, „verständigte“). Da das Anfassen des heißen Blechs zeitlich VOR der Verbrennung lag („Nachdem...“), muss hier das Plusquamperfekt („angefasst hatte“) stehen."
+      explanation: "Berichte stehen im Präteritum („passierte“, „verbrannte“, „informierte“). Weil das Anfassen des Blechs schon vor der Verbrennung geschah („Nachdem...“), steht dort das Plusquamperfekt („angefasst hatte“)."
     },
     {
       id: "fl-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "Aktiv, Vorgangspassiv und Zustandspassiv gezielt einsetzen",
-      prompt: "Bestimme die vorliegende Form bzw. wandle den Satz in das geforderte Passiv um.",
+      title: "Aktiv, Vorgangs- und Zustandspassiv sicher anwenden",
+      prompt: "Wandle den Satz in das Passiv um bzw. bestimme die vorliegende Passivform.",
       hint: "Vorgangspassiv = Form von „werden“ + Partizip II. Zustandspassiv = Form von „sein“ + Partizip II.",
       items: [
         {
-          textBefore: "1. Aktiv: „Das Labor analysiert die Blutprobe.“ → Vorgangspassiv Präsens: „Die Blutprobe",
-          options: ["wird (vom Labor) analysiert", "ist (vom Labor) analysiert", "wurde (vom Labor) analysiert"],
-          answer: "wird (vom Labor) analysiert",
+          textBefore: "1. Aktiv: „Die Kommission prüft die Anträge.“ -> Vorgangspassiv Präsens: „Die Anträge",
+          options: ["werden (von der Kommission) geprüft", "sind (von der Kommission) geprüft", "wurden (von der Kommission) geprüft"],
+          answer: "werden (von der Kommission) geprüft",
           textAfter: ".“"
         },
         {
-          textBefore: "2. „Alle Instrumente sind bereits steril verpackt.“ – Hierbei handelt es sich um das",
-          options: ["Zustandspassiv (Präsens)", "Vorgangspassiv (Präsens)", "Aktiv (Perfekt)"],
-          answer: "Zustandspassiv (Präsens)",
+          textBefore: "2. „Alle Plätze im Saal sind bereits besetzt.“ – Hierbei handelt es sich um das",
+          options: ["Zustandspassiv (sein + Partizip II)", "Vorgangspassiv (werden + Partizip II)", "Aktiv Perfekt"],
+          answer: "Zustandspassiv (sein + Partizip II)",
           textAfter: "."
         },
         {
-          textBefore: "3. Vorgangspassiv Präteritum für den Pflegebericht: „Die Vitalwerte",
-          options: ["wurden stündlich kontrolliert", "werden stündlich kontrolliert", "waren stündlich kontrolliert"],
-          answer: "wurden stündlich kontrolliert",
-          textAfter: ".“"
+          textBefore: "3. Indirekte Rede für die Sachtext-Zusammenfassung (2BFS Typ II): Die Autorin legt dar, ein generelles Verbot",
+          options: ["erschwere (Konjunktiv I)", "erschwert (Indikativ)", "erschwerte (Präteritum)"],
+          answer: "erschwere (Konjunktiv I)",
+          textAfter: "die Lösung des Problems."
         }
       ],
-      explanation: "1. Vorgangspassiv Präsens = „wird analysiert“. 2. „sind ... verpackt“ beschreibt das abgeschlossene Resultat mit „sein + Partizip II“ → Zustandspassiv. 3. Im Bericht (Präteritum) lautet das Vorgangspassiv „wurden kontrolliert“."
+      explanation: "1. Vorgangspassiv Präsens im Plural = „werden geprüft“. 2. „sind besetzt“ beschreibt den fertigen Zustand mit „sein + Partizip II“ (Zustandspassiv). 3. In der indirekten Rede lautet der Konjunktiv I in der 3. Person Singular „erschwere“."
     },
     {
       id: "fl-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "Indirekte Rede (Konjunktiv I & II) für die Sachtextanalyse",
-      prompt: "Gib die Aussagen einer Ernährungsstudie in korrekter indirekter Rede wieder. Beachte die Ersatzregel (Konjunktiv II nur dann, wenn Konjunktiv I mit dem Indikativ identisch ist!).",
-      hint: "Bei der 3. Person Singular (er/sie/es) ist der Konjunktiv I immer eindeutig (sei, habe, führe, könne). Bei der 3. Person Plural (sie) ist nur „seien“ eindeutig; bei „haben/können“ weicht man im Plural auf „hätten/könnten“ aus!",
+      title: "Indirekte Rede im Abitur: Konjunktiv I und Konjunktiv-II-Ersatzregel",
+      prompt: "Gib die Thesen einer Studie in korrekter indirekter Rede wieder. Beachte die Ersatzregel im Plural und die Vergangenheitsbildung!",
+      hint: "In der 3. Person Singular ist der Konjunktiv I immer eindeutig (sei, habe, führe). Im Plural ist „seien“ eindeutig; bei „haben/können“ muss im Plural auf den Konjunktiv II („hätten/könnten“) ausgewichen werden.",
       items: [
         {
-          textBefore: "1. Die Autorin betont, eine ausgewogene Mikrobiota",
+          textBefore: "1. Die Verfasserin betont, Medienkompetenz",
           options: ["sei (Konjunktiv I)", "wäre (Konjunktiv II)", "ist (Indikativ)"],
           answer: "sei (Konjunktiv I)",
-          textAfter: "für das Immunsystem unverzichtbar."
+          textAfter: "für eine demokratische Öffentlichkeit unverzichtbar."
         },
         {
-          textBefore: "2. Zudem erklärt sie, stark zuckerhaltige Getränke",
-          options: ["hätten (Konj. II als Ersatz im Plural)", "haben (Indikativ/Konj. I identisch)", "habe (Singular)"],
-          answer: "hätten (Konj. II als Ersatz im Plural)",
-          textAfter: "einen negativen Einfluss auf den Stoffwechsel."
+          textBefore: "2. Zudem erklärt sie, soziale Netzwerke",
+          options: ["hätten (Konjunktiv II als Ersatz im Plural)", "haben (mit Indikativ identisch)", "habe (Singular)"],
+          answer: "hätten (Konjunktiv II als Ersatz im Plural)",
+          textAfter: "das Informationsverhalten junger Menschen grundlegend verändert."
         },
         {
-          textBefore: "3. Rückblick (Vergangenheit in der indirekten Rede): Die Studie habe gezeigt, dass der Zuckerkonsum in den letzten zehn Jahren stark",
+          textBefore: "3. Rückblick (Vergangenheit in der indirekten Rede): Die Erhebung habe gezeigt, dass die tägliche Nutzungsdauer in den letzten fünf Jahren stark",
           options: ["angestiegen sei", "anstieg", "angestiegen wäre"],
           answer: "angestiegen sei",
           textAfter: "."
         }
       ],
-      explanation: "1. „sei“ ist der eindeutige Konjunktiv I (3. Pers. Sg.). 2. Da „Getränke haben“ im Konjunktiv I Plural nicht vom Indikativ unterscheidbar ist, greift die Ersatzform Konjunktiv II („hätten“). 3. Vergangenheit in der indirekten Rede wird mit „habe/sei + Partizip II“ gebildet („angestiegen sei“)."
+      explanation: "1. „sei“ ist der eindeutige Konjunktiv I (3. Pers. Sg.). 2. Da „Netzwerke haben“ im Konjunktiv I Plural nicht vom Indikativ unterscheidbar ist, tritt der Konjunktiv II („hätten“) ein. 3. Vergangenheit in der indirekten Rede wird mit „habe/sei + Partizip II“ gebildet („angestiegen sei“)."
     }
   ]
 };

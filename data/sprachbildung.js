@@ -1,96 +1,102 @@
 /* ==========================================================================
-   SprachKompass BW – Säule 2: Durchgängige Sprachbildung & Fachsprache
-   6. Prä- & Suffixe / Wortbildung (Fachbegriffe entschlüsseln)
-   7. Alltags- vs. Bildungssprache (Nominalstil, Passiversatz, Register)
-   8. Konnektoren & Textkohärenz
-   9. Operatoren-Kompass (AFB I–III) & Lesestrategien
+   SprachKompass – Mathilde-Weber-Schule
+   Säule B: Sprachbildung & Stil (Module B1–B4)
+   Sprachlich gestuft: Einfache, klare Sprache auf Stufe 1 & 2,
+   Prüfungssprache 2BFS auf Stufe 3, Wissenschaftspropädeutik BG auf Stufe 4
    ========================================================================== */
 
 window.SK_DATA = window.SK_DATA || {};
 window.SK_DATA.modules = window.SK_DATA.modules || {};
 
 /* --------------------------------------------------------------------------
-   MODUL 6: PRÄ- & SUFFIXE / WORTBILDUNG (FACHBEGRIFFE ENTSCHLÜSSELN)
+   MODUL B1: PRÄ- & SUFFIXE (WORTBILDUNG)
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.wortbildung = {
   id: "wortbildung",
-  title: "Prä- & Suffixe: Fachbegriffe und Bildungssprache entschlüsseln",
-  kicker: "Durchgängige Sprachbildung • Morphologie & Fachwortschatz",
-  description: "Komplexe Fachbegriffe aus Gesundheit, Pflege, Ernährung, Pädagogik und Bildungssprache bestehen fast immer aus wiederkehrenden Bausteinen: Präfix (Vorsilbe) + Wortstamm + Suffix (Nachsilbe). Wer diese Bausteine kennt, kann unbekannte Fachwörter selbstständig knacken.",
+  title: "Prä- & Suffixe",
+  kicker: "Wortbildung",
+  description: "Lange oder schwierige Wörter bestehen oft aus einfachen Teilen: Vorsilbe + Wortstamm + Nachsilbe. Wenn du diese Bausteine kennst, verstehst du neue Wörter sofort.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "wb-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Deutsche Präfixe (Vorsilben) & Suffixe (Nachsilben): Wie Bausteine Wortart und Bedeutung ändern",
-      rule: "Ein Präfix (Vorsilbe) steht VOR dem Wortstamm und verändert die Bedeutung (z. B. schließen → auf-schließen, ver-schließen, ent-schließen). Ein Suffix (Nachsilbe) steht HINTER dem Wortstamm und legt meist die Wortart und das grammatische Geschlecht (Artikel!) fest!",
-      probe: "Suffix-Kompass für Wortart & Artikel:\n• Endung auf -ung, -heit, -keit, -schaft, -tät, -ion → IMMER ein Nomen mit dem Artikel „die“ (feminin)!\n• Endung auf -bar, -sam, -lich, -isch, -ig, -los → IMMER ein Adjektiv (Wiewort)!",
+      title: "Vorsilben und Nachsilben: Wie aus einem Wort viele neue Wörter werden",
+      rule: "Viele deutsche Wörter sind wie ein Baukasten aufgebaut:\n• Vor dem Wortstamm kann eine Vorsilbe (Präfix) stehen. Sie verändert den Sinn des Wortes: z. B. schließen -> auf-schließen, ab-schließen, ver-schließen.\n• Hinter dem Wortstamm kann eine Nachsilbe (Suffix) stehen. Sie macht zum Beispiel aus einem Verb oder Adjektiv ein Nomen (mit festem Artikel!) oder ein neues Adjektiv.",
+      probe: "Drei Nachsilben-Tricks für Nomen und Adjektive:\n1. Wörter mit der Endung -ung, -heit oder -keit sind IMMER Nomen, werden großgeschrieben und haben immer den Artikel „die“! (die Übung, die Gesundheit, die Pünktlichkeit)\n2. Die Endung -bar am Adjektiv bedeutet „man kann es tun“ (mach-bar = man kann es machen; les-bar = man kann es lesen).\n3. Die Endung -los oder -frei am Adjektiv bedeutet „ohne“ (fehler-los = ohne Fehler; kosten-frei = ohne Kosten).",
       table: {
-        headers: ["Baustein-Typ", "Vor-/Nachsilbe", "Bedeutung / Wirkung", "Beispiele (Alltag & Beruf)"],
+        headers: ["Baustein", "Silbe", "Was bewirkt sie?", "Beispiele"],
         rows: [
-          ["Präfix (Vorsilbe)", "ent- / de-", "wegnehmen, rückgängig machen, entfernen", "ent-fernen, ent-lasten, ent-giften, ent-kalken"],
-          ["Präfix (Vorsilbe)", "ver-", "Veränderung, oft auch Fehler oder Verstärkung", "ver-bessern, ver-binden, sich ver-schreiben, ver-arbeiten"],
-          ["Präfix (Vorsilbe)", "un- / miss-", "Gegenteil / Verneinung / etwas läuft falsch", "un-gesund, un-steril, Miss-verständnis, miss-achten"],
-          ["Nomen-Suffix", "-ung / -heit / -keit", "Macht aus Verben oder Adjektiven ein Nomen (immer: die!)", "erwärmen → die Erwärmung | gesund → die Gesundheit | sauber → die Sauberkeit"],
-          ["Adjektiv-Suffix", "-bar / -los / -reich", "-bar = kann gemacht werden | -los = ohne | -reich = viel", "heil-bar, wasch-bar | schmerz-los, zucker-frei | vitamin-reich, ballaststoff-reich"]
+          ["Vorsilbe", "un-", "Macht das Gegenteil (nein / nicht)", "gesund -> un-gesund | pünktlich -> un-pünktlich | klar -> un-klar"],
+          ["Vorsilbe", "ent-", "Etwas wegnehmen oder rückgängig machen", "ent-fernen, ent-lasten, ent-sorgen, ent-schuldigen"],
+          ["Vorsilbe", "ver-", "Etwas verändert sich (oft auch ein Fehler)", "ver-bessern, ver-ändern, sich ver-schreiben, sich ver-laufen"],
+          ["Nachsilbe (Nomen)", "-ung / -heit / -keit", "Macht ein Nomen mit dem Artikel „die“", "erklären -> die Erklärung | krank -> die Krankheit | freundlich -> die Freundlichkeit"],
+          ["Nachsilbe (Adjektiv)", "-bar / -los", "-bar = kann man tun | -los = ohne", "ess-bar, lös-bar, erreich-bar | arbeits-los, hilf-los, sprach-los"]
         ]
       }
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "wb-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
-      title: "Zusammengesetzte Fachbegriffe (Komposita) & erste Fremd-Präfixe im Berufsfeld",
-      rule: "Im Deutschen werden Fachbegriffe oft aus zwei oder drei Wörtern zusammengesetzt (Kompositum): Das LETZTE Wort ist das Grundwort (es bestimmt den Artikel und die Grundkategorie). Das ERSTE Wort ist das Bestimmungswort (es erklärt das Grundwort genauer). Zusätzlich begegnen dir im Berufsfeld häufig lateinische Vorsilben wie re-, de-/des-, anti- und prä-.",
-      probe: "Komposita-Zerlegung von rechts nach links:\n„die Händedesinfektionsmittel-Spender-Wandhalterung“ → Was ist es im Kern? Eine Halterung (die Halterung) → für einen Spender → für Desinfektionsmittel → für die Hände.",
+      context: "all",
+      title: "Zusammengesetzte Wörter knacken & häufige Vorsilben in Sachtexten",
+      rule: "Im Deutschen werden oft zwei oder drei Wörter zu einem langen Wort zusammengesetzt (z. B. der Schul-bus-fahrer). Dabei gilt immer:\n• Das LETZTE Wort ist das Grundwort. Es bestimmt den Artikel (der Fahrer -> also auch: der Schulbusfahrer) und sagt, was es im Kern ist.\n• Das ERSTE Wort ist das Bestimmungswort. Es erklärt das Grundwort genauer (Welcher Fahrer? -> der Fahrer vom Schulbus).\nAußerdem begegnen dir in Sachtexten oft vier bekannte Vorsilben aus dem Lateinischen: re- (wieder/zurück), de-/des- (weg/rückgängig), anti- (gegen) und in-/il-/im- (nicht/un-).",
+      probe: "Langes Wort? Lies es von hinten nach vorn!\nBeispiel: „die Umweltschutzmaßnahme“ -> Was ist es im Kern? Eine Maßnahme (die Maßnahme) -> wofür? Für den Schutz -> wovon? Von der Umwelt.",
       table: {
-        headers: ["Präfix / Suffix", "Herkunft & Kernbedeutung", "Fachbegriff (Pflege / Ernährung / Soziales)", "Erklärung in klarer Sprache"],
+        headers: ["Vorsilbe / Nachsilbe", "Einfache Bedeutung", "Bekannte Wörter aus Schule & Alltag", "Erklärung"],
         rows: [
-          ["prä- (prae-)", "vor, vorher, im Voraus", "die Prävention / pränatal", "Vorbeugung (bevor eine Krankheit entsteht) / vor der Geburt"],
-          ["re-", "wieder, zurück", "die Rehabilitation / die Resorption", "Wiederherstellung / (Wieder-)Aufnahme von Stoffen im Darm"],
-          ["de- / des-", "weg, herab, rückgängig", "die Desinfektion / die Dehydration", "Keime unschädlich machen / Entzug bzw. Mangel an Körperwasser"],
-          ["anti- / kontra-", "gegen, entgegen", "das Antibiotikum / die Kontraindikation", "Mittel gegen Bakterien / Gegenanzeige (Grund gegen eine Behandlung)"],
-          ["-ion / -ation", "Nomen-Suffix (Vorgang/Ergebnis)", "die Dokumentation, die Integration, die Infektion", "Immer feminin (die): das Dokumentieren, das Integrieren"]
+          ["re-", "wieder, zurück", "die Reparatur / das Recycling / reagieren", "wieder ganz machen / Rohstoffe wiederverwenden"],
+          ["de- / des-", "weg, rückgängig machen", "die Desinfektion / demotiviert", "Krankheitskeime entfernen / ohne Motivation"],
+          ["anti- / kontra-", "gegen", "die Sympathie <-> die Antipathie / der Kontrast", "Abneigung (gegen jemanden) / starker Gegensatz"],
+          ["in- / il- / im-", "nicht, un- (Gegenteil)", "in-aktiv, il-legal, im-portieren (<-> ex-portieren)", "nicht aktiv, nicht erlaubt (gegen das Gesetz), einführen"],
+          ["-ion / -ation", "Nachsilbe für Nomen (immer: die!)", "die Information, die Diskussion, die Situation", "Alle Nomen auf -ion haben den Artikel „die“"]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Niveau (Bildungssprache für Sachtexte) */
     {
       id: "wb-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
-      title: "Griechisch-lateinische Präfixe & Suffixe der Gesundheits-, Ernährungs- und Sozialwissenschaften",
-      rule: "In Prüfungsfachtexten (2BFS & BG) lassen sich medizinische, ernährungswissenschaftliche und pädagogisch-psychologische Fachbegriffe wie ein Baukasten übersetzen, wenn man die Gegensatzpaare der Präfixe und die Fach-Suffixe beherrscht.",
-      probe: "Gegensatzpaare merken:\n• hyper- (über / zu viel) ↔ hypo- (unter / zu wenig)\n• prä- (vor) ↔ post- (nach)\n• inter- (zwischen mehreren) ↔ intra- (innerhalb von einem)\n• eu- (gut / normal) ↔ dys- / mal- (gestört / schlecht / Fehl-)",
+      context: "all",
+      title: "Bildungssprachliche Vor- und Nachsilben in Prüfungs- und Sachtexten verstehen",
+      rule: "In den Sachtexten der 2BFS-Abschlussprüfung und der Oberstufe kommen häufig Fremdwörter vor, die nach festen Gegensatzpaaren aufgebaut sind. Wenn du die Bedeutung von Vorsilben wie prä-/post-, inter-/intra-, hyper-/hypo- und Nachsilben wie -ität, -isierung oder -logie kennst, kannst du unbekannte Begriffe im Textzusammenhang sicher erschließen.",
+      probe: "Die wichtigsten Gegensatzpaare der Bildungssprache:\n• prä- (vor / vorher) <-> post- (nach / nachher)\n• inter- (zwischen mehreren) <-> intra- (innerhalb)\n• pro- (für / vorwärts) <-> kontra- / anti- (gegen)\n• über- / hyper- (zu viel / übermäßig) <-> unter- / hypo- (zu wenig)",
       table: {
-        headers: ["Baustein", "Bedeutung", "Wichtige Fachbegriffe im Unterricht", "Aufschlüsselung"],
+        headers: ["Baustein", "Bedeutung", "Beispiele aus Sachtexten", "Bedeutung im Kontext"],
         rows: [
-          ["hyper- ↔ hypo-", "über (zu hoch) ↔ unter (zu niedrig)", "Hypertonie ↔ Hypotonie | Hyperglykämie ↔ Hypoglykämie", "Bluthochdruck ↔ niedriger Blutdruck | Überzuckerung ↔ Unterzuckerung"],
-          ["inter- ↔ intra-", "zwischen ↔ innerhalb", "interkulturell, Interaktion ↔ intravenös, intrazellulär", "zwischen Kulturen/Personen ↔ innerhalb einer Vene / einer Zelle"],
-          ["dys- / mal-", "Fehlfunktion / schlecht", "Dysphagie, Dyspnoe | Malnutrition", "Schluckstörung, Atemnot | Fehl- oder Mangelernährung"],
-          ["-itis ↔ -ose", "akute Entzündung ↔ chronischer Prozess / Zustand (oder Zucker!)", "Gastritis, Dermatitis, Arthritis ↔ Arthrose, Osteoporose (Chemie: Glukose, Fruktose)", "-itis = entzündlich (Magenschleimhautentzündung) | -ose = degenerativ (Gelenkverschleiß) bzw. Kohlenhydrat"],
-          ["-logie / -pathie / -gen", "Lehre/Wissenschaft / Leiden / erzeugend bzw. verursacht durch", "Psychologie, Ökotrophologie | Empathie, Neuropathie | pathogen, kanzerogen", "patho-gen = krankheitserregend; kanzero-gen = krebserregend"]
+          ["prä- <-> post-", "vorher <-> nachher", "die Prävention / präventiv <-> post-modern", "Vorbeugung (bevor ein Schaden entsteht) <-> nach der Moderne"],
+          ["inter- <-> trans-", "zwischen <-> hinüber / durch", "inter-national, Inter-aktion <-> Trans-port, trans-parent", "zwischen Nationen / Wechselwirkung zwischen Personen"],
+          ["ko- / kon- / kom-", "zusammen, gemeinsam", "die Kooperation, die Kommunikation, der Kompromiss", "Zusammenarbeit, Verständigung, gemeinsame Einigung"],
+          ["-ität (Adjektiv -> Nomen)", "Bezeichnet eine Eigenschaft (immer: die!)", "anonym -> die Anonymität | kreativ -> die Kreativität | stabil -> die Stabilität", "Macht aus Adjektiven bildungssprachliche Nomen"],
+          ["-isierung (Verb -> Nomen)", "Bezeichnet eine Entwicklung / einen Prozess", "digital -> die Digitalisierung | global -> die Globalisierung", "Der Prozess, bei dem etwas immer digitaler / globaler wird"]
         ]
       }
     },
+
+    /* STUFE 4: BG / Abitur (EG, BTG, SG) */
     {
       id: "wb-th-4",
       level: 4,
       tracks: ["BG"],
       context: "all",
-      title: "Wissenschaftssprachliche Wortbildung (Derivation) in Abiturtexten: Abstrakta & präzise Terminologie",
-      rule: "In wissenschaftspropädeutischen Texten (BG: EG, BTG, SG) werden komplexe gesellschaftliche, naturwissenschaftliche und psychologische Prozesse durch abgeleitete Abstrakta auf -isierung, -ität, -ismus, -genese und -kompetenz ausgedrückt.",
-      probe: "Dreischritt-Dekodierung im Abitur-Sachtext:\n1. Präfix abtrennen (Richtung/Verhältnis: ko-, sub-, trans-, auto-, hetero-)\n2. Wortstamm identifizieren (Kernbedeutung)\n3. Suffix bestimmen (-isierung = Prozess/Entwicklung; -ität = Eigenschaft/Zustand; -genese = Entstehung).",
+      title: "Wissenschaftssprachliche Terminologie im Abitur (EG, BTG, SG) systematisch dekodieren",
+      rule: "In wissenschaftspropädeutischen Sachtexten des Beruflichen Gymnasiums (Ernährungswissenschaftliches, Biotechnologisches und Sozialwissenschaftliches Gymnasium) verdichten griechisch-lateinische Präfixe und Suffixe komplexe gesellschaftliche, biologische und psychologische Prozesse.",
+      probe: "Dreischritt-Analyse für wissenschaftliche Fachtermini:\n1. Präfix bestimmen (Richtung/Qualität: auto-/hetero-, eu-/dys-, syn-/dia-, sub-/trans-)\n2. Wortstamm identifizieren\n3. Suffix auswerten (-genese = Entstehung; -logie = Wissenschaft; -pathie = Leiden/Empfinden; -phil/-phob = anziehend/abstoßend; -gen = erzeugend).",
       table: {
-        headers: ["Wortbildungsmuster", "Bedeutungsfunktion", "Beispiele aus Pädagogik, Soziologie & Gesundheit", "Definition für Klausur & Abitur"],
+        headers: ["Wortbildungsmuster", "Bedeutung", "Beispiele (Sozial-, Bio- & Ernährungswissenschaften)", "Präzise Definition"],
         rows: [
-          ["-isierung (Verb → Nomen)", "Bezeichnet einen gesellschaftlichen oder biologischen Prozess", "Sozialisation / Individualisierung / Stigmatisierung / Pasteurisierung", "Prozess, bei dem etwas zu X gemacht wird oder sich zu X entwickelt"],
-          ["-genese", "Entstehung / Entwicklung eines Zustands", "Pathogenese ↔ Salutogenese", "Krankheitsentstehung ↔ Gesundheitsentstehung und -erhaltung (Antonovsky)"],
-          ["auto- ↔ hetero-", "selbst / eigen ↔ fremd / anders", "Autonomie ↔ Heteronomie | autotroph ↔ heterotroph", "Selbstbestimmung ↔ Fremdbestimmung | sich selbst ernährend ↔ auf organische Nahrung angewiesen"],
-          ["-phil ↔ -phob", "liebend / anziehend ↔ meidend / abstoßend", "hydrophil ↔ hydrophob (lipophil)", "wasserliebend (wasserlöslich) ↔ wasserabweisend (fettlöslich)"]
+          ["auto- <-> hetero-", "selbst / eigen <-> fremd / anders", "Autonomie <-> Heteronomie | autotroph <-> heterotroph", "Selbstbestimmung <-> Fremdbestimmung | sich selbst ernährend <-> auf organische Nahrung angewiesen"],
+          ["-genese / -gen", "Entstehung / erzeugend", "Soziogenese / Pathogenese <-> Salutogenese | pathogen", "Entstehung eines Phänomens / einer Krankheit vs. Gesundheitserhaltung"],
+          ["-phil <-> -phob", "liebend / anziehend <-> meidend / abstoßend", "hydrophil <-> hydrophob (lipophil)", "wasserliebend (wasserlöslich) <-> wasserabweisend (fettlöslich)"],
+          ["syn- / sym- <-> dia-", "zusammen <-> durch / auseinander", "Synthese, Symbiose, Empathie <-> Analyse, Dialog, Diagnose", "Zusammenführung verschiedener Elemente zu einem neuen Ganzen"]
         ]
       }
     }
@@ -101,191 +107,197 @@ window.SK_DATA.modules.wortbildung = {
       id: "wb-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "morphology_task",
-      title: "Suffix-Baukasten: Verben und Adjektive zu Nomen und Adjektiven umbauen",
-      prompt: "Bilde mithilfe der passenden Vor- oder Nachsilbe das gesuchte Wort und bestimme Wortart und Artikel!",
-      hint: "Denke an den Suffix-Kompass: -ung, -heit, -keit machen aus Verben/Adjektiven immer ein Nomen mit dem Artikel „die“!",
+      title: "Mit Vorsilben und Nachsilben neue Wörter bauen",
+      prompt: "Bilde aus dem Wortstamm das gesuchte Wort. Achte auf die Nachsilben -ung, -keit, -bar und -los!",
+      hint: "Wörter auf -ung, -heit, -keit sind immer Nomen mit dem Artikel „die“. -bar = man kann es tun. -los = ohne.",
       items: [
         {
           stem: "pünktlich (Adjektiv)",
-          task: "Bilde das Nomen mit Artikel:",
-          options: ["die Pünktlichkeit", "der Pünktlichung", "das Pünktlichheit"],
+          task: "Welches Nomen mit Artikel entsteht daraus?",
+          options: ["die Pünktlichkeit", "der Pünktlichung", "das Pünktlich"],
           answer: "die Pünktlichkeit"
         },
         {
-          stem: "heilen (Verb)",
-          task: "Bilde ein Adjektiv mit der Bedeutung „kann geheilt werden“:",
-          options: ["heilbar", "heillos", "heilung"],
-          answer: "heilbar"
+          stem: "lösen (Verb)",
+          task: "Welches Adjektiv bedeutet „man kann die Aufgabe lösen“?",
+          options: ["lösbar", "löslos", "Lösung"],
+          answer: "lösbar"
         },
         {
-          stem: "Schmerz (Nomen)",
-          task: "Bilde ein Adjektiv mit der Bedeutung „ohne Schmerzen“:",
-          options: ["schmerzlos (oder schmerzfrei)", "schmerzreich", "schmerzlich"],
-          answer: "schmerzlos (oder schmerzfrei)"
+          stem: "Fehler (Nomen)",
+          task: "Welches Adjektiv bedeutet „ohne Fehler“?",
+          options: ["fehlerlos (oder fehlerfrei)", "fehlerbar", "fehlerhaft"],
+          answer: "fehlerlos (oder fehlerfrei)"
         }
       ],
-      explanation: "Aus „pünktlich“ wird mit -keit das feminine Nomen „die Pünktlichkeit“. Das Suffix -bar drückt aus, dass etwas getan werden kann („heilbar“). Das Suffix -los (bzw. -frei) bedeutet „ohne“ („schmerzlos“)."
+      explanation: "Mit -keit wird aus „pünktlich“ das Nomen „die Pünktlichkeit“. Mit -bar entsteht „lösbar“ (kann gelöst werden). Mit -los oder -frei entsteht „fehlerlos / fehlerfrei“ (ohne Fehler)."
     },
     {
       id: "wb-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "morphology_task",
-      title: "Fachbegriffe im Stations- und Ernährungsalltag knacken",
-      prompt: "Entschlüssle die Bedeutung der folgenden Fachbegriffe anhand ihrer Vorsilben (prä-, re-, de-/des-, anti-).",
-      hint: "prä- = vor/vorher | de-/des- = weg/Mangel | re- = wieder/zurück | kontra- = gegen.",
+      title: "Zusammengesetzte Wörter und bekannte Vorsilben verstehen",
+      prompt: "Bestimme das Grundwort (und den richtigen Artikel) oder die Bedeutung der Vorsilbe.",
+      hint: "Bei zusammengesetzten Wörtern bestimmt immer das LETZTE Wort den Artikel! re- = wieder, il-/in- = nicht.",
       items: [
         {
-          stem: "die Dehydration (de + hydr/Wasser + ation)",
-          task: "Was bedeutet dieser Begriff in der Pflege und Ernährungslehre?",
-          options: ["Wassermangel / Austrocknung des Körpers", "Übermäßige Wasseraufnahme", "Wasserreinigung im Labor"],
-          answer: "Wassermangel / Austrocknung des Körpers"
+          stem: "Schul + Bus + Haltestelle",
+          task: "Welcher Artikel gehört vor das zusammengesetzte Wort „... Schulbushaltestelle“?",
+          options: ["die Schulbushaltestelle (weil das letzte Wort „die Haltestelle“ heißt)", "der Schulbushaltestelle (wegen „der Bus“)", "das Schulbushaltestelle"],
+          answer: "die Schulbushaltestelle (weil das letzte Wort „die Haltestelle“ heißt)"
         },
         {
-          stem: "die Prävention (prä + vent/kommen + ion)",
-          task: "Was bedeutet „Prävention“ im Gesundheitswesen?",
-          options: ["Vorbeugung (Maßnahmen, bevor eine Krankheit entsteht)", "Nachsorge nach einer Operation", "Akute Notfallbehandlung"],
-          answer: "Vorbeugung (Maßnahmen, bevor eine Krankheit entsteht)"
+          stem: "das Recycling / recyceln (Vorsilbe re-)",
+          task: "Was bedeutet „recyceln“ beim Thema Müll und Umwelt?",
+          options: ["Abfälle wiederverwerten und Rohstoffe erneut nutzen", "Müll im Wald wegwerfen", "Neue Produkte zum ersten Mal kaufen"],
+          answer: "Abfälle wiederverwerten und Rohstoffe erneut nutzen"
         },
         {
-          stem: "die Kontraindikation (kontra + indikation)",
-          task: "Was ist eine Kontraindikation bei einem Medikament?",
-          options: ["Eine Gegenanzeige (ein Grund, warum das Mittel NICHT gegeben werden darf)", "Eine Empfehlung für eine höhere Dosis", "Ein Rezept vom Hausarzt"],
-          answer: "Eine Gegenanzeige (ein Grund, warum das Mittel NICHT gegeben werden darf)"
+          stem: "illegal (Vorsilbe il- + legal)",
+          task: "Was bedeutet das Wort „illegal“?",
+          options: ["Nicht erlaubt / gegen das Gesetz (Gegenteil von legal)", "Besonders modern", "Vom Gesetz vorgeschrieben"],
+          answer: "Nicht erlaubt / gegen das Gesetz (Gegenteil von legal)"
         }
       ],
-      explanation: "„de-“ steht für Entzug/Mangel (Dehydration = Flüssigkeitsmangel). „prä-“ steht für vorher/im Voraus (Prävention = Vorbeugung). „kontra-“ bedeutet gegen (Kontraindikation = Gegenanzeige)."
+      explanation: "1. Das letzte Wort („die Haltestelle“) ist das Grundwort und legt den Artikel „die“ fest. 2. „re-“ bedeutet wieder/zurück (Wiederverwertung). 3. „il-“ (wie in-/un-) verneint das Wort „legal“ (gesetzlich erlaubt)."
     },
     {
       id: "wb-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
+      context: "all",
       type: "morphology_task",
-      title: "Griechisch-lateinische Präfixe und Suffixe (hyper-/hypo-, -itis/-ose, -gen)",
-      prompt: "Ordne den medizinischen und ernährungswissenschaftlichen Fachbegriffen ihre exakte morphologische Bedeutung zu.",
-      hint: "hyper- = über/zu hoch | hypo- = unter/zu niedrig | -itis = Entzündung | patho-gen = Krankheit erzeugend.",
+      title: "Bildungssprachliche Begriffe in Sachtexten entschlüsseln",
+      prompt: "Erschließe die Bedeutung der folgenden Wörter anhand ihrer Vor- und Nachsilben (prä-, inter-, -isierung).",
+      hint: "prä- = vor/vorher | inter- = zwischen | -isierung = Entwicklung/Prozess.",
       items: [
         {
-          stem: "die Hypoglykämie (hypo + glyk/Zucker + ämie/Blut)",
-          task: "Welcher Zustand liegt bei einer Hypoglykämie vor?",
-          options: ["Unterzuckerung (zu niedriger Blutzuckerspiegel)", "Überzuckerung (zu hoher Blutzuckerspiegel)", "Bluthochdruck"],
-          answer: "Unterzuckerung (zu niedriger Blutzuckerspiegel)"
+          stem: "präventive Maßnahmen (prä-)",
+          task: "Was sind „präventive Maßnahmen“ (z. B. beim Umweltschutz oder der Gesundheit)?",
+          options: ["Vorbeugende Maßnahmen, die ein Problem verhindern sollen, bevor es entsteht", "Maßnahmen, die erst nach einem Unfall ergriffen werden", "Verbotene Maßnahmen"],
+          answer: "Vorbeugende Maßnahmen, die ein Problem verhindern sollen, bevor es entsteht"
         },
         {
-          stem: "die Gastritis vs. die Arthrose",
-          task: "Worin liegt der Unterschied zwischen den Suffixen -itis und -ose?",
-          options: ["-itis bezeichnet eine Entzündung (Magenschleimhautentzündung), -ose einen chronisch-degenerativen Zustand (Gelenkverschleiß)", "-itis bezeichnet einen Verschleiß, -ose eine akute bakterielle Entzündung", "Beide Nachsilben bedeuten exakt dasselbe"],
-          answer: "-itis bezeichnet eine Entzündung (Magenschleimhautentzündung), -ose einen chronisch-degenerativen Zustand (Gelenkverschleiß)"
+          stem: "die Interaktion (inter + aktion)",
+          task: "Was beschreibt das Wort „Interaktion“ in einem Sachtext?",
+          options: ["Das wechselseitige Handeln und Reagieren zwischen zwei oder mehr Personen", "Das einsame Nachdenken einer einzelnen Person", "Einen technischen Fehler"],
+          answer: "Das wechselseitige Handeln und Reagieren zwischen zwei oder mehr Personen"
         },
         {
-          stem: "pathogene Keime (patho + gen)",
-          task: "Was sind pathogene Mikroorganismen?",
-          options: ["Krankheitserregende Keime (die Krankheiten verursachen)", "Nützliche Darmbakterien", "Abgetötete Viren"],
-          answer: "Krankheitserregende Keime (die Krankheiten verursachen)"
+          stem: "die Digitalisierung (-isierung)",
+          task: "Was drückt die Nachsilbe „-isierung“ bei diesem Nomen aus?",
+          options: ["Einen fortlaufenden Prozess / eine Entwicklung hin zu digitalen Formen", "Ein einzelnes elektronisches Gerät", "Das Gegenteil von digital"],
+          answer: "Einen fortlaufenden Prozess / eine Entwicklung hin zu digitalen Formen"
         }
       ],
-      explanation: "„hypo-“ = unter (Hypoglykämie = Unterzuckerung, Gegenteil: Hyperglykämie). „-itis“ steht in der Medizin immer für eine Entzündung, „-ose“ für einen nicht-entzündlichen/degenerativen Zustand (oder in der Chemie für Zucker wie Glukose). „-gen“ bedeutet erzeugend/verursachend."
+      explanation: "„prä-“ bedeutet vorher (vorbeugend). „inter-“ bedeutet zwischen (Wechselwirkung zwischen Menschen). „-isierung“ bezeichnet einen fortschreitenden Entwicklungsprozess."
     },
     {
       id: "wb-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "choice_task",
-      title: "Wissenschaftliche Fachtermini im Abiturkontext präzise anwenden",
-      prompt: "In einem Sachtext zur Gesundheits- und Ernährungswissenschaft werden das Konzept von Aaron Antonovsky sowie die Eigenschaft fettlöslicher Vitamine (E, D, K, A) beschrieben. Welche Formulierung verwendet die Fachpräfixe und -suffixe vollkommen korrekt?",
-      hint: "Saluto-genese = Gesundheitsentstehung (vs. Patho-genese). Fettlöslich = lipophil / hydrophob (wasserabweisend).",
+      title: "Wissenschaftliche Fachterminologie im Abiturkontext präzise verwenden",
+      prompt: "Welcher Satz verwendet die wissenschaftlichen Wortbildungsbausteine (*Autonomie/Heteronomie*, *Synthese/Analyse*, *Salutogenese/Pathogenese*) inhaltlich und sprachlich vollkommen korrekt?",
+      hint: "auto = selbst, hetero = fremd | syn = zusammen, ana = auflösend/untersuchend | saluto = Gesundheit, patho = Krankheit.",
       options: [
-        "Während die Salutogenese nach den Faktoren der Gesundheitsentstehung und -erhaltung fragt, sind die Vitamine E, D, K und A lipophil (bzw. hydrophob) und benötigen Nahrungsfette zur Resorption im Darm.",
-        "Während die Pathogenese nach der Entstehung von Gesundheit fragt, sind die Vitamine E, D, K und A hydrophil und werden ohne Fette resorbiert.",
-        "Während die Salutogenese die Entstehung von Krankheiten beschreibt, sind fettlösliche Vitamine lipophob und wasserliebend.",
-        "Während die Autonomie eine Fremdbestimmung beschreibt, bezeichnet Malnutrition eine optimale Nährstoffversorgung."
+        "Während die Textanalyse ein Werk in seine strukturellen Einzelteile zerlegt, führt die Synthese in der Erörterung These und Antithese zu einem neuen, abgewogenen Gesamturteil zusammen.",
+        "Während die Synthese einen Text in kleine Einzelteile zerlegt, bezeichnet Heteronomie die vollkommene Selbstbestimmung des Individuums.",
+        "Während Autonomie die Fremdbestimmung durch äußere Zwänge beschreibt, untersucht die Salutogenese ausschließlich die Entstehung von Krankheiten.",
+        "Hydrophile Stoffe sind wasserabweisend und lösen sich ausschließlich in Fetten."
       ],
-      answer: "Während die Salutogenese nach den Faktoren der Gesundheitsentstehung und -erhaltung fragt, sind die Vitamine E, D, K und A lipophil (bzw. hydrophob) und benötigen Nahrungsfette zur Resorption im Darm.",
-      explanation: "„Salutogenese“ (salus = Gesundheit + genese = Entstehung) untersucht, was Menschen gesund erhält. „lipophil“ (Fett liebend) bzw. „hydrophob“ (Wasser meidend) bezeichnet fettlösliche Stoffe; „Resorption“ die Aufnahme über die Darmschleimhaut."
+      answer: "Während die Textanalyse ein Werk in seine strukturellen Einzelteile zerlegt, führt die Synthese in der Erörterung These und Antithese zu einem neuen, abgewogenen Gesamturteil zusammen.",
+      explanation: "„Analyse“ (Auflösung/Untersuchung der Einzelaspekte) und „Synthese“ (Zusammenführung verschiedener Positionen zu einem höheren Ganzen) bilden im Abitur das methodische Grundpaar."
     }
   ]
 };
 
 /* --------------------------------------------------------------------------
-   MODUL 7: ALLTAGS- VS. BILDUNGSSPRACHE (REGISTERWECHSEL & FACHSTIL)
+   MODUL B2: BILDUNGSSPRACHE & STIL
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.bildungssprache = {
   id: "bildungssprache",
-  title: "Alltags- vs. Bildungssprache: Registerwechsel & Fachstil",
-  kicker: "Durchgängige Sprachbildung • Stilistik & Register",
-  description: "Im Gespräch auf dem Pausenhof sprechen wir anders als in einem Pflegebericht, einer Bewerbung oder einer Abiturklausur. Hier trainierst du den gezielten Wechsel von der Alltagssprache in die schriftliche Bildungs- und Fachsprache.",
+  title: "Bildungssprache",
+  kicker: "Stil & Register",
+  description: "Beim Schreiben in der Schule und im Beruf drücken wir uns genauer und sachlicher aus als im Gespräch mit Freunden.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "bs-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Vom mündlichen Alltag zum schriftlichen Schultext: 4 typische Stolpersteine vermeiden",
-      rule: "Mündliche Sprache ist oft ungenau, nutzt Füllwörter („halt, eben, irgendwie, voll“) und Allerweltsverben („machen, tun, sagen, sein“). In schriftlichen Texten (Bericht, Bewerbung, Klassenarbeit) ersetzen wir diese durch genaue Verben und streichen das Hilfsverb „tun“!",
-      probe: "Der „Tun- & Machen-Detektor“:\n• Niemals „tun + Infinitiv“ schreiben (*„Er tut den Tisch abwischen“ → „Er wischt den Tisch ab“).\n• Ersetze „machen“ durch ein präzises Verb: einen Verband machen → anlegen; Essen machen → zubereiten; ein Praktikum machen → absolvieren.",
+      title: "Mündlich vs. Schriftlich: Drei einfache Regeln für gute Schultexte",
+      rule: "Wenn wir mit Freunden sprechen, benutzen wir oft Wörter wie „halt“, „eben“, „voll“, „krass“ oder „irgendwie“. In einem Aufsatz, einem Bericht oder einer Bewerbung lässt man diese Wörter weg!\nBeachte beim Schreiben drei einfache Regeln:\n1. Schreibe niemals „tun + Verb“ (Nicht: *„Er tut lesen“ -> Sondern: „Er liest“).\n2. Lass Füllwörter wie „halt“, „voll“, „echt“, „irgendwie“ weg.\n3. Ersetze das ungenaue Wort „machen“ durch ein genaues Verb!",
+      probe: "Bessere Verben statt „machen“:\n• eine Pause machen -> eine Pause einlegen\n• das Essen machen -> das Essen zubereiten / kochen\n• einen Fehler machen -> einen Fehler begehen\n• ein Praktikum machen -> ein Praktikum absolvieren\n• eine Aufgabe machen -> eine Aufgabe erledigen / lösen",
       styleComparison: {
-        weakTitle: "Mündliche Alltagssprache (nicht für Prüfungen)",
-        weakText: "„In meinem Praktikum im Kindergarten habe ich voll oft mit den Kindern was gemacht und halt beim Essen geholfen.“",
-        strongTitle: "Schriftliche Standardsprache (Bewerbung / Bericht)",
-        strongText: "„Während meines Praktikums in der Kindertagesstätte habe ich kreative Bastelangebote betreut und die Kinder bei den Mahlzeiten unterstützt.“"
+        weakTitle: "Mündliche Alltagssprache (nicht für Aufsätze)",
+        weakText: "„Im Praktikum habe ich voll oft mit den Kunden geredet und halt am Computer Sachen gemacht.“",
+        strongTitle: "Gute schriftliche Sprache (für Bericht & Bewerbung)",
+        strongText: "„Während meines Praktikums habe ich Kunden freundlich beraten und am Computer Daten eingetragen.“"
       }
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "bs-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
-      title: "Sachlicher Fachstil: Präzise Verben und unpersönliche Ausdrucksweise",
-      rule: "In Fachtexten, Vorgangsbeschreibungen und Pflege- oder Unfallberichten treten persönliche Gefühle („ich fand es schlimm“) zurück. Stattdessen nutzt man präzise Fachverben, das Passiv oder unpersönliche Konstruktionen.",
-      probe: "Wortfeld-Upgrade für Sachtexte:\n• statt „sagen“ → betonen, erläutern, berichten, darauf hinweisen, beanstanden\n• statt „geben“ (Medikamente/Nahrung) → verabreichen, reichen, zuführen, versorgen mit\n• statt „schauen/gucken“ → kontrollieren, überprüfen, beobachten, dokumentieren",
+      context: "all",
+      title: "Treffende Verben statt „sagen“ und „sein“ – Sachlich formulieren",
+      rule: "Wenn du in der Schule einen Text zusammenfasst oder einen Bericht schreibst, solltest du nicht in jedem Satz „Der Autor sagt...“ oder „Da ist / Da war...“ schreiben. Mit treffenden Verben aus demselben Wortfeld zeigst du sofort, was genau gemeint ist.",
+      probe: "Das Wortfeld „sagen“ für Textzusammenfassungen und Berichte:\n• wenn jemand etwas erklärt -> erklären, erläutern, beschreiben, berichten\n• wenn jemand etwas Wichtiges hervorhebt -> betonen, unterstreichen, hervorheben\n• wenn jemand Kritik übt -> kritisieren, bemängeln, warnen vor\n• wenn jemand einen Wunsch oder ein Ziel nennt -> fordern, vorschlagen, empfehlen",
       table: {
-        headers: ["Alltagssprachlich (mündlich)", "Bildungs- & Fachsprachlich (schriftlich)", "Fachbereich"],
+        headers: ["Ungenau (Alltag)", "Genauer Ausdruck für Schultexte", "Wann passt das Wort?"],
         rows: [
-          ["den Blutdruck anschauen / gucken", "den Blutdruck messen / kontrollieren / überwachen", "Gesundheit & Pflege"],
-          ["das Essen warm machen", "die Speisen schonend erwärmen / regenerieren", "Ernährung & Hauswirtschaft"],
-          ["mit den Kindern reden, wenn sie streiten", "Konflikte zwischen den Kindern pädagogisch begleiten / schlichten", "Sozialpädagogik"],
-          ["einen Zettel ausfüllen", "das Formular / das Dokument vollständig ausfüllen", "Verwaltung & Berufsorientierung"]
+          ["Der Autor sagt, dass...", "Der Autor erklärt / betont / kritisiert, dass...", "Bei der Zusammenfassung eines Sachtextes"],
+          ["Im Diagramm sieht man...", "Das Schaubild zeigt / verdeutlicht / belegt, dass...", "Beim Beschreiben einer Statistik oder Grafik"],
+          ["Ich finde das gut / schlecht.", "Ich halte diesen Vorschlag für sinnvoll / problematisch, weil...", "In einer begründeten Stellungnahme"],
+          ["Sie hat ihm Bescheid gesagt.", "Sie hat ihn sofort informiert / verständigt.", "In einem sachlichen Unfall- oder Praktikumsbericht"]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Niveau */
     {
       id: "bs-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Nominalstil vs. Verbalstil & Passiversatzformen",
-      rule: "Die deutsche Bildungssprache nutzt zwei besondere Werkzeuge, um Informationen kompakt und objektiv darzustellen:\n1. Nominalstil (Substantivstil): Nebensätze mit Verben werden in kompakte Präpositionalgruppen mit Nomen umgewandelt (Weil er zu wenig trinkt → Aufgrund einer zu geringen Flüssigkeitszufuhr).\n2. Passiversatzformen: Statt immer „wird gemacht“ zu wiederholen, nutzt man „sich lassen + Infinitiv“, „sein + zu + Infinitiv“ oder Adjektive auf „-bar / -lich“.",
-      probe: "Umformungs-Formel (Verbalstil ↔ Nominalstil):\n• Subjunktion (weil / obwohl / nachdem / wenn) ↔ Präposition (aufgrund, wegen / trotz / nach / bei)\n• Verb → Nomen (Substantivierung auf -ung oder das + Infinitiv)\n• Adverb/Adjektiv beim Verb → Adjektivattribut vor dem Nomen\n• Subjekt/Objekt des Nebensatzes → Genitivattribut hinter dem Nomen!",
+      title: "Nominalstil vs. Verbalstil & abwechslungsreiche Passiv-Alternativen",
+      rule: "In Sachtexten und Stellungnahmen kannst du denselben Gedanken auf zwei Arten ausdrücken:\n1. Verbalstil (mit Verben und Nebensätzen): „Weil der Verpackungsmüll stark zunimmt, müssen neue Lösungen gefunden werden.“\n2. Nominalstil (kompakt mit Nomen und Präpositionen): „Wegen der starken Zunahme des Verpackungsmülls müssen neue Lösungen gefunden werden.“\nAußerdem kannst du statt „kann gelöst werden“ (Passiv) elegante Ersatzformen wie „lässt sich lösen“ oder „ist lösbar“ nutzen.",
+      probe: "So wandelst du einen Nebensatz (Verbalstil) in den Nominalstil um:\n• aus dem Bindewort wird eine Präposition: weil -> wegen / aufgrund | obwohl -> trotz | wenn -> bei | bevor -> vor | nachdem -> nach\n• aus dem Verb wird ein Nomen: zunimmt -> die Zunahme | sich verändert -> die Veränderung.",
       table: {
-        headers: ["Struktur", "Verbalstil (nebensatzorientiert)", "Nominalstil / Passiversatz (kompakt & fachsprachlich)"],
+        headers: ["Verbalstil (Nebensatz mit Verb)", "Nominalstil / Passiv-Alternative (kompakt)"],
         rows: [
-          ["Kausal (Grund)", "Weil viele Jugendliche zu wenig schlafen, sinkt ihre Konzentration.", "Aufgrund von chronischem Schlafmangel bei Jugendlichen sinkt deren Konzentration."],
-          ["Konzessiv (Gegengrund)", "Obwohl die Bewohnerin intensiv gepflegt wurde, entstand ein Dekubitus.", "Trotz intensiver pflegerischer Versorgung entstand ein Dekubitus."],
-          ["Temporal (Zeit)", "Bevor die Speisen ausgegeben werden, prüft man die Kerntemperatur.", "Vor der Speisenausgabe erfolgt eine Kontrolle der Kerntemperatur."],
-          ["Passiversatz mit „sich lassen“", "Keime können durch Händedesinfektion leicht abgetötet werden.", "Keime lassen sich durch Händedesinfektion wirksam abtöten."],
-          ["Passiversatz mit „sein + zu“", "Die Hygienevorschriften müssen strikt eingehalten werden.", "Die Hygienevorschriften sind strikt einzuhalten."]
+          ["Weil viele Menschen bequem sind, nutzen sie Einwegbecher.", "Aus Bequemlichkeit nutzen viele Menschen Einwegbecher."],
+          ["Obwohl Pfandsysteme angeboten werden, steigt die Müllmenge.", "Trotz des Angebots von Pfandsystemen steigt die Müllmenge."],
+          ["Das Müllproblem kann durch Mehrwegbecher verringert werden.", "Das Müllproblem lässt sich durch Mehrwegbecher verringern."],
+          ["Die Regeln müssen von allen eingehalten werden.", "Die Regeln sind von allen einzuhalten."]
         ]
       }
     },
+
+    /* STUFE 4: BG / Abitur */
     {
       id: "bs-th-4",
       level: 4,
       tracks: ["BG"],
       context: "all",
       title: "Wissenschaftspropädeutischer Stil im Abitur: Funktionsverbgefüge & analytische Distanz",
-      rule: "In Abiturklausuren (Sachtextanalyse, Erörterung, Materialgestütztes Schreiben) zeigst du sprachliche Reife durch Funktionsverbgefüge (z. B. „in Frage stellen“, „zur Anwendung kommen“, „einen Beitrag leisten“), präzise Quellenreferenz und abwägende Urteilssprache ohne pauschale Übertreibungen („immer, alle, total“).",
-      probe: "Floskel-Check für Abiturtexte:\n• Vermeide „Der Text sagt...“ (Texte können nicht sprechen!) → „Der Autor vertritt die These... / Im Text wird dargelegt...“\n• Vermeide „Ich finde das Argument super“ → „Das Argument überzeugt, da es durch empirische Daten gestützt wird.“",
+      rule: "In Abiturklausuren (Sachtextanalyse, literarische Erörterung, materialgestütztes Schreiben) zeigst du sprachliche Reife durch feste Funktionsverbgefüge (z. B. „infrage stellen“, „einen Beitrag leisten“, „in Betracht ziehen“), präzise analytische Verben und den Verzicht auf umgangssprachliche Pauschalurteile („immer, alle, total“).",
+      probe: "Stil-Prüfung für Abiturtexte:\n• Schreibe niemals „Der Text sagt / meint...“ (Texte sind keine handelnden Personen) -> „Im Text wird die These vertreten... / Die Verfasserin legt dar...“\n• Ersetze subjektive Gefühlsurteile („Das Argument gefällt mir“) durch kriteriengeleitete Urteile („Das Argument überzeugt durch seine empirische Absicherung“).",
       styleComparison: {
-        weakTitle: "Subjektiver / unpräziser Klausurstil",
-        weakText: "„Der Text redet darüber, dass Fertigessen total schlecht für alle ist und man das sofort verbieten muss.“",
-        strongTitle: "Wissenschaftspropädeutischer Analysestil (BG / Abitur)",
-        strongText: "„Die Autorin setzt sich kritisch mit den gesundheitlichen Folgen hochverarbeiteter Lebensmittel auseinander und plädiert für strengere gesetzliche Regulierungen.“"
+        weakTitle: "Umgangssprachlich-subjektiver Klausurstil",
+        weakText: "„Der Text redet darüber, dass Schönheitsoperationen total gefährlich sind und man das für Jugendliche sofort verbieten muss.“",
+        strongTitle: "Wissenschaftspropädeutischer Analysestil (BG Abitur)",
+        strongText: "„Die Autorin setzt sich kritisch mit den physischen und psychischen Risiken ästhetischer Eingriffe im Jugendalter auseinander, stellt die Wirksamkeit eines pauschalen Verbots jedoch begründet infrage.“"
       }
     }
   ],
@@ -295,68 +307,68 @@ window.SK_DATA.modules.bildungssprache = {
       id: "bs-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "choice_task",
-      title: "Alltagssprache in Bewerbungs- und Berichtssprache übersetzen",
-      prompt: "Du schreibst eine Bewerbung für einen Ausbildungsplatz. Welcher Satz ersetzt die mündliche Formulierung „Ich tue gern mit alten Leuten was machen und bin halt immer pünktlich“ am besten?",
-      hint: "Vermeide „tun“, „was machen“ und „halt“. Nutze präzise Verben wie „unterstützen“, „betreuen“ und Nomen wie „Zuverlässigkeit“.",
+      title: "Mündliche Umgangssprache in gute schriftliche Sprache umwandeln",
+      prompt: "Du schreibst eine Bewerbung. Welcher Satz ersetzt die mündliche Formulierung „Ich tue gern im Team was machen und bin halt immer pünktlich“ am besten?",
+      hint: "Lass „tue“, „was machen“ und „halt“ weg. Wähle genaue Wörter!",
       options: [
-        "Ich bereite älteren Menschen gerne Freude, unterstütze sie im Alltag und zeichne mich durch Zuverlässigkeit und Pünktlichkeit aus.",
-        "Ich mache voll gerne Sachen mit Senioren im Heim und komme eigentlich nie zu spät.",
-        "Ich tue ältere Menschen gerne im Alltag unterstützen und bin halt immer pünktlich da.",
-        "Mit alten Leuten was zu machen macht mir total Spaß und pünktlich bin ich auch."
+        "Ich arbeite gerne im Team, unterstütze meine Mitschüler und bin stets pünktlich und zuverlässig.",
+        "Ich mache voll gerne Sachen mit anderen Leuten und komme eigentlich nie zu spät.",
+        "Ich tue gerne im Team mitarbeiten und bin halt jeden Tag pünktlich da.",
+        "Mit anderen was zu machen macht mir total Spaß."
       ],
-      answer: "Ich bereite älteren Menschen gerne Freude, unterstütze sie im Alltag und zeichne mich durch Zuverlässigkeit und Pünktlichkeit aus.",
-      explanation: "Die gewählte Formulierung verzichtet auf Füllwörter („halt“, „voll“) und „tun + Infinitiv“ und verwendet stattdessen angemessene Standardsprache für ein Bewerbungsanschreiben."
+      answer: "Ich arbeite gerne im Team, unterstütze meine Mitschüler und bin stets pünktlich und zuverlässig.",
+      explanation: "Der Satz verzichtet auf „tun + Verb“ und Füllwörter wie „halt“ oder „voll“ und nutzt klare, höfliche Standardsprache."
     },
     {
       id: "bs-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "Präzise Fachverben statt Allerweltswörter im Pflege- und Ernährungsbericht",
-      prompt: "Ersetze das umgangssprachliche Wort in Klammern durch den passenden bildungs- bzw. fachsprachlichen Ausdruck.",
-      hint: "Achte auf den sachlichen Ton einer offiziellen Dokumentation.",
+      title: "Treffende Verben für Bericht, Zusammenfassung und Stellungnahme",
+      prompt: "Wähle das passende bildungssprachliche Verb anstelle des ungenauen Alltagswortes in Klammern.",
+      hint: "Achte darauf, welches Verb in einer Sachtext-Zusammenfassung oder einem Bericht genau passt.",
       items: [
         {
-          textBefore: "1. (statt „Medikamente geben“): Die Pflegefachkraft hat dem Patienten um 8:00 Uhr das Schmerzmittel",
-          options: ["verabreicht", "hingetan", "gemacht"],
-          answer: "verabreicht",
-          textAfter: "."
+          textBefore: "1. (statt „Das Diagramm macht klar“): Das Schaubild des Umweltbundesamtes",
+          options: ["verdeutlicht (oder zeigt)", "tut zeigen", "macht"],
+          answer: "verdeutlicht (oder zeigt)",
+          textAfter: ", dass die Menge an Verpackungsmüll gestiegen ist."
         },
         {
-          textBefore: "2. (statt „das Essen kochen/machen“): In der Großküche werden die Mahlzeiten täglich frisch und vitaminschonend",
-          options: ["zubereitet", "fertig getan", "hingekriegt"],
-          answer: "zubereitet",
-          textAfter: "."
+          textBefore: "2. (statt „Die Autorin sagt etwas gegen“): In ihrem Artikel",
+          options: ["kritisiert", "meckert", "tut sagen"],
+          answer: "kritisiert",
+          textAfter: "die Journalistin die geringe Akzeptanz von Mehrwegbechern."
         },
         {
-          textBefore: "3. (statt „aufschreiben“): Alle Beobachtungen wurden im Pflegebericht sorgfältig",
-          options: ["dokumentiert", "reingemacht", "aufgemalt"],
-          answer: "dokumentiert",
+          textBefore: "3. (statt „ein Praktikum machen“): Im März habe ich ein zweiwöchiges Praktikum",
+          options: ["absolviert", "hingekriegt", "getan"],
+          answer: "absolviert",
           textAfter: "."
         }
       ],
-      explanation: "„verabreichen“ (Medikamente), „zubereiten“ (Speisen) und „dokumentieren“ (Beobachtungen schriftlich festhalten) gehören zum zentralen Fachwortschatz in Gesundheit, Pflege und Ernährung."
+      explanation: "„verdeutlichen/zeigen“ (bei Grafiken), „kritisieren“ (bei Sachtexten) und „ein Praktikum absolvieren“ (in der Bewerbung) sind präzise, standardsprachliche Verben."
     },
     {
       id: "bs-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
+      context: "all",
       type: "choice_task",
-      title: "Transformation: Verbalstil in Nominalstil & Passiversatzformen",
-      prompt: "Wandle den folgenden Satz aus dem Verbalstil in einen bildungssprachlichen Satz im **Nominalstil mit Passiversatzform** um:\n„Weil sich die Bevölkerung immer ungesünder ernährt, können chronische Stoffwechselerkrankungen immer häufiger beobachtet werden.“",
-      hint: "„Weil sich ... ernährt“ → „Aufgrund / Infolge einer zunehmend ungesunden Ernährung der Bevölkerung...“; „können beobachtet werden“ → „lassen sich beobachten“.",
+      title: "Verbalstil in Nominalstil und Passiv-Alternative umformen",
+      prompt: "Forme den folgenden Satz in einen kompakten Satz im **Nominalstil mit „sich lassen“** um:\n„Weil sich viele Menschen im Alltag bequem verhalten, kann das Müllproblem nur schwer gelöst werden.“",
+      hint: "„Weil sich ... verhalten“ -> „Aufgrund des bequemen Verhaltens...“ | „kann gelöst werden“ -> „lässt sich lösen“.",
       options: [
-        "Infolge einer zunehmend ungesunden Ernährung der Bevölkerung lassen sich chronische Stoffwechselerkrankungen immer häufiger beobachten.",
-        "Weil die Ernährung von den Leuten ungesund gemacht wird, tut man immer öfter Stoffwechselkrankheiten sehen.",
-        "Trotz einer ungesunden Ernährung der Bevölkerung sind chronische Stoffwechselerkrankungen kaum beobachtbar.",
-        "Dadurch, dass man ungesund isst, werden Krankheiten vom Stoffwechsel öfter gesehen."
+        "Aufgrund des bequemen Verhaltens vieler Menschen im Alltag lässt sich das Müllproblem nur schwer lösen.",
+        "Weil das Verhalten von den Leuten bequem gemacht wird, tut sich das Müllproblem schwer lösen.",
+        "Trotz des bequemen Verhaltens vieler Menschen lässt sich das Müllproblem leicht lösen.",
+        "Dadurch, dass man bequem ist, wird das Müllproblem schwer gelöst."
       ],
-      answer: "Infolge einer zunehmend ungesunden Ernährung der Bevölkerung lassen sich chronische Stoffwechselerkrankungen immer häufiger beobachten.",
-      explanation: "Der Kausalsatz mit „weil“ wurde in eine nominale Präpositionalgruppe mit Genitivattribut („Infolge einer zunehmend ungesunden Ernährung der Bevölkerung“) überführt; das Modalverb-Passiv („können beobachtet werden“) wurde durch die elegante Passiversatzform „lassen sich ... beobachten“ ersetzt."
+      answer: "Aufgrund des bequemen Verhaltens vieler Menschen im Alltag lässt sich das Müllproblem nur schwer lösen.",
+      explanation: "Der Nebensatz mit „weil“ wurde in eine Nomengruppe mit „Aufgrund + Genitiv“ umgewandelt, und „kann gelöst werden“ wurde durch „lässt sich lösen“ ersetzt."
     },
     {
       id: "bs-ex-4",
@@ -364,113 +376,121 @@ window.SK_DATA.modules.bildungssprache = {
       tracks: ["BG"],
       context: "all",
       type: "cloze_task",
-      title: "Funktionsverbgefüge & analytische Formulierungen für das Abitur",
-      prompt: "Vervollständige die wissenschaftspropädeutischen Formulierungen für eine Sachtextanalyse / Erörterung.",
-      hint: "Wähle das jeweils idiomatisch und stilistisch passende Funktionsverb.",
+      title: "Funktionsverbgefüge im Abituraufsatz präzise einsetzen",
+      prompt: "Vervollständige die Sätze mit dem jeweils passenden Funktionsverbgefüge.",
+      hint: "etwas infrage stellen | einen Beitrag leisten zu | etwas in Betracht ziehen.",
       items: [
         {
-          textBefore: "1. Die Verfasserin setzt sich kritisch mit der Frage auseinander und stellt tradierte Rollenbilder",
-          options: ["infrage (in Frage)", "zum Ausdruck", "in Kauf"],
-          answer: "infrage (in Frage)",
+          textBefore: "1. Der Verfasser setzt sich mit dem Konsumverhalten auseinander und stellt einseitige Verbote begründet",
+          options: ["infrage", "zum Ausdruck", "in Kauf"],
+          answer: "infrage",
           textAfter: "."
         },
         {
-          textBefore: "2. Präventive Bildungsangebote in Kindertagesstätten leisten einen wesentlichen",
-          options: ["Beitrag zur Chancengerechtigkeit", "Anwendung zur Chancengerechtigkeit", "Gebrauch zur Chancengerechtigkeit"],
-          answer: "Beitrag zur Chancengerechtigkeit",
+          textBefore: "2. Laut der Studie würden über die Hälfte der Befragten einen chirurgischen Eingriff",
+          options: ["in Betracht ziehen", "zur Anwendung kommen", "Hilfe leisten"],
+          answer: "in Betracht ziehen",
           textAfter: "."
         },
         {
-          textBefore: "3. Bei einer einseitigen Diät müssen gravierende Nährstoffdefizite",
-          options: ["in Kauf genommen werden", "zur Sprache gebracht werden", "Hilfe geleistet werden"],
-          answer: "in Kauf genommen werden",
+          textBefore: "3. Mehrwegsysteme leisten einen wichtigen",
+          options: ["Beitrag zur Reduzierung von Verpackungsmüll", "Gebrauch zur Reduzierung von Verpackungsmüll", "Einfluss zur Reduzierung von Verpackungsmüll"],
+          answer: "Beitrag zur Reduzierung von Verpackungsmüll",
           textAfter: "."
         }
       ],
-      explanation: "Die festen Funktionsverbgefüge lauten: „etwas infrage stellen“ (anzweifeln), „einen Beitrag leisten zu“ (beitragen) und „etwas in Kauf nehmen“ (negative Folgen akzeptieren)."
+      explanation: "Die idiomatisch korrekten Funktionsverbgefüge lauten: „etwas infrage stellen“ (anzweifeln), „etwas in Betracht ziehen“ (erwägen) und „einen Beitrag leisten zu“ (beitragen)."
     }
   ]
 };
 
 /* --------------------------------------------------------------------------
-   MODUL 8: KONNEKTOREN & TEXTKOHÄRENZ
+   MODUL B3: KONNEKTOREN (SATZVERKNÜPFUNG)
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.konnektoren = {
   id: "konnektoren",
-  title: "Konnektoren & Textkohärenz",
-  kicker: "Durchgängige Sprachbildung • Satzverknüpfung & Argumentationslogik",
-  description: "Konnektoren sind der Klebstoff eines guten Textes: Sie machen deutlich, ob ein Satz einen Grund, eine Folge, einen Zweck, eine Bedingung oder einen Widerspruch ausdrückt – und sie bestimmen direkt den Satzbau!",
+  title: "Konnektoren",
+  kicker: "Satzverknüpfung",
+  description: "Bindewörter verbinden einzelne Sätze zu einem flüssigen Text. Sie zeigen, wie zwei Gedanken zusammenhängen, und bestimmen die Stellung des Verbs.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "ko-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Die Basis-Konnektoren und ihr Einfluss auf das Verb (Position 0 vs. Vorfeld vs. Nebensatz)",
-      rule: "Wenn du zwei Sätze verbindest, musst du wissen, wo das Verb danach steht! Es gibt drei Gruppen von Bindewörtern:",
-      probe: "Die 3-Gruppen-Merkregel:\n1. Position 0 (und, oder, aber, denn, sondern): Danach folgt ein normaler Hauptsatz (Subjekt + Verb)!\n2. Vorfeld-Wörter (deshalb, trotzdem, danach, außerdem): Direkt danach MUSS sofort das gebeugte Verb stehen!\n3. Nebensatz-Starter (weil, dass, wenn, obwohl, damit): Das gebeugte Verb wandert ganz ans ENDE!",
+      title: "Sätze verbinden mit „und, aber, denn“, „deshalb“ und „weil“",
+      rule: "Wenn du zwei Sätze mit einem Bindewort verbindest, musst du aufpassen, wo das Verb im zweiten Satz steht! Es gibt drei einfache Muster:\n1. Nach und, oder, aber, denn bleibt der Satz ganz normal: Zuerst kommt die Person (Subjekt), dann das Verb.\n2. Nach deshalb, trotzdem, danach, außerdem kommt SOFORT das Verb!\n3. Nach weil, dass, wenn, obwohl wandert das Verb ganz ans ENDE!",
+      probe: "Vergleiche denselben Satz mit „denn“, „deshalb“ und „weil“:\n• Mit denn: „Ich bleibe zu Hause, denn ich [bin] krank.“\n• Mit deshalb: „Ich bin krank. Deshalb [bleibe] ich zu Hause.“ (Verb direkt nach deshalb!)\n• Mit weil: „Ich bleibe zu Hause, weil ich krank [bin].“ (Verb ganz am Ende!)",
       table: {
-        headers: ["Gruppe", "Wichtige Wörter", "Wo steht das gebeugte Verb?", "Beispiel"],
+        headers: ["Bindewort-Gruppe", "Wichtige Wörter", "Wo steht das Verb danach?", "Beispiel"],
         rows: [
-          ["1. Hauptsatz-Konjunktion (Pos. 0)", "und, oder, aber, denn, sondern", "Normal nach dem ersten Satzglied (Pos. 2)", "Er bleibt im Bett, denn er [hat] hohes Fieber."],
-          ["2. Konjunktionaladverb (Vorfeld)", "deshalb, darum, trotzdem, danach, außerdem", "SOFORT hinter dem Konnektor!", "Er hat hohes Fieber. Deshalb [bleibt] er heute im Bett."],
-          ["3. Subjunktion (Nebensatz)", "weil, da, dass, wenn, obwohl, damit", "Ganz am ENDE des Nebensatzes!", "Er bleibt im Bett, weil er hohes Fieber [hat]."]
+          ["Gruppe 1 (Position 0)", "und, oder, aber, denn", "Nach dem Subjekt (er/sie/der...)", "Er lernt viel, denn er [hat] morgen einen Test."],
+          ["Gruppe 2 (Platz 1 / Vorfeld)", "deshalb, darum, trotzdem, danach, außerdem", "SOFORT hinter dem Bindewort!", "Er hat morgen einen Test. Deshalb [lernt] er heute viel."],
+          ["Gruppe 3 (Nebensatz)", "weil, dass, wenn, obwohl, damit", "Ganz am ENDE des Satzes!", "Er lernt heute viel, weil er morgen einen Test [hat]."]
         ]
       }
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "ko-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Konnektoren nach Bedeutung: Zeit (temporal), Grund (kausal), Folge (konsekutiv) & Zweck (final)",
-      rule: "Verwende in Berichten und Stellungnahmen nicht immer nur „und dann“ oder „weil“. Wähle den Konnektor passend zur logischen Verbindung!",
-      probe: "Sinn-Check:\n• Warum? (Grund) → weil, da, denn, nämlich\n• Mit welcher Folge? (Folge) → sodass, deshalb, daher, folglich\n• Wozu? Mit welchem Ziel? (Zweck) → damit, um ... zu\n• Trotz welchen Hindernisses? (Gegengrund) → obwohl, trotzdem, dennoch",
+      title: "Das passende Bindewort für Grund, Folge, Ziel und Gegengrund wählen",
+      rule: "In Berichten und Stellungnahmen solltest du Sätze nicht immer nur mit „und dann“ oder „weil“ verbinden. Überlege dir zuerst, wie die beiden Gedanken zusammenhängen:\n• Grund (Warum?): weil, da, denn\n• Folge (Was passiert dadurch?): sodass, deshalb, daher\n• Ziel / Zweck (Wozu? Mit welcher Absicht?): damit, um ... zu\n• Gegengrund (Trotz welchen Hindernisses?): obwohl, trotzdem",
+      probe: "Der Sinn-Test:\n• „Es regnet stark, [sodass] wir nass werden.“ (= Folge)\n• „Wir nehmen einen Schirm mit, [damit] wir nicht nass werden.“ (= Ziel / Absicht)\n• „Wir gehen spazieren, [obwohl] es stark regnet.“ (= Gegengrund / Widerspruch)",
       table: {
-        headers: ["Logische Beziehung", "Nebensatz-Starter (Verb am Ende)", "Hauptsatz-Adverb (Verb direkt danach)", "Beispiel aus dem Berufsfeld"],
+        headers: ["Zusammenhang", "Nebensatz (Verb am Ende)", "Hauptsatz (Verb direkt danach)", "Beispiel"],
         rows: [
-          ["Kausal (Grund)", "weil, da", "nämlich (im Mittelfeld!)", "Da die Kühlkette unterbrochen wurde, darf die Ware nicht mehr verwendet werden."],
-          ["Konsekutiv (Folge)", "sodass (so ..., dass)", "deshalb, daher, folglich, somit", "Die Kühlkette wurde unterbrochen, sodass die Ware entsorgt werden muss."],
-          ["Final (Zweck / Ziel)", "damit, um ... zu (+ Infinitiv)", "dazu, hierfür", "Wir kühlen die Speisen rasch ab, damit sich keine Keime vermehren (um Keimbildung zu verhindern)."],
-          ["Temporal (Zeitfolge)", "bevor, nachdem, während, sobald", "zuvor, anschließend, währenddessen", "Nachdem die Hände desinfiziert wurden, legt sie die Handschuhe an."]
+          ["Grund (Warum?)", "weil, da", "denn (Pos. 0) / nämlich (in der Mitte)", "Da der Bus Verspätung hatte, kam er zu spät."],
+          ["Folge (Was folgt daraus?)", "sodass (so ..., dass)", "deshalb, daher, darum, folglich", "Der Bus hatte Verspätung, sodass er zu spät kam."],
+          ["Ziel / Zweck (Wozu?)", "damit / um ... zu", "dazu, dafür", "Er nimmt einen früheren Bus, damit er pünktlich ankommt."],
+          ["Gegengrund (Trotzdem)", "obwohl", "trotzdem, dennoch", "Obwohl er früh losging, verpasste er den Anschluss."],
+          ["Zeitfolge (Wann?)", "bevor, nachdem, während, sobald", "zuvor, anschließend, währenddessen", "Bevor du den Aufsatz abgibst, prüfst du die Kommas."]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Niveau */
     {
       id: "ko-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Das 3-Wege-System für jede Denkfigur (Nebensatz ↔ Hauptsatz ↔ Präpositionalgruppe)",
-      rule: "Für die Mittlere Reife und das Abitur solltest du jeden logischen Zusammenhang auf drei verschiedene grammatische Arten ausdrücken können: 1. als Nebensatz (Subjunktion), 2. als Hauptsatz (Konjunktionaladverb) und 3. im Nominalstil (Präposition + Nomen).",
-      probe: "Abwechslungs-Training für Erörterungen: Wenn du im ersten Satz „weil“ genutzt hast, nutze im nächsten Satz „folglich“ oder „aufgrund + Genitiv“!",
+      title: "Abwechslung im Aufsatz: Das 3-Wege-System (Nebensatz – Hauptsatz – Präposition)",
+      rule: "In der 2BFS-Abschlussprüfung wirkt deine Stellungnahme oder Interpretation sprachlich viel überzeugender, wenn du beim Verknüpfen von Argumenten zwischen drei Bauformen wechselst:\n1. Nebensatz (mit Subjunktion wie weil, obwohl, während)\n2. Hauptsatz (mit Konjunktionaladverb wie daher, dennoch, hingegen)\n3. Präpositionalgruppe (mit Präposition wie aufgrund, trotz, im Gegensatz zu).",
+      probe: "Beispiel für einen Gegengrund auf 3 Wegen:\n• Weg 1 (Nebensatz): „Obwohl Mehrwegbecher praktisch sind, nutzen viele Kunden Einwegbecher.“\n• Weg 2 (Hauptsatz): „Mehrwegbecher sind praktisch; dennoch nutzen viele Kunden Einwegbecher.“\n• Weg 3 (Präposition): „Trotz der praktischen Handhabung von Mehrwegbechern nutzen viele Kunden Einwegbecher.“",
       table: {
-        headers: ["Bedeutung", "Weg 1: Nebensatz (Subjunktion)", "Weg 2: Hauptsatz (Adverb im Vorfeld)", "Weg 3: Nominalstil (Präposition + Kasus)"],
+        headers: ["Bedeutung", "Weg 1: Nebensatz (Verb am Ende)", "Weg 2: Hauptsatz (Verb folgt direkt)", "Weg 3: Präposition (+ Nomen)"],
         rows: [
-          ["Grund (kausal)", "weil / da (+ Verb am Ende)", "daher / deshalb / folglich (zeigt die Folge)", "aufgrund / wegen / infolge (+ Genitiv)"],
-          ["Gegengrund (konzessiv)", "obwohl / obgleich / wenngleich", "trotzdem / dennoch / gleichwohl", "trotz / ungeachtet (+ Genitiv)"],
-          ["Zweck (final)", "damit / um ... zu", "zu diesem Zweck / hierzu", "zur / zwecks (+ Genitiv/Dativ)"],
-          ["Bedingung (konditional)", "wenn / falls / sofern", "andernfalls / ansonsten (Gegenbedingung)", "bei (+ Dativ) / im Falle (+ Genitiv)"],
-          ["Gegensatz (adversativ)", "während / wohingegen", "hingegen / demgegenüber / allerdings", "im Gegensatz zu (+ Dativ)"]
+          ["Grund (kausal)", "weil / da", "daher / deshalb / folglich (Folge)", "wegen / aufgrund / infolge (+ Genitiv)"],
+          ["Gegengrund (konzessiv)", "obwohl / obgleich", "trotzdem / dennoch / gleichwohl", "trotz / ungeachtet (+ Genitiv)"],
+          ["Zweck (final)", "damit / um ... zu", "zu diesem Zweck / hierzu", "zur / für (+ Nomen)"],
+          ["Bedingung (konditional)", "wenn / falls / sofern", "andernfalls / ansonsten", "bei (+ Dativ) / im Falle (+ Genitiv)"],
+          ["Gegensatz (adversativ)", "während / wohingegen", "hingegen / allerdings / demgegenüber", "im Gegensatz zu (+ Dativ)"]
         ]
       }
     },
+
+    /* STUFE 4: BG / Abitur */
     {
       id: "ko-th-4",
       level: 4,
       tracks: ["BG"],
       context: "all",
-      title: "Mehrteilige Konnektoren & Textkohärenz für komplexe Argumentationen (Abitur)",
-      rule: "Mehrteilige (korrelative) Konnektoren strukturieren ganze Argumentationsabsätze in Erörterungen und Sachtextanalysen: Sie kündigen dem Leser bereits im ersten Teil an, dass ein zweiter Aspekt oder eine Einschränkung folgt.",
-      probe: "Achte auf präzise Paarung:\n• sowohl ... als auch (Ergänzung)\n• nicht nur ..., sondern auch (Steigerung)\n• einerseits ..., andererseits (Abwägung Pro/Contra)\n• zwar ..., aber / jedoch (Einräumung mit anschließender Einschränkung)\n• je + Komparativ ..., desto/umso + Komparativ (proportionale Entwicklung)",
+      title: "Mehrteilige Konnektoren & argumentative Textkohärenz im Abitur",
+      rule: "Mehrteilige (korrelative) Konnektoren strukturieren komplexe Argumentationsschritte in der Erörterung, im Kommentar und im Essay. Sie schaffen eine klare Erwartungshaltung beim Lesen, indem der erste Teil (z. B. „zwar“, „einerseits“, „nicht nur“, „je“) bereits die logische Ergänzung oder Einschränkung ankündigt.",
+      probe: "Überprüfe bei mehrteiligen Konnektoren stets die exakte Paarung und Parallelität:\n• zwar ... (Einräumung), aber / jedoch / dennoch ... (Gewichtung des Hauptarguments)\n• nicht nur ... (Basisaspekt), sondern auch ... (Steigerung)\n• weder ... noch ... (doppelte Verneinung)\n• je + Komparativ (Nebensatz mit Verb am Ende!), desto / umso + Komparativ (Hauptsatz mit Verb direkt nach dem Komparativ!).",
       table: {
-        headers: ["Mehrteiliger Konnektor", "Argumentative Funktion", "Mustersatz für Erörterung & Sachtextanalyse (BG)"],
+        headers: ["Mehrteiliger Konnektor", "Argumentative Funktion", "Mustersatz für das Abitur (BG)"],
         rows: [
-          ["zwar ..., aber / jedoch / dennoch", "Einräumung eines Gegenarguments mit sofortiger Entkräftung", "Zwar erfordert eine frische Zubereitung in Kitas einen höheren Personalaufwand, jedoch überwiegen langfristig die gesundheitlichen Vorteile für die Kinder."],
-          ["einerseits ..., andererseits", "Gegenüberstellung zweier Perspektiven", "Einerseits entlastet digitale Pflegedokumentation das Personal zeitlich, andererseits setzt sie eine verlässliche technische Infrastruktur voraus."],
-          ["je ..., desto / umso", "Wechselseitige Abhängigkeit zweier Faktoren", "Je früher sprachliche Fördermaßnahmen im Kindesalter einsetzen, desto nachhaltiger verbessert sich die Bildungsteilhabe."],
-          ["weder ... noch", "Doppelte Verneinung", "Weder ersetzt künstliche Intelligenz die menschliche Zuwendung in der Pflege, noch kann sie ethische Entscheidungen abnehmen."]
+          ["zwar ..., jedoch / dennoch", "Einräumung eines Gegenarguments mit sofortiger Entkräftung", "Zwar erfordert die Einführung eines Pfandsystems zunächst logistischen Aufwand, jedoch überwiegt langfristig der ökologische Nutzen."],
+          ["einerseits ..., andererseits", "Gegenüberstellung zweier abzuwägender Perspektiven", "Einerseits ermöglichen soziale Medien weltweite Vernetzung, andererseits erhöhen sie bei Jugendlichen den Druck durch unrealistische Schönheitsideale."],
+          ["je ..., desto / umso", "Proportionale Abhängigkeit zweier Entwicklungen", "Je unwohler sich ein Kind in seinem sozialen Umfeld fühlt, desto eher entsteht laut der Studie der Wunsch nach einer Schönheitsoperation."],
+          ["nicht nur ..., sondern auch", "Verknüpfung und Steigerung zweier Argumente", "Ein solcher Eingriff wirkt sich nicht nur auf den Körper aus, sondern beeinflusst auch die seelische Entwicklung nachhaltig."]
         ]
       }
     }
@@ -481,81 +501,81 @@ window.SK_DATA.modules.konnektoren = {
       id: "ko-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "cloze_task",
-      title: "Verbstellung nach „denn“, „weil“ und „deshalb“",
-      prompt: "Vervollständige die drei Sätze mit demselben Inhalt. Achte genau darauf, wo das Verb nach dem jeweiligen Konnektor stehen muss!",
-      hint: "Nach „denn“ → Subjekt + Verb. Nach „weil“ → Verb ganz am Ende. Nach „Deshalb“ → Verb sofort an erster Stelle danach!",
+      title: "Wo steht das Verb nach „denn“, „weil“ und „deshalb“?",
+      prompt: "Wähle in jedem Satz die richtige Wortstellung aus.",
+      hint: "Nach „denn“ -> Person + Verb. Nach „weil“ -> Verb ganz ans Ende! Nach „Deshalb“ -> sofort das Verb!",
       items: [
         {
-          textBefore: "1. Mit „denn“: Tariq lernt heute intensiv,",
-          options: ["denn er schreibt morgen einen wichtigen Test.", "denn er morgen einen wichtigen Test schreibt.", "denn schreibt er morgen einen wichtigen Test."],
-          answer: "denn er schreibt morgen einen wichtigen Test.",
+          textBefore: "1. Mit „denn“: Tariq lernt heute viel,",
+          options: ["denn er schreibt morgen einen Test.", "denn er morgen einen Test schreibt.", "denn schreibt er morgen einen Test."],
+          answer: "denn er schreibt morgen einen Test.",
           textAfter: ""
         },
         {
-          textBefore: "2. Mit „weil“: Tariq lernt heute intensiv,",
-          options: ["weil er morgen einen wichtigen Test schreibt.", "weil er schreibt morgen einen wichtigen Test.", "weil schreibt er morgen einen wichtigen Test."],
-          answer: "weil er morgen einen wichtigen Test schreibt.",
+          textBefore: "2. Mit „weil“: Tariq lernt heute viel,",
+          options: ["weil er morgen einen Test schreibt.", "weil er schreibt morgen einen Test.", "weil schreibt er morgen einen Test."],
+          answer: "weil er morgen einen Test schreibt.",
           textAfter: ""
         },
         {
-          textBefore: "3. Mit „Deshalb“: Tariq schreibt morgen einen wichtigen Test.",
-          options: ["Deshalb lernt er heute intensiv.", "Deshalb er lernt heute intensiv.", "Deshalb heute intensiv lernt er."],
-          answer: "Deshalb lernt er heute intensiv.",
+          textBefore: "3. Mit „Deshalb“: Tariq schreibt morgen einen Test.",
+          options: ["Deshalb lernt er heute viel.", "Deshalb er lernt heute viel.", "Deshalb heute viel lernt er."],
+          answer: "Deshalb lernt er heute viel.",
           textAfter: ""
         }
       ],
-      explanation: "„denn“ steht auf Position 0 (danach folgt Vorfeld „er“ + Verb „schreibt“). „weil“ leitet einen Nebensatz ein (Verb „schreibt“ am Ende). „Deshalb“ besetzt selbst das Vorfeld, sodass unmittelbar das gebeugte Verb „lernt“ folgen muss."
+      explanation: "1. Nach „denn“ bleibt die normale Hauptsatz-Reihenfolge („er schreibt“). 2. Nach „weil“ steht das Verb am Ende („einen Test schreibt“). 3. Nach „Deshalb“ folgt sofort das Verb („Deshalb lernt er...“)."
     },
     {
       id: "ko-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "Logische Konnektoren im Pflege- und Ernährungsalltag auswählen",
-      prompt: "Wähle den Konnektor, der den logischen Zusammenhang (Grund, Folge, Zweck, Gegengrund) im Satz richtig ausdrückt.",
-      hint: "Überlege: Ist es ein Ziel/Zweck (damit), ein Gegengrund/Trotzdem (obwohl) oder eine Folge (sodass)?",
+      title: "Das richtige Bindewort für Ziel, Gegengrund und Folge wählen",
+      prompt: "Welches Bindewort (damit, obwohl, sodass) passt zum Sinn des Satzes?",
+      hint: "Wozu / Mit welchem Ziel? = damit. Trotz welchen Hindernisses? = obwohl. Mit welcher Folge? = sodass.",
       items: [
         {
-          textBefore: "1. (Zweck/Ziel): Das Pflegebett wird auf Arbeitshöhe gefahren,",
-          options: ["damit", "obwohl", "weil"],
+          textBefore: "1. (Ziel / Absicht): Sie nimmt ihren eigenen Mehrwegbecher mit,",
+          options: ["damit", "obwohl", "sodass"],
           answer: "damit",
-          textAfter: "der Rücken der Pflegekraft geschont wird."
+          textAfter: "sie keinen unnötigen Plastikmüll verursacht."
         },
         {
-          textBefore: "2. (Gegengrund): Der Bewohner klagt über Frösteln,",
-          options: ["obwohl", "sodass", "damit"],
+          textBefore: "2. (Gegengrund / Widerspruch): Lukas kauft sich heute einen Einwegbecher,",
+          options: ["obwohl", "damit", "sodass"],
           answer: "obwohl",
-          textAfter: "die Zimmertemperatur bei warmen 23 Grad liegt."
+          textAfter: "er eigentlich schon einen Mehrwegbecher zu Hause hat."
         },
         {
-          textBefore: "3. (Folge): Vitamin C ist sehr hitzeempfindlich,",
+          textBefore: "3. (Folge / Wirkung): Plastikmüll zerfällt im Meer in winzige Teile,",
           options: ["sodass", "obwohl", "bevor"],
           answer: "sodass",
-          textAfter: "es beim langen Kochen größtenteils zerstört wird."
+          textAfter: "er schließlich auch in unsere Nahrungskette gelangt."
         }
       ],
-      explanation: "1. „damit“ leitet einen Finalsatz (Ziel/Zweck) ein. 2. „obwohl“ leitet einen Konzessivsatz (Gegengrund/Widerspruch) ein. 3. „sodass“ leitet einen Konsekutivsatz (Folge/Wirkung) ein."
+      explanation: "1. „damit“ drückt ein Ziel / eine Absicht aus. 2. „obwohl“ drückt einen Gegengrund / Widerspruch aus. 3. „sodass“ leitet die Folge ein."
     },
     {
       id: "ko-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
+      context: "all",
       type: "choice_task",
-      title: "Das 3-Wege-System: Konzessiven Zusammenhang fehlerfrei umformen",
-      prompt: "Gegeben ist der Satz: „Obwohl die gesetzlichen Hygienestandards streng sind, treten in Krankenhäusern resistente Keime auf.“\nWelche Umformung drückt exakt denselben konzessiven Sinn grammatisch und stilistisch korrekt aus?",
-      hint: "Prüfe, ob die Präposition „trotz“ bzw. das Adverb „dennoch“ mit dem richtigen Satzbau kombiniert wurde!",
+      title: "Das 3-Wege-System: „Obwohl“ in einen Satz mit „Trotz“ umformen",
+      prompt: "Gegeben ist der Satz: „Obwohl das Pfandsystem viele Vorteile bietet, fehlt ihm bisher noch die breite Akzeptanz.“\nWelche Umformung mit „Trotz“ ist grammatisch und inhaltlich richtig?",
+      hint: "Nach „Trotz“ darf kein Nebensatz mit „dass“ oder Verb am Ende stehen, sondern eine Nomengruppe!",
       options: [
-        "Trotz strenger gesetzlicher Hygienestandards treten in Krankenhäusern resistente Keime auf.",
-        "Trotz die gesetzlichen Hygienestandards streng sind, treten in Krankenhäusern resistente Keime auf.",
-        "Aufgrund strenger gesetzlicher Hygienestandards treten in Krankenhäusern resistente Keime auf.",
-        "Die gesetzlichen Hygienestandards sind streng, dennoch resistente Keime in Krankenhäusern auftreten."
+        "Trotz der vielen Vorteile des Pfandsystems fehlt ihm bisher noch die breite Akzeptanz.",
+        "Trotz das Pfandsystem viele Vorteile bietet, fehlt ihm bisher noch die breite Akzeptanz.",
+        "Wegen der vielen Vorteile des Pfandsystems fehlt ihm bisher noch die breite Akzeptanz.",
+        "Das Pfandsystem bietet viele Vorteile, trotzdem ihm bisher noch die breite Akzeptanz fehlt."
       ],
-      answer: "Trotz strenger gesetzlicher Hygienestandards treten in Krankenhäusern resistente Keime auf.",
-      explanation: "„Trotz“ ist eine Präposition mit Genitiv („Trotz strenger gesetzlicher Hygienestandards“). Mit „dennoch“ müsste das Verb direkt nach dem Adverb stehen: „Die Hygienestandards sind streng, dennoch treten ... auf.“"
+      answer: "Trotz der vielen Vorteile des Pfandsystems fehlt ihm bisher noch die breite Akzeptanz.",
+      explanation: "„Trotz“ ist eine Präposition und verlangt eine Nomengruppe im Genitiv („Trotz der vielen Vorteile...“)."
     },
     {
       id: "ko-ex-4",
@@ -563,113 +583,122 @@ window.SK_DATA.modules.konnektoren = {
       tracks: ["BG"],
       context: "all",
       type: "cloze_task",
-      title: "Mehrteilige Konnektoren in der Abitur-Erörterung",
-      prompt: "Ergänze die mehrteiligen Konnektoren so, dass eine präzise, abwägende Argumentation entsteht.",
-      hint: "Achte auf die festen Paare: zwar ... jedoch | je ... desto | nicht nur ... sondern auch.",
+      title: "Mehrteilige Konnektoren in der Argumentation",
+      prompt: "Ergänze die mehrteiligen Konnektoren so, dass ein logisch und syntaktisch einwandfreies Satzgefüge entsteht.",
+      hint: "Achte auf die Paare: zwar ... jedoch | nicht nur ... sondern auch | je ... desto.",
       items: [
         {
-          textBefore: "1. Präventionsprogramme in Schulen erfordern",
+          textBefore: "1. Ein generelles Verbot ästhetischer Eingriffe klingt",
           options: ["zwar", "weder", "je"],
           answer: "zwar",
-          textAfter: "finanzielle Investitionen, amortisieren sich jedoch langfristig durch sinkende Behandlungskosten."
+          textAfter: "auf den ersten Blick entschlossen, erschwert jedoch im Einzelfall medizinisch begründete Ausnahmen."
         },
         {
-          textBefore: "2. Eine ausgewogene Gemeinschaftsverpflegung fördert",
+          textBefore: "2. Eine Veränderung des Aussehens wirkt sich bei Heranwachsenden",
           options: ["nicht nur", "einerseits", "entweder"],
           answer: "nicht nur",
-          textAfter: "die körperliche Gesundheit, sondern steigert auch die kognitive Leistungsfähigkeit im Unterricht."
+          textAfter: "auf den Körper aus, sondern greift auch tief in die seelische Entwicklung ein."
         },
         {
-          textBefore: "3. Je stärker soziale Ungleichheit den Zugang zu Gesundheitswissen begrenzt,",
-          options: ["desto dringlicher", "als auch dringlicher", "jedoch dringlicher"],
-          answer: "desto dringlicher",
-          textAfter: "ist eine verbindliche Verankerung von Gesundheitsbildung im Lehrplan."
+          textBefore: "3. Je stärker soziale Medien unrealistische Schönheitsideale verbreiten,",
+          options: ["desto größer", "als auch größer", "jedoch größer"],
+          answer: "desto größer",
+          textAfter: "wird der Leidensdruck vieler Jugendlicher."
         }
       ],
-      explanation: "1. „zwar ..., jedoch“ dient der Einräumung mit anschließender Gewichtung des Hauptarguments. 2. „nicht nur ..., sondern auch“ verbindet zwei sich ergänzende und steigernde Argumente. 3. „Je ..., desto“ drückt ein proportionales Verhältnis aus."
+      explanation: "1. „zwar ..., jedoch“ verbindet eine Einräumung mit dem gewichtigeren Gegenargument. 2. „nicht nur ..., sondern auch“ verknüpft zwei Aspekte steigernd. 3. „Je ..., desto + Komparativ“ stellt einen proportionalen Zusammenhang her."
     }
   ]
 };
 
 /* --------------------------------------------------------------------------
-   MODUL 9: OPERATOREN-KOMPASS (AFB I–III) & LESESTRATEGIEN
+   MODUL B4: OPERATOREN & LESEN
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.operatoren = {
   id: "operatoren",
-  title: "Operatoren-Kompass (AFB I–III) & Lesestrategien",
-  kicker: "Durchgängige Sprachbildung • Prüfungs- & Methodenkompetenz",
-  description: "In Klassenarbeiten und Abschlussprüfungen (HSA, Mittlere Reife, Abitur) sowohl im Fach Deutsch als auch im beruflichen Fachunterricht (Pflege, Ernährung, Pädagogik) geben Operatoren exakt vor, was du schreiben musst.",
+  title: "Operatoren & Lesen",
+  kicker: "Methodik",
+  description: "Arbeitsaufträge in Klassenarbeiten und Prüfungen richtig verstehen und Texte Schritt für Schritt erschließen.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "op-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Anforderungsbereich I (Reproduktion): „Nennen / Angeben“, „Beschreiben“ & „Zusammenfassen“",
-      rule: "Operatoren aus dem Anforderungsbereich I (AFB I) verlangen, dass du Informationen aus einem Text, einer Grafik oder deinem Grundwissen sachlich wiedergibst – noch OHNE eigene Bewertung oder komplizierte Begründung!",
-      probe: "Der Punkte-Check:\n• Steht in der Aufgabe „Nennen Sie vier Hygieneregeln“ → reichen 4 präzise Stichpunkte oder ein kurzer Aufzählungssatz!\n• Steht dort „Beschreiben Sie“ → musst du vollständige Sätze im Präsens schreiben und genau darstellen, was man sieht oder wie etwas abläuft!",
+      title: "Aufgaben im Test richtig verstehen: „Nennen“, „Beschreiben“ und „Zusammenfassen“",
+      rule: "In jeder Klassenarbeit steht ein Signalwort (ein sogenannter Operator), das dir genau sagt, WIE du deine Antwort schreiben sollst. Die drei wichtigsten Grund-Aufgaben sind:\n• Nennen (oder Angeben): Du zählst die gesuchten Punkte oder Fakten kurz auf – ohne lange Erklärung.\n• Beschreiben: Du schreibst in ganzen Sätzen und in der richtigen Reihenfolge auf, was man auf einem Bild/Diagramm sieht oder wie etwas abläuft.\n• Zusammenfassen: Du schreibst die wichtigsten Aussagen eines Textes kurz und sachlich in deinen eigenen Worten im Präsens auf – ohne deine eigene Meinung!",
+      probe: "Darf deine eigene Meinung („Ich finde...“) hinein?\nNein! Bei „Nennen“, „Beschreiben“ und „Zusammenfassen“ bleibst du ganz sachlich. Deine eigene Meinung schreibst du erst, wenn in der Aufgabe steht: „Nehmen Sie Stellung“ oder „Begründen Sie Ihre Meinung“!",
       table: {
-        headers: ["Operator (AFB I)", "Was genau musst du tun?", "Was darfst du NICHT tun?", "Formulierungshilfen / Satzstarter"],
+        headers: ["Aufgabenwort", "Was musst du tun?", "Gute Satzanfänge"],
         rows: [
-          ["Nennen / Angeben", "Fakten, Begriffe oder Beispiele gezielt aufzählen (ohne Erklärung)", "Keine langen Einleitungen oder Begründungen schreiben", "Zu den wichtigsten Faktoren zählen: 1. ..., 2. ..., 3. ..."],
-          ["Beschreiben", "Sachverhalte, Abläufe, Bilder oder Diagramme geordnet und sachlich in eigenen Worten darstellen", "Noch nicht deuten oder bewerten („Ich finde das gut“)", "Im ersten Schritt wird ... / Das Schaubild aus dem Jahr ... zeigt ..."],
-          ["Zusammenfassen / Wiedergeben", "Die Kernaussagen eines Textes knapp, sachlich, im Präsens und in eigenen Worten bündeln", "Keine wörtlichen Zitate aneinanderreihen, keine eigene Meinung", "In dem Sachtext „...“ von ... geht es um ... / Der Autor legt dar, dass ..."]
+          ["Nennen / Angeben", "Fakten oder Beispiele kurz aufzählen", "Im Text werden drei Gründe genannt: 1. ..., 2. ..., 3. ..."],
+          ["Beschreiben", "Einen Ablauf, ein Bild oder ein Schaubild geordnet in ganzen Sätzen im Präsens darstellen", "Zuerst wird ... / Auf dem Schaubild erkennt man, dass ..."],
+          ["Zusammenfassen", "Das Wichtigste aus einem Text kurz, im Präsens und in eigenen Worten aufschreiben", "In dem Text „...“ von ... geht es um ... / Die Autorin berichtet, dass ..."]
         ]
       }
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "op-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Die 5-Schritt-Lesemethode für Fach- und Sachtexte & Operatoren im AFB II („Erklären“, „Erläutern“, „Vergleichen“)",
-      rule: "Im Anforderungsbereich II (Reorganisation & Transfer) reicht bloßes Aufzählen nicht mehr: Du musst Zusammenhänge erklären („Warum / Wie hängt das zusammen?“) und an einem konkreten Beispiel oder Zitat veranschaulichen! Um einen langen Sachtext dafür schnell zu knacken, hilft die 5-Schritt-Lesemethode.",
-      probe: "Die 5-Schritt-Lesemethode für Prüfungen:\n1. Überfliegen (Überschrift, Quelle, Bilder, Zwischenüberschriften prüfen: Worum geht es?)\n2. Fragen an den Text stellen (Prüfungsaufgaben genau lesen & Operatoren markieren!)\n3. Gründlich lesen & Schlüsselwörter markieren (maximal 2–3 Wörter pro Satz!)\n4. Abschnitte am Rand zusammenfassen (Sinnabschnitte einteilen & Überschrift am Rand notieren)\n5. Kernaussage jedes Abschnitts in eigenen Worten formulieren.",
+      title: "Texte in 5 Schritten knacken & die Aufgaben „Erklären“, „Erläutern“ und „Vergleichen“",
+      rule: "Wenn du in einer Prüfung einen langen Sachtext bekommst, hilft dir die 5-Schritt-Lesemethode:\n1. Überfliegen (Überschrift, Autor, Bilder anschauen: Worum geht es?)\n2. Fragen klären (Prüfungsaufgaben genau lesen und die Aufgabenwörter unterstreichen!)\n3. Gründlich lesen und nur die wichtigsten Schlüsselwörter markieren (nicht ganze Sätze anmalen!)\n4. Den Text in Sinnabschnitte einteilen und am Rand ein Stichwort pro Abschnitt notieren\n5. Die Hauptaussage jedes Abschnitts in eigenen Worten zusammenfassen.",
+      probe: "Der wichtige Unterschied zwischen „Erklären“ und „Erläutern“:\n• Erklären = Du schreibst auf, WARUM etwas so ist (Ursache und Wirkung).\n• Erläutern = Du erklärst es UND gibst zusätzlich ein konkretes BEISPIEL oder einen Beleg aus dem Text dazu!",
       table: {
-        headers: ["Operator (AFB II)", "Was verlangt dieser Operator in der Prüfung?", "Goldene Formel für volle Punktzahl", "Formulierungshilfen"],
+        headers: ["Aufgabenwort (Operator)", "Was wird für die volle Punktzahl verlangt?", "Formulierungshilfen"],
         rows: [
-          ["Erklären", "Einen Sachverhalt durch Ursachen, Gründe und Gesetzmäßigkeiten verständlich machen", "Was ist es? + Warum/Wodurch entsteht es? (Ursache → Wirkung)", "Dies lässt sich dadurch erklären, dass ... / Die Ursache hierfür liegt in ..."],
-          ["Erläutern", "Wie „Erklären“, ABER zusätzlich durch konkrete Beispiele, Textbelege oder Praxisfälle veranschaulichen!", "Erklärung + konkretes Beispiel / Textbeleg („So zeigt sich z. B. ...“)", "Unter ... versteht man ... Dies wird besonders am Beispiel von ... deutlich (vgl. Z. ...)."],
-          ["Vergleichen", "Gemeinsamkeiten UND Unterschiede anhand klarer Kriterien gegenüberstellen", "Nicht erst A, dann B einzeln aufzählen, sondern nach Kriterien verknüpfen!", "Während bei A ... im Vordergrund steht, zeichnet sich B durch ... aus. Beiden gemeinsam ist ..."]
+          ["Erklären", "Einen Sachverhalt durch Gründe und Zusammenhänge (Warum? Wodurch?) verständlich machen", "Dies lässt sich damit erklären, dass ... / Der Grund dafür ist, dass ..."],
+          ["Erläutern", "Einen Sachverhalt erklären UND an einem konkreten Beispiel oder Textbeleg veranschaulichen", "Unter ... versteht man ... Dies zeigt sich zum Beispiel daran, dass ... (Z. ...)."],
+          ["Vergleichen", "Gemeinsamkeiten UND Unterschiede gegenüberstellen", "Sowohl ... als auch ... haben gemeinsam, dass ... Ein deutlicher Unterschied liegt jedoch darin, dass ..."],
+          ["Begründen", "Für eine Aussage oder Meinung nachvollziehbare Argumente und Beispiele anführen", "Für diese Ansicht spricht vor allem, dass ..."]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Abschlussprüfung (Offizielle IBBW-Operatoren) */
     {
       id: "op-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
       title: "Offizielle Prüfungsoperatoren der 2BFS-Abschlussprüfung (IBBW) & Zitiertechnik",
-      rule: "In der Abschlussprüfung der zweijährigen Berufsfachschule (2BFS) und im BG legen die offiziellen Operatoren des Kultusministeriums (IBBW) genau fest, welche Denkleistung in den Anforderungsbereichen I, II und III erwartet wird. Jede Textaussage in einer Interpretation oder Zusammenfassung muss zudem korrekt am Text (mit Zeilen- bzw. Versangabe) belegt werden.",
-      probe: "Zitier- und Beleg-Regel:\n• Direktes Zitat: Wörtliche Übernahme in Anführungszeichen mit Zeilen- oder Versangabe, z. B. Ben fühlt sich „wie eine verdammte Braut“ (Z. 10).\n• Indirektes Zitat (Sinngemäße Wiedergabe): Eigene Worte im Konjunktiv I mit vgl.-Angabe, z. B. Laut der Studie denke jedes siebte Kind über einen Eingriff nach (vgl. Z. 15).",
+      rule: "In der Abschlussprüfung der zweijährigen Berufsfachschule (2BFS) legen die offiziellen Operatoren des Kultusministeriums (IBBW) genau fest, welche Leistung in den vier Aufgabentypen erwartet wird. Jede Beobachtung am Text muss zudem durch ein direktes oder indirektes Zitat mit Zeilen- (Z.) bzw. Versangabe (V.) belegt werden.",
+      probe: "Richtig belegen in der 2BFS-Prüfung:\n• Direktes Zitat (wörtlich in Anführungszeichen): Ben fühlt sich „wie eine verdammte Braut“ (Z. 10).\n• Indirektes Zitat (sinngemäß in eigenen Worten + Konjunktiv I + vgl.): Laut der Studie denke jedes siebte Kind über einen Eingriff nach (vgl. Z. 15).",
       table: {
-        headers: ["Operator (IBBW)", "Anforderungsbereich", "Offizielle Definition & Erwartung in der Prüfung", "Formulierungshilfe"],
+        headers: ["Operator (IBBW)", "Anforderungsbereich", "Offizielle Bedeutung in der 2BFS-Prüfung", "Formulierungshilfe"],
         rows: [
-          ["nutzen", "AFB I", "Informationen aus unterschiedlichen Quellen, Materialien oder Texten zielgerichtet für die eigene Argumentation verwenden", "Wie aus der Statistik des Umweltbundesamtes (Material 3) hervorgeht, ..."],
-          ["zusammenfassen", "AFB I, II", "Inhalt oder Hauptaussagen komprimiert, sachlich, im Präsens und in eigenen Worten (bei Sachtexten im Konjunktiv I) wiedergeben", "Die Autorin legt zunächst dar, dass ... Darüber hinaus verweist sie darauf, dass ..."],
-          ["sich auseinandersetzen mit", "AFB II, III", "Eine Aussage oder Problemstellung argumentativ und urteilend abwägen", "Gegen die Annahme, dass ..., spricht jedoch die Tatsache, dass ..."],
-          ["beurteilen", "AFB II, III", "Einen Sachverhalt, eine Aussage oder eine Figur auf Basis von Kriterien bzw. begründeten Wertmaßstäben einschätzen", "Beurteilt man dieses Verhalten unter dem Aspekt des Gesundheitsschutzes, so zeigt sich ..."],
-          ["interpretieren", "AFB I, II, III", "Auf Grundlage einer Analyse Sinnzusammenhänge erschließen und durch das Zusammenspiel von Inhalt, Form und Sprache zu einer Gesamtdeutung gelangen", "Durch den Kontrast zwischen „Glückspilz“ und „Krüppel“ (Z. 57) wird Bens innere Zerrissenheit deutlich."],
-          ["entwickeln", "AFB III", "Wissen, Analyseergebnisse und eigene Ideen zusammenführen und zu einem eigenständigen Konzept oder Text (Gestaltendes Interpretieren) gelangen", "Beim Verfassen des Tagebucheintrags / Dialogs wird die Gefühlslage der Figur durch ... gestaltet."],
-          ["verfassen", "AFB I, II, III", "Auf Grundlage von Materialien oder Texten wesentliche Aspekte in informierender oder argumentierender Form adressatenbezogen und zielorientiert darlegen", "Zusammenfassend lässt sich der Standpunkt vertreten, dass ..."]
+          ["nutzen", "AFB I", "Informationen aus unterschiedlichen Quellen, Materialien oder Texten zielgerichtet für die eigene Stellungnahme verwenden (Typ I)", "Wie aus der Statistik des Umweltbundesamtes (Material 3) hervorgeht, ..."],
+          ["zusammenfassen", "AFB I, II", "Inhalt oder Hauptaussagen komprimiert, sachlich, im Präsens und in eigenen Worten (bei Sachtexten im Konjunktiv I) wiedergeben (Typ II & III)", "Die Autorin legt zunächst dar, dass ... Darüber hinaus verweist sie darauf, dass ..."],
+          ["sich auseinandersetzen mit", "AFB II, III", "Eine Aussage oder Problemstellung argumentativ und urteilend abwägen (Typ I & II)", "Gegen die Annahme, dass ..., spricht jedoch die Tatsache, dass ..."],
+          ["beurteilen", "AFB II, III", "Einen Sachverhalt, eine Aussage oder eine Figur auf Basis von Kriterien bzw. begründeten Wertmaßstäben einschätzen", "Beurteilt man diesen Vorschlag im Hinblick auf die Umsetzbarkeit im Alltag, so zeigt sich ..."],
+          ["interpretieren", "AFB I, II, III", "Auf Grundlage einer Analyse Sinnzusammenhänge erschließen und durch das Zusammenspiel von Inhalt, Form und Sprache zu einer Gesamtdeutung gelangen (Typ III)", "Durch den Gegensatz von „Glückspilz“ und „Krüppel“ (Z. 57) wird Bens innere Zerrissenheit deutlich."],
+          ["entwickeln", "AFB III", "Wissen, Analyseergebnisse und eigene Ideen zusammenführen und zu einem eigenständigen Text gelangen (Typ IV: Gestaltendes Interpretieren)", "Im folgenden Dialog / Tagebucheintrag wird die Gefühlslage der Figur durch ... zum Ausdruck gebracht."],
+          ["verfassen", "AFB I, II, III", "Auf Grundlage von Materialien oder Texten wesentliche Aspekte in informierender oder argumentierender Form zielorientiert darlegen", "Zusammenfassend vertrete ich den Standpunkt, dass ..."]
         ]
       }
     },
+
+    /* STUFE 4: BG / Abitur */
     {
       id: "op-th-4",
       level: 4,
       tracks: ["BG"],
       context: "all",
-      title: "Anforderungsbereich III (Reflexion & Problemlösung): „Beurteilen“, „Bewerten“, „Stellung nehmen“ & „Erörtern“",
-      rule: "Im Anforderungsbereich III (Abitur & Abschlussprüfung) musst du ein eigenständiges, kriteriengeleitetes Urteil fällen. Wichtig für Fachklausuren (Pädagogik/Psychologie, Gesundheit, Ernährungslehre) und Deutsch ist die feine Unterscheidung zwischen „Beurteilen“ (Sachurteil anhand fachlicher Kriterien) und „Bewerten / Stellung nehmen“ (Werturteil unter Einbezug eigener ethischer/gesellschaftlicher Maßstäbe) sowie „Erörtern“ (dialektisches Abwägen von Pro und Contra mit begründetem Fazit).",
-      probe: "Der AFB-III-Vierklang für volle Punktzahl:\n1. Maßstab / Kriterium transparent machen (Woran messe ich das? z. B. Wirksamkeit, Umsetzbarkeit, ethische Vertretbarkeit, Patientenwohl)\n2. Argumente & Gegenargumente abwägen\n3. Auf Fachwissen / Textmaterial beziehen\n4. Eindeutiges, differenziertes Gesamturteil formulieren.",
+      title: "Anforderungsbereich III im Abitur (BG): „Erörtern“, „Beurteilen“, „Bewerten“ & „Analysieren“",
+      rule: "Im Abitur am Beruflichen Gymnasium (EG, BTG, SG) markieren die Operatoren des Anforderungsbereichs II und III die Tiefe der geforderten Reflexion: Während „Analysieren / Untersuchen“ (AFB II) das funktionale Herausarbeiten von Argumentations- und Sprachstrukturen verlangt, fordern „Erörtern“, „Beurteilen“ und „Bewerten / Stellung nehmen“ (AFB III) eine mehrperspektivische Abwägung mit eigenständigem, kriteriengeleitetem Gesamturteil.",
+      probe: "Feinunterscheidung im AFB III:\n• Beurteilen = Kriteriengeleitetes Sachurteil anhand fachlicher, logischer oder gesellschaftlicher Maßstäbe (ohne persönliche Bekenntnisse).\n• Bewerten / Stellung nehmen = Begründetes Werturteil unter expliziter Offenlegung eigener ethischer oder normativer Maßstäbe.\n• Erörtern = Dialektische Auseinandersetzung (These – Antithese – Synthese) mit der Tragfähigkeit einer Position.",
       table: {
-        headers: ["Operator (AFB III)", "Spezifische Anforderung", "Formulierungshilfen für Abitur & Fachprüfung"],
+        headers: ["Abitur-Operator", "AFB", "Erwartete Denkleistung", "Wissenschaftspropädeutische Formulierungshilfe"],
         rows: [
-          ["Beurteilen", "Kriteriengeleitetes Sachurteil ohne persönliche Gefühlsäußerung (Fokus: Fachkriterien wie Effizienz, Validität, Gesundheitsschutz)", "Gemessen am Kriterium der Nachhaltigkeit erweist sich das Konzept als tragfähig, da ... / Aus ernährungsphysiologischer Sicht ist kritisch anzumerken, dass ..."],
-          ["Bewerten / Stellung nehmen", "Begründetes Werturteil unter Offenlegung eigener normativer/ethischer Wertmaßstäbe", "Aus ethischer Perspektive ist dieser Ansatz positiv zu bewerten, sofern die Selbstbestimmung (Autonomie) der Betroffenen gewahrt bleibt."],
-          ["Erörtern / Diskutieren", "Ein Problem vielschichtig (Pro & Contra) durchdenken und zu einem abgewogenen Schlussurteil führen", "Wägt man die genannten Argumente gegeneinander ab, so zeigt sich, dass ... zwar kurzfristig ..., langfristig jedoch ..."]
+          ["Analysieren / Untersuchen", "AFB II", "Bestimmte Aspekte (Argumentationsgang, Erzähltechnik, Rhetorik) kriteriengeleitet erschließen und in ihrer Funktion deuten", "Der Verfasser untermauert seine These durch ein Autoritätsargument (vgl. Z. ...), dessen appellative Wirkung durch ... verstärkt wird."],
+          ["Erörtern", "AFB III", "Eine These oder Problemfrage in ihrer Vielschichtigkeit (Pro & Contra) abwägen und zu einer begründeten Synthese führen", "Wägt man die Reichweite der im Text genannten Argumente gegen strukturelle Einwände ab, so erweist sich eine differenzierte Lösung als notwendig: ..."],
+          ["Beurteilen", "AFB III", "Zu einem Sachverhalt unter Offenlegung sachlicher Kriterien ein begründetes Sachurteil formulieren", "Gemessen am Kriterium der langfristigen Nachhaltigkeit greift der Vorschlag zu kurz, da ..."],
+          ["Bewerten / Stellung nehmen", "AFB III", "Unter Einbezug persönlicher und ethischer Wertmaßstäbe ein fundiertes Werturteil fällen", "Aus ethischer Perspektive ist dieser Entwicklung kritisch entgegenzutreten, sofern die individuelle Selbstbestimmung beeinträchtigt wird."]
         ]
       }
     }
@@ -680,72 +709,72 @@ window.SK_DATA.modules.operatoren = {
       id: "op-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "pflege",
+      context: "all",
       type: "choice_task",
-      title: "Operatoren im AFB I richtig unterscheiden („Nennen“ vs. „Beschreiben“)",
-      prompt: "In einer Klassenarbeit lautet die Aufgabe: „Beschreiben Sie den Ablauf einer hygienischen Händedesinfektion.“ Welche Schülerantwort erfüllt den Operator **„Beschreiben“** richtig?",
-      hint: "„Nennen“ = Stichworte aufzählen. „Beschreiben“ = zusammenhängend in ganzen Sätzen und in der richtigen Reihenfolge darstellen!",
+      title: "Aufgaben im Test unterscheiden: „Nennen“ oder „Beschreiben“?",
+      prompt: "In einem Test lautet die Aufgabe: „Beschreiben Sie das Schaubild zum Thema Verpackungsmüll.“ Welche Antwort passt zum Aufgabenwort **„Beschreiben“**?",
+      hint: "„Nennen“ = kurze Stichworte. „Beschreiben“ = in ganzen Sätzen genau darstellen, was man im Schaubild sieht (noch ohne eigene Meinung!).",
       options: [
-        "Zuerst gibt man ausreichend Desinfektionsmittel in die trockenen hohlen Hände. Danach verreibt man das Mittel 30 Sekunden lang gründlich über Handflächen, Handrücken, Fingerzwischenräume, Daumen und Fingerkuppen, bis die Hände vollständig trocken sind.",
-        "Desinfektionsmittel, 30 Sekunden, Daumen, Fingerzwischenräume.",
-        "Ich finde Händedesinfektion super wichtig, weil sonst überall Bakterien sind und man krank wird.",
-        "Man muss halt die Hände sauber machen, weil der Chef das so will."
+        "Das Schaubild des Umweltbundesamtes zeigt den Verpackungsmüll pro Kopf in Deutschland von 1991 bis 2016 in Kilogramm. Man erkennt, dass die Gesamtmenge von 192,3 kg im Jahr 1991 auf 220,5 kg im Jahr 2016 angestiegen ist.",
+        "Glas, Papier, Kunststoffe, 220,5 kg.",
+        "Ich finde es total schlimm, dass die Leute so viel Müll machen.",
+        "Man sollte Plastik sofort verbieten."
       ],
-      answer: "Zuerst gibt man ausreichend Desinfektionsmittel in die trockenen hohlen Hände. Danach verreibt man das Mittel 30 Sekunden lang gründlich über Handflächen, Handrücken, Fingerzwischenräume, Daumen und Fingerkuppen, bis die Hände vollständig trocken sind.",
-      explanation: "Der Operator „Beschreiben“ verlangt eine geordnete, sachliche Darstellung in vollständigen Sätzen (im Präsens). Reine Stichworte würden nur den Operator „Nennen“ erfüllen; persönliche Meinungen („Ich finde...“) gehören in eine Stellungnahme."
+      answer: "Das Schaubild des Umweltbundesamtes zeigt den Verpackungsmüll pro Kopf in Deutschland von 1991 bis 2016 in Kilogramm. Man erkennt, dass die Gesamtmenge von 192,3 kg im Jahr 1991 auf 220,5 kg im Jahr 2016 angestiegen ist.",
+      explanation: "„Beschreiben“ verlangt vollständige, sachliche Sätze im Präsens darüber, was das Schaubild zeigt. Bloße Stichworte reichen nur bei „Nennen“; die eigene Meinung gehört erst in die Stellungnahme."
     },
     {
       id: "op-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "choice_task",
-      title: "Was verlangt der Operator „Erläutern“ (AFB II)?",
-      prompt: "In der Prüfung steht: „Erläutern Sie, warum Ballaststoffe für die Verdauung wichtig sind.“ Was muss deine Antwort zwingend enthalten, damit du beim Operator **„Erläutern“** die volle Punktzahl erhältst?",
-      hint: "Erinnere dich an die Goldene Formel für „Erläutern“: Erklärung (Ursache/Wirkung) + konkretes Beispiel!",
+      title: "Was verlangt das Aufgabenwort „Erläutern“?",
+      prompt: "In einer Klassenarbeit steht: „Erläutern Sie, warum viele Kunden trotz Pfandsystemen weiterhin Einwegbecher nutzen.“ Was muss deine Antwort enthalten?",
+      hint: "Erinnere dich an die Formel für „Erläutern“: Erklärung (Warum?) + konkretes Beispiel!",
       options: [
-        "Eine sachliche Erklärung der Wirkungsweise (z. B. Quellvermögen, Anregung der Darmbewegung) UND ein konkretes Beispiel (z. B. Vollkorngetreide oder Hülsenfrüchte, die lange sättigen und Verstopfung vorbeugen).",
-        "Nur drei Stichwörter: Vollkornbrot, Haferflocken, Äpfel.",
-        "Nur ein einziges Wort: „Gesundheitsförderung“.",
-        "Eine freie Erzählung über mein Lieblingsessen am Wochenende."
+        "Eine sachliche Erklärung der Gründe (z. B. Bequemlichkeit oder Vergesslichkeit im Alltag) UND ein konkretes Beispiel (z. B. dass jemand den geliehenen Mehrwegbecher zu Hause vergisst und unterwegs doch wieder zum Einwegbecher greift).",
+        "Nur ein einziges Wort: „Bequemlichkeit“.",
+        "Nur die Überschrift des Textes abschreiben.",
+        "Eine Geschichte über mein Lieblingscafé erzählen."
       ],
-      answer: "Eine sachliche Erklärung der Wirkungsweise (z. B. Quellvermögen, Anregung der Darmbewegung) UND ein konkretes Beispiel (z. B. Vollkorngetreide oder Hülsenfrüchte, die lange sättigen und Verstopfung vorbeugen).",
-      explanation: "„Erläutern“ (AFB II) bedeutet: Einen Sachverhalt fachlich erklären UND ihn durch ein konkretes Beispiel oder einen Beleg veranschaulichen."
+      answer: "Eine sachliche Erklärung der Gründe (z. B. Bequemlichkeit oder Vergesslichkeit im Alltag) UND ein konkretes Beispiel (z. B. dass jemand den geliehenen Mehrwegbecher zu Hause vergisst und unterwegs doch wieder zum Einwegbecher greift).",
+      explanation: "Bei „Erläutern“ musst du den Zusammenhang immer erklären UND durch ein passendes Beispiel oder einen Textbeleg veranschaulichen."
     },
     {
       id: "op-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "alltag",
+      context: "all",
       type: "choice_task",
-      title: "Korrekt zitieren und analysieren in der Sachtextanalyse",
-      prompt: "Im Sachtext von Dr. M. Weber steht in Zeile 18: „Sprachförderung ist das Fundament jeder beruflichen Integration.“\nWelcher Satz bindet dieses Zitat **grammatisch, formal und analytisch** vollkommen korrekt in eine Sachtextanalyse ein?",
-      hint: "Achte auf 1. Anführungszeichen + Zeilenangabe (bzw. „vgl.“ + Konjunktiv I bei indirektem Zitat) und 2. die Deutung des sprachlichen Bildes (Metapher „Fundament“).",
+      title: "Zitieren und funktional deuten in der 2BFS-Prüfung (Operator „Interpretieren“)",
+      prompt: "In der Kurzgeschichte „Chuck Norris und all seine Freunde“ (2BFS-Musterprüfung) bezeichnet sich der im Rollstuhl sitzende Ben in Zeile 57 erst als „Glückspilz“ und im selben Satz als „Krüppel“.\nWelcher Satz bindet dieses Zitat für eine **Interpretation** formal und inhaltlich richtig ein?",
+      hint: "Achte auf 1. Anführungszeichen + Zeilenangabe (Z. 57) und 2. die Erklärung, was dieser Gegensatz über Bens Gefühle verrät!",
       options: [
-        "Mit der Metapher der Sprachförderung als „Fundament jeder beruflichen Integration“ (Z. 18) verdeutlicht Weber eindringlich, dass sprachliche Kompetenzen die unverzichtbare Basis für den Erfolg im Arbeitsleben bilden.",
-        "In Zeile 18 steht „Sprachförderung ist das Fundament jeder beruflichen Integration.“ Das ist eine Metapher.",
-        "Weber sagt, dass Sprachförderung ist das Fundament jeder beruflichen Integration (vgl. „Z. 18“).",
-        "Laut Weber wäre Sprachförderung „das Fundament“ ohne Zeile."
+        "Bens innere Zerrissenheit zeigt sich deutlich im scharfen Gegensatz der Begriffe „Glückspilz“ und „Krüppel“ (Z. 57): Während er sich einerseits über Rainbows Zusage freut, fürchtet er andererseits, wegen seiner Behinderung nicht als vollwertiger Jugendlicher wahrgenommen zu werden.",
+        "In Zeile 57 stehen die Wörter „Glückspilz“ und „Krüppel“. Das ist ein Gegensatz.",
+        "Ben sagt, dass er ein Glückspilz und ein Krüppel ist ohne Zeilenangabe.",
+        "Ich finde es traurig, dass Ben sich in Zeile 57 so nennt."
       ],
-      answer: "Mit der Metapher der Sprachförderung als „Fundament jeder beruflichen Integration“ (Z. 18) verdeutlicht Weber eindringlich, dass sprachliche Kompetenzen die unverzichtbare Basis für den Erfolg im Arbeitsleben bilden.",
-      explanation: "Das Zitat ist syntaktisch fließend in den eigenen Satz integriert, mit korrekten Anführungszeichen und Zeilenangabe (Z. 18) versehen und direkt mit dem Dreischritt (Stilmittel „Metapher“ → Beleg → Funktion/Wirkung) verknüpft."
+      answer: "Bens innere Zerrissenheit zeigt sich deutlich im scharfen Gegensatz der Begriffe „Glückspilz“ und „Krüppel“ (Z. 57): Während er sich einerseits über Rainbows Zusage freut, fürchtet er andererseits, wegen seiner Behinderung nicht als vollwertiger Jugendlicher wahrgenommen zu werden.",
+      explanation: "In der Interpretation (2BFS Aufgabentyp III) wird das sprachliche Mittel (Wortgegensatz) mit Zitat und Zeilenangabe (Z. 57) belegt und sofort funktional für die Charakterisierung der Hauptfigur gedeutet."
     },
     {
       id: "op-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "token_classify",
       title: "Operatoren den drei Anforderungsbereichen (AFB I, II, III) zuordnen",
-      prompt: "Ordne die folgenden Prüfungsoperatoren dem richtigen Anforderungsbereich (AFB I, AFB II oder AFB III) und ihrer Kernanforderung zu.",
-      sentence: "Prüfungsoperatoren im Beruflichen Gymnasium (Deutsch, Pädagogik/Psychologie, Gesundheit & Ernährung):",
-      hint: "AFB I = Wiedergeben/Darstellen. AFB II = Erklären/Analysieren/Anwenden. AFB III = Abwägen/Urteilen/Gestalten.",
+      prompt: "Ordne die Prüfungsoperatoren dem richtigen Anforderungsbereich und ihrer jeweiligen Kernanforderung zu.",
+      sentence: "Anforderungsbereiche in den Abschlussprüfungen (2BFS & BG Abitur):",
+      hint: "AFB I = Informationen gezielt entnehmen/wiedergeben. AFB II = Erklären, analysieren, in Zusammenhänge einordnen. AFB III = Abwägen, urteilen, eigenständig gestalten.",
       tokens: [
-        { word: "Zusammenfassen / Darstellen", options: ["AFB I (Reproduktion: Kernaussagen strukturiert wiedergeben)", "AFB II (Transfer & Analyse)", "AFB III (Reflexion & Urteil)"], answer: "AFB I (Reproduktion: Kernaussagen strukturiert wiedergeben)" },
-        { word: "Analysieren / Erläutern / Vergleichen", options: ["AFB II (Reorganisation & Transfer: Zusammenhänge erklären, mit Belegen untersuchen)", "AFB I (Reproduktion)", "AFB III (Reflexion & Urteil)"], answer: "AFB II (Reorganisation & Transfer: Zusammenhänge erklären, mit Belegen untersuchen)" },
-        { word: "Erörtern / Beurteilen / Stellung nehmen", options: ["AFB III (Reflexion & Problemlösung: Kriteriengeleitet abwägen und ein begründetes Urteil fällen)", "AFB I (Reproduktion)", "AFB II (Reorganisation)"], answer: "AFB III (Reflexion & Problemlösung: Kriteriengeleitet abwägen und ein begründetes Urteil fällen)" }
+        { word: "nutzen / angeben / beschreiben", options: ["AFB I (Informationen aus Texten oder Materialien zielgerichtet entnehmen und sachlich wiedergeben)", "AFB II (Analyse & Transfer)", "AFB III (Reflexion, Urteil & Gestaltung)"], answer: "AFB I (Informationen aus Texten oder Materialien zielgerichtet entnehmen und sachlich wiedergeben)" },
+        { word: "analysieren / erläutern / vergleichen", options: ["AFB II (Sachverhalte und Sprachstrukturen kriteriengeleitet untersuchen, erklären und veranschaulichen)", "AFB I (Reine Wiedergabe)", "AFB III (Eigenständige Wertung)"], answer: "AFB II (Sachverhalte und Sprachstrukturen kriteriengeleitet untersuchen, erklären und veranschaulichen)" },
+        { word: "erörtern / beurteilen / entwickeln", options: ["AFB III (Problemstellungen argumentativ abwägen, ein begründetes Urteil fällen oder eigenständig gestaltend interpretieren)", "AFB I (Reine Wiedergabe)", "AFB II (Reine Strukturanalyse)"], answer: "AFB III (Problemstellungen argumentativ abwägen, ein begründetes Urteil fällen oder eigenständig gestaltend interpretieren)" }
       ],
-      explanation: "AFB I umfasst das strukturierte Wiedergeben (Nennen, Beschreiben, Zusammenfassen). AFB II verlangt das eigenständige Erklären, Veranschaulichen und Untersuchen (Erläutern, Analysieren, Vergleichen). AFB III fordert das kriteriengeleitete Abwägen und Urteilen (Erörtern, Beurteilen, Bewerten, Stellung nehmen)."
+      explanation: "AFB I umfasst das gezielte Entnehmen und Darstellen (nutzen, beschreiben). AFB II verlangt das Untersuchen, Erklären und Vergleichen (analysieren, erläutern). AFB III fordert das eigenständige Abwägen, Urteilen und Gestalten (erörtern, beurteilen, entwickeln)."
     }
   ]
 };

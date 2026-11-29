@@ -1,142 +1,149 @@
 /* ==========================================================================
-   SprachKompass BW – Grammatik-Säulen 4–5:
-   4. Topologisches Feldermodell (Vorfeld, LSK, Mittelfeld, RSK, Nachfeld)
-   5. Satzbau, Satzgefüge & Kommasetzung
+   SprachKompass – Mathilde-Weber-Schule
+   Grammatik-Module A4–A5: Topologisches Feldermodell & Satzbau / Komma
+   (Sprachlich gestuft von einfacher Sprache auf Stufe 1 bis Abitur auf Stufe 4)
    ========================================================================== */
 
 window.SK_DATA = window.SK_DATA || {};
 window.SK_DATA.modules = window.SK_DATA.modules || {};
 
 /* --------------------------------------------------------------------------
-   MODUL 4: TOPOLOGISCHES FELDERMODELL
+   MODUL A4: TOPOLOGISCHES FELDERMODELL
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.feldermodell = {
   id: "feldermodell",
   title: "Topologisches Feldermodell",
-  kicker: "Grammatik-Säule 4 • Satzarchitektur",
-  description: "Das topologische Feldermodell macht den Bauplan jedes deutschen Satzes sichtbar: Die zweiteilige Satzklammer (Linke & Rechte Satzklammer) unterteilt den Satz in Vorfeld, Mittelfeld und Nachfeld.",
+  kicker: "Satzarchitektur",
+  description: "Das Feldermodell zeigt den Bauplan des deutschen Satzes: Wo stehen die Verben und wo haben die anderen Satzteile Platz?",
 
   theory: [
+    /* STUFE 1: Einfache, klare Sprache */
     {
       id: "fm-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Das 5-Felder-Modell & die Satzklammer im Aussagesatz (Verbzweitstellung / V2)",
-      rule: "Im deutschen Aussagesatz steht das gebeugte (finite) Verb IMMER an 2. Satzglied-Position: in der Linken Satzklammer (LSK). Vor der linken Satzklammer liegt das Vorfeld (VF) – dort hat immer nur EIN einziges Satzglied Platz! Alle weiteren Satzglieder stehen im Mittelfeld (MF). Der zweite Teil des Prädikats (Infinitiv, Partizip II oder abgetrennte Vorsilbe) bildet am Ende die Rechte Satzklammer (RSK).",
-      probe: "Vorfeld-Regel (Maximal 1 Satzglied!): Egal ob im Vorfeld ein einziges Wort („Heute“) oder eine lange Wortgruppe („Die neue Schülerin aus der Pflegeklasse“) steht – direkt danach MUSS im Aussagesatz die Linke Satzklammer mit dem gebeugten Verb folgen!",
+      title: "Die Satzklammer im Aussagesatz: Warum das Verb den Satz einrahmt",
+      rule: "Im deutschen Aussagesatz gibt es eine feste Regel für das Verb:\n• Das erste Verb (das sich an die Person anpasst: ich gehe, sie hat, er muss) steht immer auf Platz 2. Das ist die Linke Satzklammer.\n• Vor diesem Verb ist das Vorfeld (Platz 1). Dort darf immer nur EIN einziger Baustein stehen!\n• Wenn das Verb aus zwei Teilen besteht (z. B. „hat ... gekocht“, „muss ... lernen“, „nimmt ... mit“), wandert der zweite Verbteil ganz ans Ende in die Rechte Satzklammer. Die beiden Verbteile rahmen die Satzmitte (das Mittelfeld) wie eine Klammer ein.",
+      probe: "Die Platz-1-Regel (Vorfeld):\nEgal ob am Satzanfang nur ein kurzes Wort („Heute“) oder eine längere Gruppe („Die neue Schülerin aus meiner Klasse“) steht – direkt danach muss immer das Verb in der Linken Satzklammer folgen!",
       felderDemos: [
         {
-          label: "Aussagesatz mit Modalverb (Alltag)",
+          label: "Satz mit zwei Verben (muss ... abgeben)",
           vf: "Die Schülerin",
           lsk: "muss",
-          mf: "heute den Praktikumsbericht",
+          mf: "heute den Bericht",
           rsk: "abgeben.",
           nf: "—"
         },
         {
-          label: "Aussagesatz nach Umstellprobe (Zeit im Vorfeld)",
+          label: "Umgestellt: Zeit auf Platz 1 (Vorfeld)",
           vf: "Heute",
           lsk: "muss",
-          mf: "die Schülerin den Praktikumsbericht",
+          mf: "die Schülerin den Bericht",
           rsk: "abgeben.",
           nf: "—"
         },
         {
-          label: "Trennbare Verben (ab-nehmen) im Pflegealltag",
-          vf: "Der Arzt",
+          label: "Trennbares Verb (mit-nehmen)",
+          vf: "Der Schüler",
           lsk: "nimmt",
-          mf: "dem Patienten morgens nüchtern Blut",
-          rsk: "ab.",
+          mf: "morgen sein Wörterbuch in die Schule",
+          rsk: "mit.",
           nf: "—"
         }
       ]
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "fm-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Die 3 Satztypen im Feldermodell: Verbzweit (V2), Verberst (V1) und Verbletzt (VL)",
-      rule: "Je nachdem, welche Felder besetzt sind, unterscheidet man im Deutschen genau drei Stellungstypen:\n1. Verbzweitstellung (V2): Vorfeld besetzt + gebeugtes Verb in der LSK (Aussagesatz, W-Frage).\n2. Verberststellung (V1): Vorfeld bleibt LEER + gebeugtes Verb in der LSK (Ja/Nein-Entscheidungsfrage, Imperativ/Aufforderung).\n3. Verbletztstellung (VL): Vorfeld bleibt LEER + Einleitungswort (Subjunktor wie weil, dass, obwohl) steht in der LSK + ALLE Verben (auch das gebeugte!) rücken ans Ende in die RSK (Nebensatz)!",
-      probe: "Warum wandert das Verb im Nebensatz ans Ende? Weil die Linke Satzklammer (LSK) im Nebensatz bereits durch das Einleitungswort (weil, dass, wenn, obwohl) blockiert ist! Deshalb muss das gebeugte Verb in die Rechte Satzklammer (RSK) ausweichen.",
+      title: "Aussagesatz, Fragesatz und Nebensatz im Feldermodell vergleichen",
+      rule: "Mit den 5 Feldern erkennst du sofort den Unterschied zwischen drei Satzarten:\n1. Aussagesatz: Im Vorfeld steht ein Baustein, in der Linken Satzklammer steht das Verb („Sie lernt heute für den Test“).\n2. Ja/Nein-Fragesatz & Aufforderung: Das Vorfeld bleibt leer! Der Satz startet direkt mit dem Verb in der Linken Satzklammer („Lernt sie heute für den Test?“).\n3. Nebensatz (mit weil, dass, wenn, obwohl): Im Nebensatz steht das Bindewort (z. B. „weil“) in der Linken Satzklammer. Weil dieser Platz nun besetzt ist, müssen alle Verben ans Ende in die Rechte Satzklammer wandern!",
+      probe: "Warum steht das Verb im Nebensatz ganz hinten?\nMerke dir: Die Linke Satzklammer hat nur einen einzigen Stuhl. Setzt sich dort ein Bindewort wie „weil“, „dass“, „obwohl“ oder „wenn“ hin, muss das Verb nach hinten in die Rechte Satzklammer gehen.",
       felderDemos: [
         {
-          label: "1. Verbzweit (V2) – Aussagesatz",
-          vf: "Die Wunde",
-          lsk: "wurde",
-          mf: "sofort steril",
-          rsk: "verbunden.",
+          label: "1. Aussagesatz (Vorfeld ist besetzt)",
+          vf: "Das Team",
+          lsk: "hat",
+          mf: "die Aufgabe rechtzeitig",
+          rsk: "gelöst.",
           nf: "—"
         },
         {
-          label: "2. Verberst (V1) – Entscheidungsfrage / Aufforderung (Vorfeld leer!)",
+          label: "2. Ja/Nein-Frage (Vorfeld bleibt leer)",
           vf: "— (leer)",
-          lsk: "Wurde",
-          mf: "die Wunde schon steril",
-          rsk: "verbunden?",
+          lsk: "Hat",
+          mf: "das Team die Aufgabe rechtzeitig",
+          rsk: "gelöst?",
           nf: "—"
         },
         {
-          label: "3. Verbletzt (VL) – Eingeleiteter Nebensatz (LSK = Subjunktor!)",
+          label: "3. Nebensatz (Bindewort in der linken Klammer!)",
           vf: "— (leer)",
           lsk: "..., weil",
-          mf: "die Wunde sofort steril",
-          rsk: "verbunden wurde.",
+          mf: "das Team die Aufgabe rechtzeitig",
+          rsk: "gelöst hat.",
           nf: "—"
         }
       ]
     },
+
+    /* STUFE 3: 2BFS-Niveau */
     {
       id: "fm-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Das Nachfeld (NF) & die Ordnung im Mittelfeld (TeKaMoLo & Pronomen-Reihenfolge)",
-      rule: "Normalerweise schließt die Rechte Satzklammer (RSK) den Kernsatz ab. Um das Mittelfeld zu entlasten, werden jedoch Nebensätze, Infinitivgruppen (um ... zu) und Vergleiche (als/wie) hinter die RSK in das Nachfeld (NF) ausgelagert! Innerhalb des Mittelfelds gilt für Adverbiale die Faustregel TeKaMoLo (Temporal → Kausal → Modal → Lokal).",
-      probe: "Mittelfeld-Check:\n• Kurze Personalpronomen (es, ihm, sie) stehen im Mittelfeld ganz links, direkt hinter der LSK.\n• Adverbiale folgen meist der Ordnung: Wann? (Temporal) → Warum? (Kausal) → Wie? (Modal) → Wo/Wohin? (Lokal).\n• Nebensätze gehören ins Vorfeld oder ins Nachfeld – vermeide zu lange Schachtelsätze mitten im Mittelfeld!",
+      title: "Ordnung im Mittelfeld (TeKaMoLo) und Auslagerung in das Nachfeld",
+      rule: "Hinter der Rechten Satzklammer liegt das 5. Feld: das Nachfeld (NF). Im Deutschen nutzt man das Nachfeld vor allem für angehängte Nebensätze, Infinitivgruppen (um ... zu) und Vergleiche (als / wie), damit das Mittelfeld nicht zu lang und unübersichtlich wird.\nInnerhalb des Mittelfelds ordnet man Angaben meist nach der Reihenfolge TeKaMoLo: Temporal (Wann?) -> Kausal (Warum?) -> Modal (Wie?) -> Lokal (Wo/Wohin?).",
+      probe: "Ordnungs-Tipps für flüssigen Satzbau:\n• Kurze Pronomen (es, ihm, sie) stehen im Mittelfeld ganz links, direkt nach der Linken Satzklammer.\n• Angaben folgen der Faustregel TeKaMoLo (Zeit – Grund – Art – Ort).\n• Lagere Nebensätze und „um ... zu“-Gruppen hinter die Rechte Satzklammer in das Nachfeld aus!",
       felderDemos: [
         {
           label: "TeKaMoLo im Mittelfeld + Nebensatz im Nachfeld",
-          vf: "Die Pflegekraft",
+          vf: "Die Klasse",
           lsk: "hat",
-          mf: "heute (T) wegen des Fiebers (Ka) sorgfältig (Mo) auf Station (Lo) die Werte",
-          rsk: "geprüft,",
-          nf: "damit der Arzt die Therapie anpassen kann."
+          mf: "gestern (Te) wegen der Prüfung (Ka) konzentriert (Mo) im Saal (Lo) die Aufgaben",
+          rsk: "bearbeitet,",
+          nf: "damit alle gut vorbereitet sind."
         },
         {
-          label: "Vergleichskonstruktion im Nachfeld",
-          vf: "Vollkornprodukte",
-          lsk: "enthalten",
-          mf: "deutlich mehr Ballaststoffe und Mineralstoffe",
+          label: "Vergleich mit „als“ im Nachfeld",
+          vf: "Mehrwegbecher",
+          lsk: "verursachen",
+          mf: "im Alltag deutlich weniger Verpackungsmüll",
           rsk: "—",
-          nf: "als stark verarbeitete Weißmehlprodukte."
+          nf: "als herkömmliche Einwegbecher."
         }
       ]
     },
+
+    /* STUFE 4: BG / Abitur */
     {
       id: "fm-th-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
-      title: "Komplexe Satzgefüge im Feldermodell: Vorfeld-Nebensatz, Koordinationsfeld (Position 0) & mehrteilige RSK",
-      rule: "Auf Abiturniveau hilft das Feldermodell, komplexe Satzarchitekturen und Kommafehler sofort zu durchschauen:\n1. Steht ein ganzer Nebensatz vor dem Hauptsatz, besetzt dieser gesamte Nebensatz das Vorfeld (VF) des Hauptsatzes! Deshalb muss direkt nach dem Komma das finite Verb des Hauptsatzes in der LSK folgen.\n2. Nebenordnende Konjunktionen (und, oder, aber, denn, sondern) stehen im Vor-Vorfeld (Koordinationsfeld / Position 0) und zählen NICHT zum Vorfeld.",
-      probe: "Position-0-Test (denn vs. deshalb):\n• „denn“ steht auf Position 0 (vor dem Vorfeld): [Pos 0: Denn] | [VF: die Proteine] | [LSK: denaturieren] | [MF: bei Hitze].\n• „deshalb“ ist ein Adverb und besetzt das Vorfeld: [VF: Deshalb] | [LSK: denaturieren] | [MF: die Proteine bei Hitze].",
+      context: "all",
+      title: "Komplexe Satzarchitektur: Vorfeld-Nebensatz, Koordinationsfeld (Position 0) & mehrteilige RSK",
+      rule: "In der Oberstufen-Syntax unterscheidet man anhand der Felderbesetzung die drei topologischen Satztypen Verbzweit (V2), Verberst (V1) und Verbletzt (VL). Besondere Beachtung verdienen zwei Strukturen:\n1. Steht ein Nebensatz vor dem Hauptsatz, besetzt dieser gesamte Nebensatz das Vorfeld (VF) des übergeordneten Hauptsatzes – unmittelbar nach dem Komma muss daher das finite Verb des Hauptsatzes in der Linken Satzklammer folgen.\n2. Nebenordnende Konjunktionen (und, oder, aber, denn, sondern) stehen im Koordinationsfeld (Vor-Vorfeld / Position 0) und besetzen das Vorfeld nicht.",
+      probe: "Topologischer Kontrast (denn vs. deshalb):\n• „denn“ steht auf Position 0 vor dem Vorfeld: [Pos 0: Denn] | [VF: die Ergebnisse] | [LSK: bestätigen] | [MF: die These].\n• „deshalb“ ist ein Konjunktionaladverb und besetzt das Vorfeld selbst: [VF: Deshalb] | [LSK: bestätigen] | [MF: die Ergebnisse die These].",
       felderDemos: [
         {
-          label: "Nebensatz besetzt das gesamte Vorfeld des Hauptsatzes",
-          vf: "Obwohl die Bewohnerin ausreichend Flüssigkeit zu sich nahm,",
-          lsk: "zeigten",
-          mf: "die Laborwerte am Folgetag eine Elektrolytstörung",
-          rsk: "an,",
-          nf: "weshalb eine Infusionstherapie eingeleitet wurde."
+          label: "Vorangestellter Nebensatz besetzt das gesamte Vorfeld des Hauptsatzes",
+          vf: "Obwohl die Studie zahlreiche Faktoren berücksichtigt,",
+          lsk: "lässt",
+          mf: "sie langfristige gesellschaftliche Folgen",
+          rsk: "außer Acht,",
+          nf: "weshalb weitere Untersuchungen erforderlich sind."
         },
         {
-          label: "Dreiteilige Rechte Satzklammer (Modalverb + Passiv Infinitiv)",
-          vf: "Hygienestandards",
+          label: "Dreiteilige Rechte Satzklammer (Passiv Infinitiv + Modalverb)",
+          vf: "Quellenangaben",
           lsk: "müssen",
-          mf: "auch unter hohem Zeitdruck ausnahmslos",
-          rsk: "eingehalten werden können.",
+          mf: "in einer wissenschaftlichen Arbeit jederzeit eindeutig",
+          rsk: "nachgewiesen werden können.",
           nf: "—"
         }
       ]
@@ -148,165 +155,174 @@ window.SK_DATA.modules.feldermodell = {
       id: "fm-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "feldermodell_task",
-      title: "Satzklammer im Aussagesatz (V2) richtig einordnen",
-      prompt: "Ordne die Bausteine des Satzes den 5 Feldern des topologischen Feldermodells zu und bestimme den Satztyp.",
-      sentence: "Die Praktikantin hat gestern in der Küche das Obst gewaschen.",
-      hint: "Was steht vor dem gebeugten Verb? → Vorfeld. Wo steht das gebeugte Hilfsverb „hat“? → Linke Satzklammer. Wo steht das Partizip II „gewaschen“? → Rechte Satzklammer.",
+      title: "Den Aussagesatz in die 5 Felder einteilen",
+      prompt: "Ordne die Teile des Satzes den richtigen Feldern zu.",
+      sentence: "Die Schülerin hat gestern in der Küche eine Suppe gekocht.",
+      hint: "Was steht auf Platz 1 vor dem Verb? = Vorfeld. Wo steht das erste Verb „hat“? = Linke Klammer. Wo steht das zweite Verb „gekocht“? = Rechte Klammer.",
       fields: {
-        vf: { options: ["Die Praktikantin", "hat", "gestern in der Küche das Obst", "— (leer)"], answer: "Die Praktikantin" },
-        lsk: { options: ["hat", "Die Praktikantin", "gewaschen", "in der Küche"], answer: "hat" },
-        mf: { options: ["gestern in der Küche das Obst", "Die Praktikantin hat", "gewaschen", "— (leer)"], answer: "gestern in der Küche das Obst" },
-        rsk: { options: ["gewaschen.", "hat", "das Obst gewaschen", "— (leer)"], answer: "gewaschen." },
-        nf: { options: ["— (leer)", "gestern", "das Obst", "gewaschen"], answer: "— (leer)" }
+        vf: { options: ["Die Schülerin", "hat", "gestern in der Küche eine Suppe", "— (leer)"], answer: "Die Schülerin" },
+        lsk: { options: ["hat", "Die Schülerin", "gekocht.", "in der Küche"], answer: "hat" },
+        mf: { options: ["gestern in der Küche eine Suppe", "Die Schülerin hat", "gekocht.", "— (leer)"], answer: "gestern in der Küche eine Suppe" },
+        rsk: { options: ["gekocht.", "hat", "eine Suppe gekocht", "— (leer)"], answer: "gekocht." },
+        nf: { options: ["— (leer)", "gestern", "eine Suppe", "gekocht."], answer: "— (leer)" }
       },
-      sentenceTypeOptions: ["Verbzweitstellung (V2 – Aussagesatz)", "Verberststellung (V1 – Fragesatz)", "Verbletztstellung (VL – Nebensatz)"],
-      sentenceTypeAnswer: "Verbzweitstellung (V2 – Aussagesatz)",
-      explanation: "„Die Praktikantin“ besetzt das Vorfeld. „hat“ (finites Hilfsverb) bildet die Linke Satzklammer (LSK), „gewaschen“ (Partizip II) die Rechte Satzklammer (RSK). Dazwischen liegt das Mittelfeld („gestern in der Küche das Obst“)."
+      sentenceTypeOptions: ["Aussagesatz (Verb auf Platz 2)", "Ja/Nein-Fragesatz (Verb auf Platz 1)", "Nebensatz (Verb am Ende)"],
+      sentenceTypeAnswer: "Aussagesatz (Verb auf Platz 2)",
+      explanation: "„Die Schülerin“ steht auf Platz 1 im Vorfeld. „hat“ steht in der Linken Klammer und „gekocht.“ am Ende in der Rechten Klammer. Dazwischen liegt das Mittelfeld."
     },
     {
       id: "fm-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "feldermodell_task",
-      title: "Trennbares Verb im Fragesatz (Verberststellung / V1)",
-      prompt: "Zerlege die Entscheidungsfrage aus der Pflegeübergabe in die 5 Felder des Feldermodells.",
-      sentence: "Nimmt die Ärztin dem Patienten heute noch Blut ab?",
-      hint: "Bei einer Ja/Nein-Entscheidungsfrage bleibt das Vorfeld leer! Das Verb „abnehmen“ wird getrennt in „Nimmt ... ab“.",
+      title: "Ja/Nein-Fragesatz mit trennbarem Verb im Feldermodell",
+      prompt: "Teile diese Frage in die 5 Felder ein. Achte auf das Vorfeld und das getrennte Verb („mit-bringen“)!",
+      sentence: "Bringt der Lehrer den Schülern heute die Hefte mit?",
+      hint: "Bei einer Ja/Nein-Frage bleibt das Vorfeld leer! Das Verb „mitbringen“ teilt sich in „Bringt ... mit?“.",
       fields: {
-        vf: { options: ["— (leer)", "Nimmt", "die Ärztin", "heute noch"], answer: "— (leer)" },
-        lsk: { options: ["Nimmt", "die Ärztin", "ab?", "Blut"], answer: "Nimmt" },
-        mf: { options: ["die Ärztin dem Patienten heute noch Blut", "dem Patienten heute noch", "die Ärztin", "Blut ab"], answer: "die Ärztin dem Patienten heute noch Blut" },
-        rsk: { options: ["ab?", "Blut ab?", "Nimmt", "— (leer)"], answer: "ab?" },
-        nf: { options: ["— (leer)", "ab?", "heute noch", "Blut"], answer: "— (leer)" }
+        vf: { options: ["— (leer)", "Bringt", "der Lehrer", "heute"], answer: "— (leer)" },
+        lsk: { options: ["Bringt", "der Lehrer", "mit?", "die Hefte"], answer: "Bringt" },
+        mf: { options: ["der Lehrer den Schülern heute die Hefte", "den Schülern heute", "der Lehrer", "die Hefte mit"], answer: "der Lehrer den Schülern heute die Hefte" },
+        rsk: { options: ["mit?", "die Hefte mit?", "Bringt", "— (leer)"], answer: "mit?" },
+        nf: { options: ["— (leer)", "mit?", "heute", "die Hefte"], answer: "— (leer)" }
       },
-      sentenceTypeOptions: ["Verberststellung (V1 – Entscheidungsfrage)", "Verbzweitstellung (V2 – Aussagesatz)", "Verbletztstellung (VL – Nebensatz)"],
-      sentenceTypeAnswer: "Verberststellung (V1 – Entscheidungsfrage)",
-      explanation: "In der Entscheidungsfrage bleibt das Vorfeld leer (Verberststellung / V1). Der gebeugte Teil „Nimmt“ steht in der LSK, die abgetrennte Vorsilbe „ab“ in der RSK. Das Subjekt „die Ärztin“ steht hier am linken Rand des Mittelfelds."
+      sentenceTypeOptions: ["Ja/Nein-Fragesatz (Vorfeld leer, Verb auf Platz 1)", "Aussagesatz (Verb auf Platz 2)", "Nebensatz (Verb am Ende)"],
+      sentenceTypeAnswer: "Ja/Nein-Fragesatz (Vorfeld leer, Verb auf Platz 1)",
+      explanation: "Bei der Ja/Nein-Frage bleibt das Vorfeld leer. „Bringt“ steht in der Linken Klammer, die abgetrennte Vorsilbe „mit?“ ganz hinten in der Rechten Klammer."
     },
     {
       id: "fm-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
+      context: "all",
       type: "feldermodell_task",
-      title: "Nebensatz (Verbletztstellung) vs. Hauptsatz mit Nachfeld",
-      prompt: "Ordne den eingeleiteten Nebensatz in das topologische Feldermodell ein. Warum stehen hier beide Verbformen am Ende?",
-      sentence: "..., weil die Vitalwerte nach der Operation stündlich kontrolliert wurden.",
-      hint: "Im eingeleiteten Nebensatz bleibt das Vorfeld leer. Was besetzt die Linke Satzklammer (LSK) und verdrängt das Verb ans Satzende?",
+      title: "Nebensatz mit „weil“ im Feldermodell analysieren",
+      prompt: "Ordne den Nebensatz in das Feldermodell ein. Warum stehen hier beide Verben am Satzende?",
+      sentence: "..., weil die Ergebnisse nach dem Versuch genau geprüft wurden.",
+      hint: "Wo steht das Einleitungswort „weil“? Und wohin müssen deshalb die Verben „geprüft wurden“ ausweichen?",
       fields: {
-        vf: { options: ["— (leer)", "weil", "die Vitalwerte", "nach der Operation"], answer: "— (leer)" },
-        lsk: { options: ["weil (Subjunktor)", "wurden", "kontrolliert", "die Vitalwerte"], answer: "weil (Subjunktor)" },
-        mf: { options: ["die Vitalwerte nach der Operation stündlich", "nach der Operation stündlich", "weil die Vitalwerte", "kontrolliert wurden"], answer: "die Vitalwerte nach der Operation stündlich" },
-        rsk: { options: ["kontrolliert wurden.", "wurden.", "stündlich kontrolliert", "— (leer)"], answer: "kontrolliert wurden." },
-        nf: { options: ["— (leer)", "wurden.", "nach der Operation"], answer: "— (leer)" }
+        vf: { options: ["— (leer)", "weil", "die Ergebnisse", "nach dem Versuch"], answer: "— (leer)" },
+        lsk: { options: ["weil (Einleitungswort / Subjunktor)", "wurden", "geprüft", "die Ergebnisse"], answer: "weil (Einleitungswort / Subjunktor)" },
+        mf: { options: ["die Ergebnisse nach dem Versuch genau", "nach dem Versuch genau", "weil die Ergebnisse", "geprüft wurden"], answer: "die Ergebnisse nach dem Versuch genau" },
+        rsk: { options: ["geprüft wurden.", "wurden.", "genau geprüft", "— (leer)"], answer: "geprüft wurden." },
+        nf: { options: ["— (leer)", "wurden.", "nach dem Versuch"], answer: "— (leer)" }
       },
-      sentenceTypeOptions: ["Verbletztstellung (VL – eingeleiteter Nebensatz)", "Verbzweitstellung (V2 – Aussagesatz)", "Verberststellung (V1 – Aufforderung)"],
-      sentenceTypeAnswer: "Verbletztstellung (VL – eingeleiteter Nebensatz)",
-      explanation: "Da der Subjunktor „weil“ die Linke Satzklammer (LSK) besetzt, ist dort kein Platz mehr für das gebeugte Verb „wurden“. Deshalb rückt das gesamte Prädikat („kontrolliert wurden“) in die Rechte Satzklammer (RSK)."
+      sentenceTypeOptions: ["Eingeleiteter Nebensatz (Verbletztstellung)", "Aussagesatz (Verbzweitstellung)", "Fragesatz (Verberststellung)"],
+      sentenceTypeAnswer: "Eingeleiteter Nebensatz (Verbletztstellung)",
+      explanation: "Weil das Einleitungswort „weil“ die Linke Satzklammer besetzt, müssen alle Verben („geprüft wurden“) ans Satzende in die Rechte Satzklammer rücken."
     },
     {
       id: "fm-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "feldermodell_task",
-      title: "Komplexes Satzgefüge mit Vorfeld-Nebensatz und Infinitivgruppe im Nachfeld",
-      prompt: "Analysiere den übergeordneten Hauptsatz dieses komplexen Satzgefüges im Feldermodell.",
-      sentence: "Obwohl Ballaststoffe keine Kalorien liefern, fördern sie die Darmgesundheit nachhaltig, um Stoffwechselerkrankungen vorzubeugen.",
-      hint: "Welcher Baustein steht vor dem gebeugten Hauptsatz-Verb „fördern“? Und wohin wurde die Infinitivgruppe „um ... vorzubeugen“ ausgelagert?",
+      title: "Satzgefüge mit Vorfeld-Nebensatz und Infinitivgruppe im Nachfeld",
+      prompt: "Analysiere den übergeordneten Hauptsatz dieses Satzgefüges im topologischen Feldermodell.",
+      sentence: "Obwohl digitale Medien den Informationszugang erleichtern, erfordern sie eine kritische Quellenprüfung, um Manipulationen vorzubeugen.",
+      hint: "Welcher Baustein steht vor dem finiten Hauptsatz-Verb „erfordern“? Und in welchem Feld steht die Infinitivgruppe „um ... vorzubeugen“?",
       fields: {
-        vf: { options: ["Obwohl Ballaststoffe keine Kalorien liefern, (Nebensatz im Vorfeld)", "Obwohl", "sie", "— (leer)"], answer: "Obwohl Ballaststoffe keine Kalorien liefern, (Nebensatz im Vorfeld)" },
-        lsk: { options: ["fördern", "liefern", "sie", "vorzubeugen"], answer: "fördern" },
-        mf: { options: ["sie die Darmgesundheit nachhaltig,", "die Darmgesundheit", "sie", "Ballaststoffe"], answer: "sie die Darmgesundheit nachhaltig," },
-        rsk: { options: ["— (einteiliges Verb steht in LSK)", "nachhaltig", "vorzubeugen", "fördern"], answer: "— (einteiliges Verb steht in LSK)" },
-        nf: { options: ["um Stoffwechselerkrankungen vorzubeugen. (Infinitivsatz im Nachfeld)", "nachhaltig", "— (leer)"], answer: "um Stoffwechselerkrankungen vorzubeugen. (Infinitivsatz im Nachfeld)" }
+        vf: { options: ["Obwohl digitale Medien den Informationszugang erleichtern, (Nebensatz im Vorfeld)", "Obwohl", "sie", "— (leer)"], answer: "Obwohl digitale Medien den Informationszugang erleichtern, (Nebensatz im Vorfeld)" },
+        lsk: { options: ["erfordern", "erleichtern", "sie", "vorzubeugen"], answer: "erfordern" },
+        mf: { options: ["sie eine kritische Quellenprüfung,", "eine kritische Quellenprüfung", "sie", "digitale Medien"], answer: "sie eine kritische Quellenprüfung," },
+        rsk: { options: ["— (einteiliges Verb steht in LSK)", "Quellenprüfung", "vorzubeugen", "erfordern"], answer: "— (einteiliges Verb steht in LSK)" },
+        nf: { options: ["um Manipulationen vorzubeugen. (Infinitivsatz im Nachfeld)", "Quellenprüfung", "— (leer)"], answer: "um Manipulationen vorzubeugen. (Infinitivsatz im Nachfeld)" }
       },
       sentenceTypeOptions: ["Verbzweit-Hauptsatz (V2) mit Nebensatz im Vorfeld & Infinitivsatz im Nachfeld", "Verberststellung (V1)", "Verbletztstellung (VL)"],
       sentenceTypeAnswer: "Verbzweit-Hauptsatz (V2) mit Nebensatz im Vorfeld & Infinitivsatz im Nachfeld",
-      explanation: "Der gesamte Konzessivsatz („Obwohl...“) besetzt das Vorfeld des Hauptsatzes. Daher folgt unmittelbar nach dem Komma das finite Hauptsatzverb „fördern“ in der LSK. Die finale Infinitivgruppe („um ... vorzubeugen“) steht hinter dem Kernsatz im Nachfeld."
+      explanation: "Der gesamte Konzessivsatz („Obwohl...“) besetzt das Vorfeld des Hauptsatzes. Daher folgt direkt nach dem Komma das finite Hauptsatzverb „erfordern“ in der Linken Satzklammer. Die finale Infinitivgruppe steht im Nachfeld."
     }
   ]
 };
 
 /* --------------------------------------------------------------------------
-   MODUL 5: SATZBAU, SATZGEFÜGE & KOMMASETZUNG
+   MODUL A5: SATZBAU & KOMMA
    -------------------------------------------------------------------------- */
 window.SK_DATA.modules.satzbau = {
   id: "satzbau",
-  title: "Satzbau, Satzgefüge & Kommasetzung",
-  kicker: "Grammatik-Säule 5 • Syntax & Interpunktion",
-  description: "Guter Stil entsteht durch abwechslungsreichen Satzbau: Verbinde Hauptsätze (Satzreihe / Parataxe) und Nebensätze (Satzgefüge / Hypotaxe) sicher und setze jedes Komma logisch über die Satzstruktur.",
+  title: "Satzbau & Komma",
+  kicker: "Syntax",
+  description: "Hauptsätze und Nebensätze richtig bauen und wissen, wo ein Komma stehen muss.",
 
   theory: [
+    /* STUFE 1: Einfache Sprache */
     {
       id: "sb-th-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      title: "Hauptsatz vs. Nebensatz erkennen & das Grundgesetz der Kommasetzung",
-      rule: "Einen Hauptsatz (HS) erkennst du daran, dass das gebeugte Verb an Position 2 (in der linken Satzklammer) steht und der Satz allein stehen kann. Einen Nebensatz (NS) erkennst du daran, dass er mit einem Signalwort (weil, dass, wenn, obwohl, der/die/das) beginnt und das gebeugte Verb ganz am ENDE steht. Zwischen Hauptsatz und Nebensatz steht IMMER ein Komma!",
-      probe: "Verb-Positions-Check für das Komma:\nTriffst du auf zwei gebeugte Verben in einem Satz, gibt es zwei Teilsätze! Prüfe, wo der Nebensatz beginnt (am Einleitungswort) und wo er endet (hinter dem gebeugten Verb am Ende) → genau dort stehen die Kommas!",
+      title: "Hauptsatz und Nebensatz: Wo steht das Verb und wo kommt das Komma hin?",
+      rule: "Im Deutschen gibt es zwei Arten von Teilsätzen:\n1. Hauptsatz: Er kann ganz allein stehen. Das Verb steht auf Platz 2 („Ich bleibe heute zu Hause.“).\n2. Nebensatz: Er kann nicht allein stehen und beginnt meist mit einem Signalwort wie weil, dass, wenn, obwohl. Im Nebensatz steht das Verb immer ganz am ENDE („..., weil ich krank bin.“).\nMerke: Zwischen Hauptsatz und Nebensatz steht IMMER ein Komma!",
+      probe: "Der Komma- und Verb-Check:\n• Steht der Hauptsatz vorn? -> Komma vor dem Signalwort (weil, dass, wenn) und Verb ans Ende!\n  „Ich lerne heute, weil wir morgen einen Test schreiben.“\n• Steht der Nebensatz vorn? -> Nach dem Nebensatz-Verb folgt das Komma, und direkt nach dem Komma steht sofort das Verb des Hauptsatzes!\n  „Weil wir morgen einen Test schreiben, lerne ich heute.“",
       table: {
-        headers: ["Bauform", "Reihenfolge & Verbposition", "Kommaregel", "Beispiel"],
+        headers: ["Reihenfolge", "Bauplan", "Beispiel"],
         rows: [
-          ["Einzelner Hauptsatz (HS)", "Vorfeld + Verb (Pos. 2) + Mittelfeld (+ RSK)", "Kein Komma nötig", "Die Schülerin [schreibt] heute eine Bewerbung."],
-          ["Satzgefüge: HS , NS", "HS (Verb Pos. 2) , Einleitungswort ... Verb am Ende.", "Komma VOR dem Einleitungswort", "Sie [bleibt] zu Hause, weil sie starkes Fieber [hat]."],
-          ["Satzgefüge: NS , HS", "Einleitungswort ... Verb (Ende) , Verb (HS) + Subjekt...", "Komma ZWISCHEN den beiden Verben (Verb-Verb-Kontakt!)", "Weil sie starkes Fieber [hat], [bleibt] sie heute zu Hause."]
+          ["Nur ein Hauptsatz", "Subjekt + Verb (Platz 2) + Rest", "Tariq [fährt] heute mit dem Bus."],
+          ["Hauptsatz , Nebensatz", "Hauptsatz , weil / dass / wenn ... + Verb am Ende.", "Tariq [fährt] mit dem Bus, weil es stark [regnet]."],
+          ["Nebensatz , Hauptsatz", "Weil / Wenn ... + Verb , Verb + Subjekt ...", "Weil es stark [regnet], [fährt] Tariq mit dem Bus."]
         ]
       }
     },
+
+    /* STUFE 2: Verständliche Schulsprache */
     {
       id: "sb-th-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
       context: "all",
-      title: "Satzreihe (Parataxe) vs. Satzgefüge (Hypotaxe) & die wichtigsten Nebensatzarten",
-      rule: "Verbindet man zwei gleichrangige Hauptsätze (mit und, oder, aber, denn, sondern), entsteht eine Satzreihe. Verbindet man einen Hauptsatz mit einem untergeordneten Nebensatz, entsteht ein Satzgefüge. Besonders wichtig sind Subjunktorsätze (dass, weil, wenn, obwohl) und Relativsätze (die ein Nomen näher erklären).",
-      probe: "das vs. dass – Die sicherste Probe:\n• Kannst du das Wort durch „dieses / jenes / welches“ ersetzen? → „das“ mit einem s (Artikel oder Relativpronomen).\n• Kannst du es NICHT ersetzen? → „dass“ mit Doppel-s (Subjunktion, leitet einen Inhaltssatz ein).",
+      title: "„das“ oder „dass“ unterscheiden & Relativsätze zur näheren Erklärung",
+      rule: "Nach einem Komma stehen oft die Wörter „das“ oder „dass“. Obwohl sie gleich klingen, haben sie völlig verschiedene Aufgaben:\n• „, dass“ (mit Doppel-s) ist ein Bindewort nach Verben wie sagen, wissen, hoffen, denken („Ich hoffe, dass du kommst“). Man kann es durch kein anderes Wort ersetzen.\n• „, das“ (mit einem s) bezieht sich auf ein sächliches Nomen davor (z. B. das Buch, das Handy, das Kind) und erklärt es genauer. Man nennt diesen Nebensatz Relativsatz.",
+      probe: "Die „welches“-Ersatzprobe für das / dass:\nSetze für das Wort probeweise „welches“ oder „dieses“ ein:\n• „Das Buch, [welches] auf dem Tisch liegt, gehört mir.“ -> Es klappt! Also schreibt man „, das“ mit einem s.\n• „Ich weiß, [*welches] du heute kommst.“ -> Das ergibt keinen Sinn! Also schreibt man „, dass“ mit Doppel-s.",
       table: {
-        headers: ["Nebensatz-Typ", "Einleitung & Funktion", "Komma-Besonderheit", "Beispiel aus Schule & Beruf"],
+        headers: ["Schreibweise", "Ersatzprobe", "Aufgabe im Satz", "Beispiel"],
         rows: [
-          ["Inhaltssatz (dass / ob)", "Subjunktion „dass“ oder „ob“ (oft Objekt-/Subjektsatz)", "Komma vor „dass“ / „ob“", "Die Ärztin betont, dass der Patient viel trinken muss."],
-          ["Kausal-, Konditional-, Konzessivsatz", "weil/da (Grund), wenn/falls (Bedingung), obwohl (Gegengrund)", "Immer durch Komma vom HS getrennt", "Wenn die Temperatur über 38,5 °C steigt, informieren wir den Arzt."],
-          ["Relativsatz (Attributsatz)", "Relativpronomen (der, die, das, dessen, denen, wo)", "Wird oft eingeschoben → Paariges Komma davor UND danach!", "Das Medikament, das gestern verordnet wurde, wirkt bereits."]
+          [", dass (mit ss)", "Nicht durch „welches“ ersetzbar", "Bindewort (leitet einen Inhaltssatz ein)", "Die Lehrerin sagt, dass der Test am Montag stattfindet."],
+          [", das (mit einem s)", "Ersetzbar durch „welches“", "Relativpronomen (bezieht sich auf ein „das-Nomen“)", "Das Handy, das (welches) ich gekauft habe, ist sehr schnell."],
+          ["das (ohne Komma)", "Ersetzbar durch „dieses“", "Artikel vor einem Nomen", "Sie liest das (dieses) spannende Buch."]
         ]
       }
     },
+
+    /* STUFE 3: 2BFS-Niveau (Kommaregeln + Direkte Rede für Typ IV) */
     {
       id: "sb-th-3",
       level: 3,
       tracks: ["2BFS", "BG"],
       context: "all",
-      title: "Infinitivgruppen (um/ohne/anstatt ... zu) & die 4 zentralen Kommaregeln für Prüfungen",
-      rule: "Neben Nebensätzen mit gebeugtem Verb gibt es verkürzte Nebensätze ohne Subjekt: die Infinitivgruppen (Grundform des Verbs mit „zu“ am Ende). In 95 % aller Prüfungsfälle trennt ein Komma die Infinitivgruppe sauber vom Hauptsatz ab!",
-      probe: "Wann MUSS bei „zu + Infinitiv“ ein Komma stehen? (Merkregel: USO-Kette + Verweiswort)\n1. Bei **u**m ... zu, **o**hne ... zu, (**a**n)**s**tatt ... zu (USO) → IMMER Komma!\n2. Wenn die Infinitivgruppe von einem Nomen abhängt (die Pflicht, Handschuhe zu tragen) → IMMER Komma!\n3. Bei einem Verweiswort wie daran, darauf, darüber, es (Er denkt daran, den Puls zu messen) → IMMER Komma!",
+      title: "Die 4 wichtigsten Kommaregeln für die Prüfung & Zeichensetzung der direkten Rede",
+      rule: "Für die Abschlussprüfung (z. B. in der 2BFS) brauchst du vor allem Sicherheit bei vier Kommaregeln: 1. Aufzählungen, 2. Nebensätze (auch eingeschobene Nebensätze mit zwei Kommas!), 3. Infinitivgruppen mit „um ... zu / ohne ... zu / statt ... zu“ und 4. Erklärende Einschübe.\nZudem wird beim Szenischen Schreiben (2BFS Aufgabentyp IV) die korrekte Zeichensetzung der direkten Rede bewertet.",
+      probe: "Komma-Check bei eingeschobenen Nebensätzen und „zu + Infinitiv“:\n• Wird ein Relativsatz mitten in den Hauptsatz eingeschoben, steht davor UND danach ein Komma: „Der Schüler, der sich gut vorbereitet hat, besteht die Prüfung.“\n• Bei um ... zu, ohne ... zu und (an)statt ... zu steht immer ein Komma!",
       table: {
-        headers: ["Kommaregel", "Struktur", "Beispiel mit korrekter Zeichensetzung"],
+        headers: ["Regelbereich", "Bauplan", "Korrektes Beispiel"],
         rows: [
-          ["1. Aufzählung", "Gleichrangige Wörter/Satzglieder ohne und/oder", "Für eine gesunde Ernährung sind Vitamine, Mineralstoffe, Ballaststoffe und Wasser essenziell."],
-          ["2. Nebensatz (vor-, nach- oder zwischengestellt)", "Bei Einschub: Komma am Anfang UND am Ende des Nebensatzes!", "Bewohner, die unter Schluckstörungen leiden, benötigen angedickte Getränke."],
-          ["3. Infinitivgruppe mit zu", "Insb. bei um/ohne/statt...zu, nach Nomen oder Verweiswort", "Die Fachkraft desinfiziert die Hände, um eine Keimübertragung zu verhindern."],
-          ["4. Apposition / Einschub", "Nachgestellter Beisatz im selben Kasus (paariges Komma)", "Frau Berger, die leitende Stationsärztin, bespricht den Therapieplan."]
+          ["1. Eingeschobener Nebensatz", "Hauptsatz-Anfang , Nebensatz , Hauptsatz-Ende.", "Das Projekt, das wir gestern vorgestellt haben, war ein großer Erfolg."],
+          ["2. Infinitivgruppe (um/ohne/statt ... zu)", "Hauptsatz , um / ohne / statt ... zu + Grundform.", "Sie liest den Aufsatz noch einmal durch, um Rechtschreibfehler zu finden."],
+          ["3. Direkte Rede mit vorangestelltem Begleitsatz", "Begleitsatz: „Direkte Rede (. / ! / ?)“", "Die Mutter sagt leise: „Ich möchte noch einmal mit dir reden.“"],
+          ["4. Direkte Rede mit nachgestelltem Begleitsatz", "„Aussagesatz ohne Punkt“, sagt sie. | „Frage?“, fragt er.", "„Was sollen wir da noch reden?“, antwortet Silvia. / „Hör mir bitte zu!“, ruft die Mutter."]
         ]
       }
     },
+
+    /* STUFE 4: BG / Abitur */
     {
       id: "sb-th-4",
       level: 4,
       tracks: ["BG"],
       context: "all",
-      title: "Syntaktische Stilistik im Abitur: Parataxe vs. Hypotaxe analysieren & gezielt einsetzen",
-      rule: "In der Textanalyse (BG / Abitur) untersuchst du den Satzbau als bewusstes Gestaltungsmittel eines Autors. Im eigenen Schreiben nutzt du ein ausgewogenes Satzgefüge (Hypotaxe), um logische Hierarchien (Grund – Folge, These – Einschränkung) präzise abzubilden, ohne unübersichtliche Schachtelsätze zu bauen.",
-      probe: "Nebensatz-Bestimmung auf zwei Ebenen (Abitur-Standard):\n1. Nach der **Form** (Wie ist er eingeleitet?): Subjunktorsatz, Relativsatz, indirekter Fragesatz, uneingeleiteter Nebensatz, Infinitiv- oder Partizipialsatz.\n2. Nach der **Funktion / dem Satzgliedwert** (Welches Satzglied ersetzt er im Hauptsatz?): Subjektsatz, Objektsatz, Adverbialsatz (kausal, final, konzessiv...), Attributsatz.",
+      title: "Syntaktische Stilistik im Abitur: Parataxe, Hypotaxe, Ellipse, Inversion & Satzgliedwert von Nebensätzen",
+      rule: "In der literarischen Interpretation und der Sachtextanalyse (2BFS & BG Abitur) wird der Satzbau als zentrales Gestaltungsmittel untersucht. Zudem lassen sich Nebensätze auf zwei Ebenen klassifizieren: nach ihrer Einleitungsform (Subjunktorsatz, Relativsatz, indirekter Fragesatz, Infinitivsatz) und nach ihrer syntaktischen Funktion als Satzglied (Subjektsatz, Objektsatz, Adverbialsatz, Attributsatz).",
+      probe: "Wirkungsanalyse syntaktischer Figuren in Prüfungen:\n• Parataxe (Satzreihe aus kurzen Hauptsätzen) -> wirkt sachlich-nüchtern, dynamisch, gehetzt oder eindringlich.\n• Hypotaxe (komplexes Satzgefüge aus Haupt- und Nebensätzen) -> wirkt abwägend, gedanklich komplex, argumentativ differenziert.\n• Ellipse (unvollständiger Satz ohne Verb) -> betont Schlagworte, drückt unmittelbare Emotionalität oder innere Unruhe aus.\n• Inversion (Abweichung von der gewohnten Wortstellung) -> hebt das umgestellte Satzglied besonders hervor.",
       table: {
-        headers: ["Stilbegriff", "Grammatisches Merkmal", "Wirkung in Literatur & Sachtext", "Eigenes Schreiben (Erörterung / Analyse)"],
+        headers: ["Syntaktischer Begriff", "Bauform & Merkmal", "Wirkung in Literatur & Sachtext"],
         rows: [
-          ["Parataxe (Satzreihe)", "Kurze, aneinandergereihte Hauptsätze", "Drastisch, dynamisch, nüchtern-sachlich, eindringlich oder hektisch", "Für pointierte Thesen am Absatzbeginn oder klare Fazits nutzen"],
-          ["Hypotaxe (Satzgefüge)", "Über- und Unterordnung von Haupt- und Nebensätzen", "Reflektiert, argumentativ differenziert, komplex, abwägend", "Optimal für Begründungen (da, weil), Einräumungen (obgleich) und Folgen (sodass)"],
-          ["Parenthese (Einschub)", "Gedankenstriche oder Klammern unterbrechen den Satzfluss", "Betonung eines Zusatzgedankens oder kritischer Kommentar", "Sparsam zur präzisen Erläuterung von Fachbegriffen einsetzen"]
+          ["Parataxe (Satzreihe)", "Aneinanderreihung gleichrangiger Hauptsätze", "Unmittelbarkeit, hohes Erzähltempo, Schlaglichter oder innere Anspannung"],
+          ["Hypotaxe (Satzgefüge)", "Über- und Unterordnung von Haupt- und Nebensätzen", "Logische Verknüpfung (Ursache-Folge, Einräumung), Reflexionstiefe"],
+          ["Ellipse", "Auslassung von Satzteilen (meist des finiten Verbs)", "Verdichtung, Atemlosigkeit, umgangssprachliche Authentizität („Tot. Ohne das kleinste Unkraut.“)"],
+          ["Inversion", "Herausstellung eines Satzglieds entgegen der Normalwortstellung", "Rhythmische und inhaltliche Betonung (häufig in der Lyrik: „Warum versuchen zu ergründen die Welt?“)"],
+          ["Subjekt- / Objektsatz vs. Attributsatz", "Nebensatz vertritt das Subjekt/Objekt (Wer/Wen?) oder bestimmt ein Nomen näher (Welcher?)", "Subjekt-/Objektsatz („Dass er fehlt, fällt auf“) vs. Attributsatz („Die Frage, die uns bewegt,...“)"]
         ]
       }
     }
@@ -317,11 +333,11 @@ window.SK_DATA.modules.satzbau = {
       id: "sb-ex-1",
       level: 1,
       tracks: ["VABO", "AVDual"],
-      context: "alltag",
+      context: "all",
       type: "choice_task",
-      title: "Hauptsatz und Nebensatz richtig verbinden",
-      prompt: "In welchem Satz stimmen Verbstellung (Verb am Ende des Nebensatzes!) und Kommasetzung?",
-      hint: "Nach „weil“ beginnt ein Nebensatz: Vor „weil“ steht ein Komma, und das gebeugte Verb wandert ganz ans Satzende!",
+      title: "Hauptsatz und Nebensatz mit „weil“ richtig verbinden",
+      prompt: "In welchem Satz stehen das Komma und das Verb an der richtigen Stelle?",
+      hint: "Vor „weil“ steht ein Komma. Im Nebensatz mit „weil“ wandert das Verb ganz ans Ende!",
       options: [
         "Er kommt heute zehn Minuten später, weil der Bus hatte Verspätung.",
         "Er kommt heute zehn Minuten später, weil der Bus Verspätung hatte.",
@@ -329,73 +345,86 @@ window.SK_DATA.modules.satzbau = {
         "Er kommt heute zehn Minuten später weil, der Bus Verspätung hatte."
       ],
       answer: "Er kommt heute zehn Minuten später, weil der Bus Verspätung hatte.",
-      explanation: "Im Nebensatz mit „weil“ muss das gebeugte Verb „hatte“ ganz am Ende stehen. Steht der Nebensatz vorn, müsste es heißen: „Weil der Bus Verspätung hatte, kommt er heute zehn Minuten später.“"
+      explanation: "Vor „weil“ steht das Komma, und das Verb „hatte“ steht im Nebensatz ganz am Ende."
     },
     {
       id: "sb-ex-2",
       level: 2,
       tracks: ["VABO", "AVDual", "2BFS"],
-      context: "pflege",
+      context: "all",
       type: "cloze_task",
-      title: "„das“ oder „dass“ & Kommasetzung im Fachkontext",
-      prompt: "Wähle an jeder Stelle die richtige Schreibweise („das“ oder „dass“) und die korrekte Kommasetzung!",
-      hint: "Ersatzprobe: Kannst du „welches“ oder „dieses“ einsetzen → „das“ (Relativpronomen/Artikel). Leitet es einen Inhaltssatz nach Verben des Sagens/Denkens/Wissens ein → „, dass“.",
+      title: "„, das“ oder „, dass“ mit der Ersatzprobe entscheiden",
+      prompt: "Wähle an jeder Stelle die richtige Form aus. Nutze den Test: Kannst du „welches“ einsetzen -> „, das“ (mit einem s). Geht das nicht -> „, dass“ (mit Doppel-s).",
+      hint: "Bezieht sich das Wort auf ein Nomen davor (z. B. das Praktikum, das Buch) -> „, das“ (welches).",
       items: [
         {
-          textBefore: "1. Die Ernährungsberaterin erklärt",
+          textBefore: "1. Der Schüler hofft",
           options: [", dass", ", das", " dass (ohne Komma)"],
           answer: ", dass",
-          textAfter: "der Körper täglich ausreichend Flüssigkeit benötigt."
+          textAfter: "er für seinen Aufsatz eine gute Note bekommt."
         },
         {
-          textBefore: "2. Das Vollkornbrot",
+          textBefore: "2. Das Praktikum",
           options: [", das", ", dass", " das (ohne Komma)"],
           answer: ", das",
-          textAfter: "viele Ballaststoffe enthält, sättigt besonders lange."
+          textAfter: "zwei Wochen dauerte, hat mir sehr gut gefallen."
         },
         {
-          textBefore: "3. Nach dem eingeschobenen Relativsatz „, das viele Ballaststoffe enthält,“ steht ein schließendes Komma, weil",
-          options: ["der Hauptsatz („Das Vollkornbrot ... sättigt besonders lange“) danach weitergeht", "vor jedem Verb ein Komma steht", "nach Nomen immer ein Komma steht"],
-          answer: "der Hauptsatz („Das Vollkornbrot ... sättigt besonders lange“) danach weitergeht",
+          textBefore: "3. Nach dem eingeschobenen Satz „, das zwei Wochen dauerte,“ steht ein zweites Komma, weil",
+          options: ["der Hauptsatz („Das Praktikum ... hat mir sehr gut gefallen“) danach weitergeht", "vor jedem Verb ein Komma steht", "nach jedem Nomen ein Komma steht"],
+          answer: "der Hauptsatz („Das Praktikum ... hat mir sehr gut gefallen“) danach weitergeht",
           textAfter: "."
         }
       ],
-      explanation: "1. „, dass“ ist eine Subjunktion (Inhaltssatz/Objektsatz). 2. „, das“ ist ein Relativpronomen, das sich auf „Das Vollkornbrot“ bezieht (Probe: „welches viele Ballaststoffe enthält“). 3. Eingeschobene Nebensätze werden immer paarig durch zwei Kommas eingeschlossen."
+      explanation: "1. Nach „hofft“ folgt das Bindewort „, dass“. 2. „, das“ bezieht sich auf „Das Praktikum“ (Probe: „Das Praktikum, welches zwei Wochen dauerte,...“). 3. Ein eingeschobener Nebensatz wird immer vorne und hinten mit einem Komma abgetrennt."
     },
     {
       id: "sb-ex-3",
       level: 3,
       tracks: ["2BFS", "BG"],
-      context: "pflege",
-      type: "choice_task",
-      title: "Kommasetzung bei Infinitivgruppen und eingeschobenen Nebensätzen",
-      prompt: "Welcher der vier Sätze aus einer Sachtextanalyse zur Gesundheitsförderung ist bei der Kommasetzung **vollständig fehlerfrei**?",
-      hint: "Achte auf 1. den eingeschobenen Relativsatz (Komma am Anfang UND am Ende!) und 2. die Infinitivgruppe mit „um ... zu“.",
-      options: [
-        "Jugendliche, die regelmäßig Sport treiben stärken ihr Herz-Kreislauf-System, um langfristig gesund zu bleiben.",
-        "Jugendliche, die regelmäßig Sport treiben, stärken ihr Herz-Kreislauf-System, um langfristig gesund zu bleiben.",
-        "Jugendliche die regelmäßig Sport treiben, stärken ihr Herz-Kreislauf-System um langfristig gesund, zu bleiben.",
-        "Jugendliche, die regelmäßig Sport treiben, stärken ihr Herz-Kreislauf-System um, langfristig gesund zu bleiben."
+      context: "all",
+      type: "cloze_task",
+      title: "Kommasetzung und direkte Rede für die 2BFS-Prüfung",
+      prompt: "Wähle die Sätze mit der richtigen Kommasetzung und den korrekten Zeichen der direkten Rede (für das Szenische Schreiben in Aufgabentyp IV).",
+      hint: "Denke an das schließende Komma nach eingeschobenen Relativsätzen, das Komma vor „um ... zu“ und die Anführungszeichen bei der direkten Rede.",
+      items: [
+        {
+          textBefore: "1. Eingeschobener Relativsatz + Infinitivgruppe: „Schülerinnen und Schüler, die ihren Aufsatz am Ende gründlich durchlesen",
+          options: [", finden Flüchtigkeitsfehler rechtzeitig, um Punkteabzüge zu vermeiden.“", " finden Flüchtigkeitsfehler rechtzeitig, um Punkteabzüge zu vermeiden.“", ", finden Flüchtigkeitsfehler rechtzeitig um Punkteabzüge, zu vermeiden.“"],
+          answer: ", finden Flüchtigkeitsfehler rechtzeitig, um Punkteabzüge zu vermeiden.“",
+          textAfter: ""
+        },
+        {
+          textBefore: "2. Direkte Rede mit vorangestelltem Begleitsatz und Regieanweisung: Welche Zeichensetzung ist richtig?",
+          options: ["Silvia (leise): „Mama, schau doch in den Garten.“", "Silvia (leise) „Mama, schau doch in den Garten“.", "Silvia (leise): Mama, schau doch in den Garten."],
+          answer: "Silvia (leise): „Mama, schau doch in den Garten.“",
+          textAfter: ""
+        },
+        {
+          textBefore: "3. Direkte Rede (Aussagesatz) mit nachgestelltem Begleitsatz: Welche Zeichensetzung ist richtig?",
+          options: ["„Jetzt ist damit endgültig Schluss“, sagte die Mutter.", "„Jetzt ist damit endgültig Schluss.“ sagte die Mutter.", "„Jetzt ist damit endgültig Schluss,“ sagte die Mutter."],
+          answer: "„Jetzt ist damit endgültig Schluss“, sagte die Mutter.",
+          textAfter: ""
+        }
       ],
-      answer: "Jugendliche, die regelmäßig Sport treiben, stärken ihr Herz-Kreislauf-System, um langfristig gesund zu bleiben.",
-      explanation: "Der eingeschobene Relativsatz „, die regelmäßig Sport treiben,“ muss durch zwei Kommas (vor „die“ und nach „treiben“) vom Hauptsatz abgetrennt werden. Zudem wird die finale Infinitivgruppe vor „um ... zu bleiben“ mit einem Komma abgetrennt."
+      explanation: "1. Nach „durchlesen“ schließt das zweite Komma den Relativsatz ab; vor „um ... zu vermeiden“ steht das Komma für die Infinitivgruppe. 2. Nach dem Begleitsatz folgt ein Doppelpunkt, dann „Satz.“ 3. Folgt der Begleitsatz nach einem Aussagesatz, entfällt der Punkt in der Rede und das Komma steht NACH den schließenden Anführungszeichen."
     },
     {
       id: "sb-ex-4",
       level: 4,
       tracks: ["BG"],
-      context: "pflege",
+      context: "all",
       type: "token_classify",
-      title: "Nebensätze nach Form und Satzgliedfunktion bestimmen",
-      prompt: "Bestimme für die drei Nebensätze/Infinitivkonstruktionen jeweils ihre genaue syntaktische Funktion (Satzgliedwert) im Satzgefüge.",
-      sentence: "(1) Dass frühkindliche Bindung die emotionale Entwicklung prägt, belegen zahlreiche Studien, (2) die in der Entwicklungspsychologie durchgeführt wurden, (3) indem man Eltern-Kind-Interaktionen über Jahre beobachtete.",
-      hint: "(1) Wer oder was wird durch Studien belegt (bzw. Wen oder was belegen Studien)? (2) Welches Wort wird durch „die ... durchgeführt wurden“ näher beschrieben? (3) Wie / Auf welche Weise wurden sie durchgeführt?",
+      title: "Syntaktische Gestaltungsmittel und Nebensatzfunktionen bestimmen",
+      prompt: "Bestimme die syntaktische Funktion bzw. das vorliegende Satzbau-Stilmittel in den folgenden Beispielen aus Prüfungs- und Literaturtexten.",
+      sentence: "(1) „Zwei Wochen später war alles verdorrt. Tot. Ohne das kleinste Unkraut.“ | (2) „Warum versuchen zu ergründen die Welt?“ | (3) „Dass Sprache das Denken prägt, betonen zahlreiche Studien, die den Sprachwandel untersuchen.“",
+      hint: "(1) Unvollständige Sätze ohne Verb? (2) Umstellung der gewohnten Wortfolge im Gedicht? (3) Welche Rolle spielt der dass-Satz zu „betonen“?",
       tokens: [
-        { word: "(1) Dass frühkindliche Bindung ... prägt", options: ["Objektsatz (Inhaltssatz im Vorfeld: Wen oder was belegen Studien?)", "Kausalsatz (Adverbialsatz des Grundes)", "Attributsatz (Relativsatz)", "Lokalsatz"], answer: "Objektsatz (Inhaltssatz im Vorfeld: Wen oder was belegen Studien?)" },
-        { word: "(2) die in der Entwicklungspsychologie durchgeführt wurden", options: ["Attributsatz (Relativsatz zum Bezugsnomen „Studien“)", "Subjektsatz", "Konzessivsatz", "Finalsatz"], answer: "Attributsatz (Relativsatz zum Bezugsnomen „Studien“)" },
-        { word: "(3) indem man Eltern-Kind-Interaktionen ... beobachtete", options: ["Modalsatz / Instrumentalsatz (Adverbialsatz der Art & Weise: Wie/Wodurch?)", "Konzessivsatz (Gegengrund)", "Attributsatz", "Subjektsatz"], answer: "Modalsatz / Instrumentalsatz (Adverbialsatz der Art & Weise: Wie/Wodurch?)" }
+        { word: "(1) „Tot. Ohne das kleinste Unkraut.“", options: ["Ellipse (Auslassung des Verbs zur eindringlichen Betonung)", "Hypotaxe (verschachteltes Satzgefüge)", "Inversion", "Relativsatz"], answer: "Ellipse (Auslassung des Verbs zur eindringlichen Betonung)" },
+        { word: "(2) „Warum versuchen zu ergründen die Welt?“", options: ["Inversion (Abweichung von der Normalwortstellung zur Hervorhebung)", "Parataxe", "Objektsatz", "Apposition"], answer: "Inversion (Abweichung von der Normalwortstellung zur Hervorhebung)" },
+        { word: "(3) „Dass Sprache das Denken prägt,...“", options: ["Objektsatz (Inhaltssatz im Vorfeld: Wen oder was betonen Studien?)", "Attributsatz (Relativsatz)", "Kausalsatz (Adverbialsatz des Grundes)", "Ellipse"], answer: "Objektsatz (Inhaltssatz im Vorfeld: Wen oder was betonen Studien?)" }
       ],
-      explanation: "(1) Der vorangestellte dass-Satz vertritt das Akkusativobjekt zu „belegen“ (Wen oder was belegen zahlreiche Studien?). (2) Der Relativsatz „die ... durchgeführt wurden“ ist ein Attributsatz zum Nomen „Studien“. (3) Der mit „indem“ eingeleitete Nebensatz gibt die Methode / Art und Weise an (Modal-/Instrumentalsatz)."
+      explanation: "(1) „Tot.“ und „Ohne das kleinste Unkraut.“ sind Ellipsen (Sätze ohne finites Verb), die das Entsetzen über die Zerstörung schlaglichtartig betonen. (2) In „zu ergründen die Welt“ liegt eine Inversion vor (das Akkusativobjekt „die Welt“ steht hinter dem Infinitiv). (3) Der vorangestellte dass-Satz vertritt das Akkusativobjekt zum Verb „betonen“."
     }
   ]
 };

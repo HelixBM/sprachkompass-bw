@@ -16,51 +16,51 @@ window.SK_DATA.modules.aufsatztrainer = {
 
   genres: [
     /* ======================================================================
-       STUFE 1: VABO & Grundlagen
+       STUFE 1: VABO & Grundlagen (Einfache, klare Sprache)
        ====================================================================== */
     {
       id: "vabo-nachricht",
       level: 1,
       tracks: ["VABO", "AVDual"],
       context: "all",
-      badgeTrack: "VABO • Sprachstand A2/B1",
-      title: "1. Offizielle E-Mail, Krankmeldung & Formular",
-      examRelevance: "VABO-Sprachstandserhebung & Alltagskorrespondenz: Formelle Nachrichten und Entschuldigungen höflich und vollständig verfassen.",
+      badgeTrack: "VABO • Grundlagen",
+      title: "1. Offizielle E-Mail & Krankmeldung schreiben",
+      examRelevance: "Eine höfliche E-Mail oder Entschuldigung an die Schule oder den Praktikumsbetrieb schreiben.",
       profile: {
-        tempus: "Präsens (Gegenwart); für Vergangenes: Perfekt („Ich habe gestern Fieber bekommen“)",
-        stil: "Höflich, sachlich, Sie-Form (Anredepronomen großgeschrieben: „Sie“, „Ihnen“, „Ihr“)",
-        umfang: "Betreffzeile, förmliche Anrede, kurzer Hauptteil (Grund + weiteres Vorgehen), Grußformel mit Namen"
+        tempus: "Gegenwart (Präsens: „ich bin krank“); für Gestern: 2. Vergangenheit (Perfekt: „ich habe Fieber bekommen“)",
+        stil: "Höflich und sachlich in der Sie-Form („Sie“, „Ihnen“ und „Ihr“ werden immer großgeschrieben)",
+        umfang: "Betreffzeile, Anrede, kurzer Text mit Grund, Gruß und Name"
       },
       rules: [
-        "Aussagekräftige Betreffzeile ohne Punkt am Ende formulieren (z. B. „Krankmeldung Samira Al-Mansoor, Klasse VABO 1“).",
-        "Höfliche Anrede mit Komma abschließen („Sehr geehrte Frau Müller,“) – danach wird das erste Wort des Satzes kleingeschrieben!",
-        "Alle W-Fragen klären: Wer fehlt? Wann / wie lange? Warum? Wann wird das Attest bzw. die Entschuldigung nachgereicht?",
-        "Förmliche Grußformel ohne Satzzeichen („Mit freundlichen Grüßen“) und darunter Vor- und Nachname."
+        "Schreibe oben in die Betreffzeile kurz hinein, worum es geht (z. B. „Krankmeldung Samira Al-Mansoor, Klasse VABO 1“).",
+        "Beginne mit einer höflichen Anrede und einem Komma („Sehr geehrte Frau Müller,“). Nach dem Komma schreibst du das erste Wort im nächsten Satz klein!",
+        "Beantworte kurz die wichtigsten Fragen: Wer ist krank? Seit wann / wie lange? Wann bringst du die Entschuldigung oder das Attest vom Arzt mit?",
+        "Schreibe am Ende den Gruß „Mit freundlichen Grüßen“ (ohne Punkt und ohne Komma) und darunter deinen Vor- und Nachnamen."
       ],
       structureTable: {
-        headers: ["Bauteil", "Anforderung & Funktion", "Formulierungshilfen / Textbausteine"],
+        headers: ["Teil der E-Mail", "Worauf musst du achten?", "Satzbausteine zum Abschreiben"],
         rows: [
-          ["Betreffzeile", "Stichwortartig ohne Punkt", "Krankmeldung [Vorname Nachname], Klasse [X] / Anfrage wegen eines Praktikumsplatzes"],
-          ["Anrede", "Förmliche Anrede + Komma", "Sehr geehrte Frau [Name], / Sehr geehrter Herr [Name],"],
-          ["Einleitung & Grund", "Direkt das Anliegen nennen (erster Buchstabe klein nach dem Anrede-Komma)", "leider kann ich heute, am [Datum], nicht am Unterricht teilnehmen, da ich starkes Fieber habe."],
-          ["Weiteres Vorgehen", "Arztbesuch / Nachreichen der Bescheinigung ankündigen", "Ich habe heute Vormittag einen Termin beim Arzt. Die Bescheinigung reiche ich umgehend nach."],
-          ["Schluss & Gruß", "Dank + Grußformel + voller Name", "Ich bitte um Ihr Verständnis. Mit freundlichen Grüßen [Vorname Nachname]"]
+          ["Betreffzeile", "Kurz schreiben, worum es geht (ohne Punkt)", "Krankmeldung [Vorname Nachname], Klasse [X]"],
+          ["Anrede", "Höfliche Anrede + Komma am Ende", "Sehr geehrte Frau [Name], / Sehr geehrter Herr [Name],"],
+          ["Erster Satz (Grund)", "Nach dem Komma der Anrede klein weiterschreiben!", "leider kann ich heute, am [Datum], nicht in die Schule kommen, weil ich krank bin."],
+          ["Weiteres Vorgehen", "Sagen, wann die Bescheinigung kommt", "Ich gehe heute zum Arzt. Die Entschuldigung bringe ich mit, sobald ich wieder gesund bin."],
+          ["Schluss & Gruß", "Freundlicher Gruß + Vor- und Nachname", "Vielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\n[Vorname Nachname]"]
         ]
       },
       styleComparisons: [
         {
-          aspect: "Krankmeldung an die Klassenlehrkraft",
+          aspect: "Krankmeldung an die Lehrerin",
           weak: "Hallo Frau Schmidt, ich komme heute nicht in Schule weil bin krank. Bis morgen! Ali",
-          strong: "Sehr geehrte Frau Schmidt,\nleider kann ich heute, am 12. November, nicht zum Unterricht kommen, da ich erkältet bin und Fieber habe. Die Entschuldigung bringe ich morgen mit.\nMit freundlichen Grüßen\nAli Yilmaz",
-          reason: "Offizielle Nachrichten an Lehrkräfte oder Betriebe verlangen die Sie-Form, vollständige Nebensätze mit Verbendstellung („da ich erkältet bin“) und eine förmliche Grußformel."
+          strong: "Sehr geehrte Frau Schmidt,\nleider kann ich heute, am 12. November, nicht zum Unterricht kommen, weil ich erkältet bin und Fieber habe. Die Entschuldigung bringe ich morgen mit.\nMit freundlichen Grüßen\nAli Yilmaz",
+          reason: "In einer E-Mail an Lehrkräfte oder Betriebe schreibt man höflich mit „Sehr geehrte...“, setzt im Nebensatz mit „weil“ das Verb ans Ende und schließt mit „Mit freundlichen Grüßen“."
         }
       ],
       checklist: [
-        "Steht oben eine aussagekräftige Betreffzeile (ohne Punkt)?",
-        "Ist die Anrede höflich formuliert („Sehr geehrte/r ...“) und steht dahinter ein Komma?",
-        "Ist das erste Wort nach der Anrede kleingeschrieben (sofern es kein Nomen ist)?",
-        "Sind die Höflichkeitspronomen „Sie“, „Ihnen“ und „Ihr“ durchgehend großgeschrieben?",
-        "Steht am Ende „Mit freundlichen Grüßen“ mit Vor- und Nachnamen?"
+        "Steht oben eine klare Betreffzeile mit deinem Namen?",
+        "Beginnt die Nachricht mit „Sehr geehrte Frau ... / Sehr geehrter Herr ...“ und einem Komma?",
+        "Ist das erste Wort nach der Anrede kleingeschrieben?",
+        "Hast du „Sie“ und „Ihr“ großgeschrieben?",
+        "Steht am Ende „Mit freundlichen Grüßen“ und dein voller Name?"
       ]
     },
 
@@ -70,47 +70,47 @@ window.SK_DATA.modules.aufsatztrainer = {
       tracks: ["VABO", "AVDual"],
       context: "all",
       badgeTrack: "VABO & AVDual • Beschreiben",
-      title: "2. Vorgangs- und Ablaufbeschreibung",
-      examRelevance: "VABO & AVDual: Einen wiederkehrenden Arbeits- oder Alltagsablauf so präzise beschreiben, dass ihn jede Person fehlerfrei ausführen kann.",
+      title: "2. Vorgangsbeschreibung (Einen Ablauf Schritt für Schritt erklären)",
+      examRelevance: "Einen Ablauf aus dem Alltag, der Küche oder der Werkstatt so genau erklären, dass ihn jeder nachmachen kann.",
       profile: {
-        tempus: "Präsens (Gegenwart) – da der Vorgang allgemeingültig und jederzeit wiederholbar ist",
-        stil: "Sachlich, präzise, chronologisch geordnet, unpersönlich („man“ oder Passiv „wird + Partizip II“)",
-        umfang: "Überschrift, Material-/Zutatenliste, Hauptteil in zeitlicher Reihenfolge, Schlusssatz"
+        tempus: "Gegenwart (Präsens: „man schneidet“, „man wäscht“) – weil die Anleitung immer gilt",
+        stil: "Sachlich, genau und in der richtigen Reihenfolge (mit „man“)",
+        umfang: "Überschrift, Liste der benötigten Dinge, Schritte in der richtigen Reihenfolge, Schlusssatz"
       },
       rules: [
-        "Benötigte Materialien, Werkzeuge oder Zutaten vorab vollständig auflisten.",
-        "Strikte zeitliche Reihenfolge (Chronologie) der Einzelschritte einhalten.",
-        "Abwechslungsreiche temporale Satzanfänge nutzen: „Zuerst“, „Danach“, „Anschließend“, „Nun“, „Währenddessen“, „Abschließend“.",
-        "Genaue Verben statt „machen“ oder „tun“ verwenden (z. B. „abwiegen, schälen, zerkleinern, erhitzen, befestigen, prüfen“)."
+        "Schreibe zuerst als Liste auf, welche Dinge, Werkzeuge oder Zutaten man braucht.",
+        "Erkläre die Schritte genau in der Reihenfolge, in der man sie nacheinander macht.",
+        "Beginne nicht jeden Satz mit „Dann“! Nutze verschiedene Satzanfänge: „Zuerst“, „Danach“, „Als Nächstes“, „Anschließend“, „Zum Schluss“.",
+        "Verwende genaue Tuwörter (Verben) wie „waschen, schälen, schneiden, mischen, prüfen“ statt immer nur „machen“ oder „tun“."
       ],
       structureTable: {
-        headers: ["Abschnitt", "Inhalt & Merkmale", "Formulierungshilfen / Redemittel"],
+        headers: ["Abschnitt", "Was gehört hinein?", "Hilfreiche Satzanfänge"],
         rows: [
-          ["1. Überschrift", "Nennt den genauen Vorgang", "Vorgangsbeschreibung: ..."],
-          ["2. Material / Vorbereitung", "Vollständige Auflistung aller Hilfsmittel", "Für diesen Vorgang benötigt man: ... / Vor Beginn legt man folgende Materialien bereit: ..."],
-          ["3. Hauptteil (Schritte)", "Schritt-für-Schritt-Erklärung im Präsens", "Zuerst ... / Im nächsten Schritt wird ... / Anschließend ... / Dabei ist darauf zu achten, dass ..."],
-          ["4. Abschluss & Kontrolle", "Ergebnis prüfen, Arbeitsplatz aufräumen", "Zum Schluss kontrolliert man das Ergebnis und räumt den Arbeitsplatz auf."]
+          ["1. Überschrift", "Sagt klar, was gemacht wird", "Anleitung: Wie man ... zubereitet / repariert"],
+          ["2. Was man braucht", "Liste aller Werkzeuge oder Zutaten", "Für diese Aufgabe braucht man: ..."],
+          ["3. Die Schritte", "Schritt für Schritt in der Gegenwart (Präsens) erklären", "Zuerst legt man ... bereit. / Danach ... / Als Nächstes ... / Anschließend ... / Dabei muss man darauf achten, dass ..."],
+          ["4. Schluss", "Ergebnis prüfen und aufräumen", "Zum Schluss prüft man das Ergebnis und räumt den Arbeitsplatz sauber auf."]
         ]
       },
       styleComparisons: [
         {
-          aspect: "Satzanfänge und treffende Verben in einer Ablaufbeschreibung",
+          aspect: "Verschiedene Satzanfänge und genaue Verben nutzen",
           weak: "Dann macht man die Kartoffeln sauber. Dann tut man sie schälen. Dann macht man sie in kleine Stücke und tut sie in den Topf rein.",
-          strong: "Zuerst wäscht man die Kartoffeln gründlich unter fließendem Wasser ab. Anschließend werden sie mit einem Sparschäler geschält, in gleichmäßige Würfel geschnitten und in den Topf gegeben.",
-          reason: "Statt der Wiederholung von „Dann macht/tut man“ sorgen temporale Adverbien („Zuerst“, „Anschließend“), Passivformen („werden geschält“) und präzise Verben für eine klare Anleitung."
+          strong: "Zuerst wäscht man die Kartoffeln gründlich unter fließendem Wasser ab. Danach schält man sie mit einem Schäler. Anschließend schneidet man die Kartoffeln in kleine Würfel und gibt sie in den Topf.",
+          reason: "Durch die Satzanfänge „Zuerst – Danach – Anschließend“ und genaue Verben („wäscht ab, schält, schneidet, gibt“) versteht jeder sofort, was zu tun ist."
         }
       ],
       checklist: [
-        "Sind zu Beginn alle benötigten Materialien vollständig aufgelistet?",
-        "Ist der gesamte Text im Präsens (Gegenwart) geschrieben?",
-        "Stimmt die zeitliche Reihenfolge der Schritte ohne Gedankensprünge?",
-        "Wurden abwechslungsreiche Satzanfänge statt „Und dann“ verwendet?",
-        "Wurden genaue Verben statt „machen“ oder „tun“ eingesetzt?"
+        "Steht am Anfang eine Liste mit allen benötigten Dingen oder Zutaten?",
+        "Ist der ganze Text in der Gegenwart (Präsens) geschrieben?",
+        "Stimmt die Reihenfolge der einzelnen Schritte?",
+        "Hast du verschiedene Satzanfänge (Zuerst, Danach, Anschließend, Zum Schluss) benutzt?",
+        "Hast du genaue Verben statt „machen“ und „tun“ verwendet?"
       ]
     },
 
     /* ======================================================================
-       STUFE 2: AVDual / Hauptschulabschluss BW & Grundlagen 2BFS
+       STUFE 2: AVDual / Hauptschulabschluss BW & Einstieg 2BFS
        ====================================================================== */
     {
       id: "avdual-bericht",
@@ -119,42 +119,42 @@ window.SK_DATA.modules.aufsatztrainer = {
       context: "all",
       badgeTrack: "AVDual • Hauptschulabschluss BW",
       title: "3. Sachlicher Bericht (Unfall- und Praktikumsbericht)",
-      examRelevance: "Prüfungs- und Praxisformat im AVDual (HSA): Wahrheitsgemäße, knappe und streng sachliche Information über ein vergangenes Ereignis.",
+      examRelevance: "Wichtige Textart für den Hauptschulabschluss (AVDual) und den Beruf: Sachlich und wahrheitsgemäß über ein vergangenes Ereignis berichten.",
       profile: {
-        tempus: "Präteritum (1. Vergangenheit: „ereignete sich, stürzte, informierte“); für Vorzeitiges: Plusquamperfekt („Nachdem er ausgerutscht war...“)",
-        stil: "Streng sachlich, objektiv, keine Gefühle, keine Vermutungen, keine wörtliche Rede",
-        umfang: "Beantwortung aller 6 W-Fragen (Wer? Wann? Wo? Was? Wie? Warum?) + Welche Folgen?"
+        tempus: "1. Vergangenheit (Präteritum: „passierte, stürzte, rief“); für Dinge, die noch früher passiert waren: Vorvergangenheit (Plusquamperfekt: „hatte vergessen, war ausgelaufen“)",
+        stil: "Streng sachlich: keine eigenen Gefühle, keine Übertreibungen und keine wörtliche Rede",
+        umfang: "Beantwortet alle W-Fragen: Wer? Wann? Wo? Was? Wie? Warum? Welche Folgen?"
       },
       rules: [
-        "Einleitungssatz: Beantwortet sofort die vier Grundfragen Wer? Wann? Wo? Was ist im Kern passiert?",
-        "Hauptteil: Schildert den genauen Hergang (Wie?) und die Ursache (Warum?) in streng chronologischer Reihenfolge.",
-        "Zeitform Präteritum konsequent durchhalten; was zeitlich noch davor lag (Vorgeschichte), steht im Plusquamperfekt.",
-        "Schluss: Nennt die Folgen (Verletzungen, Sachschaden, eingeleitete Maßnahmen wie Erste Hilfe).",
-        "Verboten im Sachbericht: Ausschmückungen („plötzlich, zum Glück, schrecklich“), direkte Rede und Spekulationen."
+        "Der erste Satz (Einleitung): Beantwortet sofort kurz die vier Fragen Wann? Wo? Wer? Was ist passiert?",
+        "Der Hauptteil: Erklärt Schritt für Schritt in der richtigen zeitlichen Reihenfolge, WIE und WARUM der Vorfall passiert ist.",
+        "Schreibe den Bericht in der 1. Vergangenheit (Präteritum). Nur wenn du erwähnst, was schon VOR dem Unfall passiert war, nutzt du die Vorvergangenheit mit „hatte / war“ (Plusquamperfekt).",
+        "Der Schluss: Nennt die Folgen (z. B. Verletzung, Schaden) und was danach getan wurde (z. B. Erste Hilfe, Arzt gerufen).",
+        "Lass Gefühls- und Spannungswörter („plötzlich, zum Glück, schrecklich, total“) sowie wörtliche Rede („Au!“) komplett weg!"
       ],
       structureTable: {
-        headers: ["Bauteil", "Beantwortete W-Fragen", "Formulierungshilfen (Präteritum & Sachstil)"],
+        headers: ["Teil des Berichts", "Welche W-Fragen werden beantwortet?", "Satzbausteine für den Bericht"],
         rows: [
-          ["Einleitung", "Wann? Wo? Wer? Was? (Überblick)", "Am [Datum] ereignete sich gegen [Uhrzeit] Uhr in [Ort] ein Unfall, bei dem [Person] verletzt wurde."],
-          ["Hauptteil 1: Vorgeschichte", "Was war unmittelbar zuvor geschehen? (Plusquamperfekt)", "Nachdem auf dem Boden Flüssigkeit ausgelaufen war, hatte man zunächst versäumt, die Stelle zu sichern."],
-          ["Hauptteil 2: Hergang", "Wie genau und warum lief das Ereignis ab? (Präteritum)", "Als [Person] den Raum betrat, rutschte sie auf dem nassen Boden aus und stürzte auf das rechte Handgelenk."],
-          ["Schluss: Folgen", "Welche Folgen hatte der Vorfall? Was wurde veranlasst?", "Die anwesende Lehrkraft leistete sofort Erste Hilfe, kühlte das Handgelenk und verständigte das Sekretariat."]
+          ["Einleitung (1–2 Sätze)", "Wann? Wo? Wer? Was?", "Am [Datum] passierte gegen [Uhrzeit] Uhr in [Ort] ein Unfall, bei dem [Person] verletzt wurde."],
+          ["Hauptteil 1: Vorgeschichte", "Was war schon vorher passiert? (mit hatte / war)", "Zuvor war auf dem Boden Wasser ausgelaufen, das noch nicht aufgewischt worden war."],
+          ["Hauptteil 2: Verlauf", "Wie genau und warum passierte es? (1. Vergangenheit)", "Als [Person] den Raum betrat, übersah sie die nasse Stelle, rutschte aus und fiel auf den rechten Arm."],
+          ["Schluss: Folgen & Hilfe", "Welche Folgen gab es? Was wurde getan?", "Die Lehrkraft leistete sofort Erste Hilfe, kühlte den Arm und informierte das Sekretariat."]
         ]
       },
       styleComparisons: [
         {
-          aspect: "Erzählung (subjektiv) vs. Sachbericht (objektiv im Präteritum)",
+          aspect: "Spannende Erzählung vs. Sachlicher Unfallbericht",
           weak: "Gestern ist etwas total Schreckliches passiert! Lukas lief durch den Flur und auf einmal lag er am Boden und schrie: „Au, mein Arm tut so weh!“ Wir hatten alle voll den Schock.",
-          strong: "Am 18. November stürzte der Schüler Lukas M. gegen 09:15 Uhr auf dem Schulflur. Da er auf dem nassen Boden das Gleichgewicht verlor, fiel er auf den rechten Arm und klagte anschließend über starke Schmerzen. Die Aufsicht führende Lehrkraft verständigte umgehend den Rettungsdienst.",
-          reason: "Der Bericht verzichtet auf Ausrufe, Gefühle und wörtliche Rede. Er nutzt das Präteritum und gibt Schmerzäußerungen indirekt und sachlich wieder („klagte über starke Schmerzen“)."
+          strong: "Am 18. November stürzte der Schüler Lukas M. gegen 09:15 Uhr auf dem Schulflur. Da er auf dem nassen Boden ausrutschte, fiel er auf den rechten Arm und klagte danach über starke Schmerzen. Die Lehrkraft verständigte sofort den Rettungsdienst.",
+          reason: "Ein Bericht informiert sachlich über Fakten: Er nutzt die 1. Vergangenheit (stürzte, fiel, verständigte) und verzichtet auf Ausrufe, Gefühle und wörtliche Rede."
         }
       ],
       checklist: [
-        "Beantwortet die Einleitung sofort Wann, Wo, Wer und Was?",
-        "Ist der gesamte Bericht im Präteritum (und Vorzeitiges im Plusquamperfekt) verfasst?",
-        "Stimmt die zeitliche Reihenfolge der Ereignisse (Chronologie)?",
-        "Wurden alle Gefühlsausdrücke („zum Glück“, „schrecklich“, „plötzlich“) und wörtliche Rede gestrichen?",
-        "Sind am Schluss die Folgen und Maßnahmen sachlich benannt?"
+        "Nennt der erste Satz sofort Wann, Wo, Wer und Was?",
+        "Steht der Bericht in der 1. Vergangenheit (Präteritum)?",
+        "Werden die Ereignisse in der richtigen zeitlichen Reihenfolge geschildert?",
+        "Hast du alle Gefühlswörter („plötzlich“, „schrecklich“, „zum Glück“) und wörtliche Rede weggelassen?",
+        "Stehen am Schluss die Folgen und die geleistete Hilfe?"
       ]
     },
 
@@ -163,44 +163,43 @@ window.SK_DATA.modules.aufsatztrainer = {
       level: 2,
       tracks: ["AVDual", "VABO", "2BFS"],
       context: "all",
-      badgeTrack: "AVDual & 2BFS • Berufsorientierung",
-      title: "4. Bewerbungsanschreiben (Ausbildung & Praktikum)",
-      examRelevance: "Prüfungs- und Praxisformat in AVDual, VABO und 2BFS: Sich normgerecht (DIN 5008), konkret begründet und sprachlich fehlerfrei bewerben.",
+      badgeTrack: "AVDual & 2BFS • Bewerbung",
+      title: "4. Bewerbungsanschreiben (für Praktikum und Ausbildung)",
+      examRelevance: "Sich überzeugend, höflich und fehlerfrei um einen Praktikums- oder Ausbildungsplatz bewerben.",
       profile: {
-        tempus: "Präsens (für aktuelle Stärken/Schulbesuch) & Perfekt/Präteritum (für bisherige Praktika und Erfahrungen)",
-        stil: "Höflich, selbstbewusst, konkret begründend, fehlerfreie Rechtschreibung und Zeichensetzung",
-        umfang: "Maximal 1 DIN-A4-Seite (Absender, Empfänger, Ort/Datum, Betreff, Anrede, 4 Absätze, Gruß, Anlagen)"
+        tempus: "Gegenwart (Präsens: aktuelle Schule & Stärken) und Vergangenheit (Perfekt/Präteritum: bisherige Praktika)",
+        stil: "Höflich, sachlich und selbstbewusst; fehlerfreie Rechtschreibung",
+        umfang: "Höchstens 1 DIN-A4-Seite mit Absender, Adresse des Betriebs, Datum, Betreff, Anrede, 4 Absätzen, Gruß und Anlagen"
       },
       rules: [
-        "Vermeide Floskeln wie „Hiermit bewerbe ich mich...“ – starte direkt mit deiner Motivation, einem Praxisbezug oder einem Telefonat.",
-        "Jede genannte Stärke (z. B. Teamfähigkeit, Zuverlässigkeit, Sorgfalt) muss mit einem konkreten Beispiel aus Unterricht, Praktikum oder Alltag belegt werden!",
-        "Stelle einen klaren Bezug zum angestrebten Beruf und zum konkreten Betrieb her.",
-        "Schließe im Schlusssatz aktiv und im Indikativ („Über eine Einladung zu einem persönlichen Gespräch freue ich mich.“ statt „würde ich mich freuen“)."
+        "Beginne den ersten Satz nicht langweilig mit „Hiermit bewerbe ich mich...“, sondern erkläre direkt, warum dich dieser Beruf und dieser Betrieb interessieren.",
+        "Nenne nicht nur Stärken (wie „Ich bin teamfähig und pünktlich“), sondern beweise jede Stärke mit einem kurzen Beispiel aus der Schule, einem Praktikum oder einem Hobby!",
+        "Schreibe im letzten Satz selbstbewusst „Über eine Einladung zu einem persönlichen Gespräch freue ich mich.“ (ohne „würde“!)."
       ],
       structureTable: {
-        headers: ["Absatz im Anschreiben", "Inhaltliche Leitfrage", "Formulierungshilfen"],
+        headers: ["Absatz", "Was steht darin?", "Formulierungshilfen"],
         rows: [
-          ["Betreffzeile", "Worum bewirbst du dich genau?", "Bewerbung um einen Ausbildungsplatz als ... ab September 2027"],
-          ["1. Einleitung (Motivation)", "Warum dieser Beruf und dieser Betrieb?", "Bei meinem zweiwöchigen Praktikum in Ihrem Betrieb habe ich erfahren, wie abwechslungsreich die Arbeit im Team ist. Daher bewerbe ich mich bei Ihnen um..."],
-          ["2. Schule & Erfahrung", "Was bringst du aus Schule und Praxis mit?", "Derzeit besuche ich die [Bildungsgang] an der Mathilde-Weber-Schule in Tübingen und werde im Juli meinen Abschluss erwerben. In den Praxisprojekten konnte ich bereits ..."],
-          ["3. Stärken mit Beleg", "Welche Stärken zeichnen dich aus (mit Beweis)?", "Sorgfalt und Verantwortungsbewusstsein stellte ich während meines Praktikums unter Beweis, als ich ... eigenständig vorbereitete."],
-          ["4. Schluss & Gespräch", "Einladung & Probearbeiten anbieten", "Gerne überzeuge ich Sie bei einem persönlichen Gespräch oder einem Probearbeitstag. Über Ihre Einladung freue ich mich."]
+          ["Betreffzeile", "Um welche Stelle bewirbst du dich?", "Bewerbung um einen Ausbildungsplatz als ... ab September 2027"],
+          ["1. Einleitung", "Warum interessiert dich genau dieser Beruf / Betrieb?", "Bei meinem Praktikum im Frühjahr habe ich gemerkt, wie viel Freude mir die Arbeit in diesem Bereich macht. Sehr gerne möchte ich meine Ausbildung in Ihrem Betrieb beginnen."],
+          ["2. Schule & Praxis", "Welche Schule besuchst du und was hast du schon gelernt?", "Zurzeit besuche ich die [Klasse/Schulart] an der Mathilde-Weber-Schule in Tübingen und mache im Sommer meinen Abschluss. Im Praxisunterricht konnte ich bereits ..."],
+          ["3. Deine Stärken + Beispiel", "Was kannst du gut und wo hast du das gezeigt?", "Zuverlässigkeit und Teamfähigkeit habe ich bei unserem Schulprojekt bewiesen, als wir gemeinsam ... vorbereitet haben."],
+          ["4. Schluss & Gruß", "Wunsch nach einem Gespräch oder Probearbeitstag", "Gerne stelle ich mich Ihnen in einem persönlichen Gespräch vor. Über Ihre Einladung freue ich mich.\nMit freundlichen Grüßen"]
         ]
       },
       styleComparisons: [
         {
-          aspect: "Stärken im Anschreiben: Bloße Aufzählung vs. Beleg durch Erfahrung",
+          aspect: "Stärken in der Bewerbung: Bloßes Aufzählen vs. Überzeugendes Beispiel",
           weak: "Ich bin teamfähig, pünktlich, zuverlässig und arbeite gerne mit Menschen zusammen.",
-          strong: "Bei Gruppenprojekten im Schulalltag sowie während meines Praktikums habe ich gelernt, Aufgaben zuverlässig im Team abzustimmen und auch unter Zeitdruck sorgfältig zu arbeiten.",
-          reason: "Eigenschaften wirken in Bewerbungen erst glaubwürdig, wenn sie an einer konkreten Erfahrung veranschaulicht werden."
+          strong: "Im praktischen Unterricht arbeite ich zuverlässig im Team und achte auch dann auf saubere Ergebnisse, wenn einmal wenig Zeit ist.",
+          reason: "Ein konkretes Beispiel aus dem Unterricht oder Praktikum überzeugt Betriebe viel mehr als eine bloße Liste von Adjektiven."
         }
       ],
       checklist: [
-        "Sind Absender, Empfängeradresse, aktuelles Datum und Betreffzeile vollständig?",
-        "Wird eine konkrete Ansprechperson in der Anrede genannt?",
-        "Wird deutlich, warum du genau diesen Beruf und diesen Betrieb gewählt hast?",
-        "Sind deine Stärken mit konkreten Beispielen aus Schule oder Praktikum belegt?",
-        "Endet das Anschreiben im Indikativ („freue ich mich“) und mit dem Hinweis „Anlagen“?"
+        "Stehen oben deine eigene Adresse, die Adresse des Betriebs, das aktuelle Datum und die Betreffzeile?",
+        "Sprichst du die Kontaktperson in der Anrede mit Namen an („Sehr geehrte Frau ...“)?",
+        "Wird klar, warum du dich für diesen Beruf und diesen Betrieb interessierst?",
+        "Hast du deine Stärken mit einem konkreten Beispiel aus Schule oder Praktikum belegt?",
+        "Steht ganz unten das Wort „Anlagen“ (für Lebenslauf und Zeugnisse)?"
       ]
     },
 

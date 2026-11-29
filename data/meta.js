@@ -14,7 +14,7 @@ window.SK_DATA.meta = {
       id: 1,
       short: "Stufe 1: Basis",
       name: "Stufe 1 – Basis",
-      description: "Grundlegende Wortarten, einfache Hauptsätze, sicherer Grundwortschatz und klare Satzstrukturen.",
+      description: "Einfache Erklärungen, Grundbausteine des Satzes und sichere Grundlagen für den Alltag und die Schule.",
       recommendedTracks: ["VABO", "AVDual"],
       badgeClass: "badge-level-1"
     },
@@ -22,7 +22,7 @@ window.SK_DATA.meta = {
       id: 2,
       short: "Stufe 2: Aufbau",
       name: "Stufe 2 – Aufbau",
-      description: "Satzglieder mit Proben bestimmen, Zeitformen und Kasus sicher anwenden, Nebensätze, Berichte, Bewerbung und Stellungnahme.",
+      description: "Satzglieder, Zeitformen und Fälle sicher anwenden, Nebensätze verbinden sowie Berichte, Bewerbungen und Stellungnahmen schreiben.",
       recommendedTracks: ["VABO", "AVDual", "2BFS"],
       badgeClass: "badge-level-2"
     },
@@ -30,7 +30,7 @@ window.SK_DATA.meta = {
       id: 3,
       short: "Stufe 3: Vertiefung",
       name: "Stufe 3 – Vertiefung",
-      description: "Komplexe Satzgefüge, Konjunktiv I/II, Passiv, Wortbildung verstehen, Sachtextanalyse, Textbeschreibung und Erörterung.",
+      description: "Satzgefüge, Passiv, indirekte Rede (Konjunktiv I), Bildungssprache sowie alle vier Aufgabentypen der 2BFS-Abschlussprüfung.",
       recommendedTracks: ["2BFS", "BG"],
       badgeClass: "badge-level-3"
     },
@@ -38,7 +38,7 @@ window.SK_DATA.meta = {
       id: 4,
       short: "Stufe 4: Experte",
       name: "Stufe 4 – Experte",
-      description: "Feinanalyse im topologischen Feldermodell, Nominal- vs. Verbalstil, Passiversatzformen, Operatoren AFB III, Interpretation und Materialgestütztes Schreiben.",
+      description: "Feinanalyse im Feldermodell, Nominal- und Verbalstil, Wissenschaftssprache und alle acht Aufgabenarten für das Deutsch-Abitur am BG.",
       recommendedTracks: ["BG"],
       badgeClass: "badge-level-4"
     }
