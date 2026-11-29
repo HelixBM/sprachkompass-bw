@@ -11,7 +11,7 @@ window.SK_DATA.modules.aufsatztrainer = {
   id: "aufsatztrainer",
   title: "Aufsatztrainer & Prüfungsformate (Baden-Württemberg)",
   kicker: "Säule 3 • Textarten, Grundregeln, Stil-Vergleiche & Checklisten",
-  description: "Statisches Nachschlage- und Trainingsmodul für alle relevanten Aufsatz- und Prüfungsformate am beruflichen Schulzentrum in Baden-Württemberg – abgestimmt auf VABO, AVDual (Hauptschulabschluss), 2BFS (Mittlerer Bildungsabschluss) und das Berufliche Gymnasium (SGG / EG).",
+  description: "Grundregeln, Baupläne, Stil-Gegenüberstellungen und Checklisten für die Textarten und Prüfungsformate im allgemeinbildenden Deutschunterricht.",
 
   genres: [
     /* ======================================================================
@@ -344,16 +344,16 @@ window.SK_DATA.modules.aufsatztrainer = {
     },
 
     /* ======================================================================
-       4. BG / Abitur BW – SGG & EG (Stufe 4)
+       4. BG / Abitur BW – EG, BTG & SG (Stufe 4)
        ====================================================================== */
     {
       id: "bg-interpretation-eroerterung",
       level: 4,
       tracks: ["BG"],
       context: "all",
-      badgeTrack: "BG (SGG / EG) • Abitur Baden-Württemberg",
+      badgeTrack: "BG (EG / BTG / SG) • Abitur BW",
       title: "8. Abiturformate: Literarische Interpretation / Werkvergleich & Analyse pragmatischer Texte",
-      examRelevance: "Schriftliche Abiturprüfung am Beruflichen Gymnasium (SGG / EG) in Baden-Württemberg: Tiefgehende werkimmanente Interpretation (bzw. Werkvergleich), Gedichtvergleich oder detaillierte Analyse und Erörterung eines komplexen pragmatischen Sachtextes.",
+      examRelevance: "Schriftliche Abiturprüfung am Beruflichen Gymnasium (EG, BTG, SG) in Baden-Württemberg: Tiefgehende werkimmanente Interpretation (bzw. Werkvergleich), Gedichtvergleich oder detaillierte Analyse und Erörterung eines komplexen pragmatischen Sachtextes.",
       profile: {
         tempus: "Präsens (Vorzeitigkeit im Perfekt); indirekte Rede strikt im Konjunktiv I (bzw. Konjunktiv II als Ersatzform)",
         stil: "Wissenschaftspropädeutisch, präzise Fachterminologie, hypotaktisch differenziert, analytisch-abwägend",
@@ -374,7 +374,7 @@ window.SK_DATA.modules.aufsatztrainer = {
       },
       styleComparisons: [
         {
-          aspect: "Erörterungs-Synthese auf Abiturniveau (SGG/EG)",
+          aspect: "Erörterungs-Synthese auf Abiturniveau (BG)",
           weak: "Zusammenfassend kann man sagen, dass es sowohl Vor- als auch Nachteile gibt und jeder selbst entscheiden muss, was er besser findet.",
           strong: "In der Gesamtschau erweist sich eine rein individuelle Verantwortungszuschreibung bei ernährungsbedingten Erkrankungen als unzureichend. Zwar bleibt die persönliche Ernährungskompetenz ein wichtiger Faktor, doch erst durch verbindliche Verhältnisprävention – etwa transparente Kennzeichnungen und gesunde Gemeinschaftsverpflegung – lassen sich gesundheitliche Ungleichheiten nachhaltig verringern.",
           reason: "Ein Abitur-Schluss darf niemals mit einer unverbindlichen Floskel („jeder muss selbst entscheiden“) enden, sondern muss eine differenzierte Synthese (z. B. Verhaltens- UND Verhältnisprävention) formulieren."

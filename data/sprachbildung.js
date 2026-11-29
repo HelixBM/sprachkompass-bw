@@ -82,7 +82,7 @@ window.SK_DATA.modules.wortbildung = {
       tracks: ["BG"],
       context: "all",
       title: "Wissenschaftssprachliche Wortbildung (Derivation) in Abiturtexten: Abstrakta & präzise Terminologie",
-      rule: "In wissenschaftspropädeutischen Texten (SGG / EG / BG) werden komplexe gesellschaftliche, psychologische und physiologische Prozesse durch abgeleitete Abstrakta auf -isierung, -ität, -ismus, -genese und -kompetenz ausgedrückt.",
+      rule: "In wissenschaftspropädeutischen Texten (BG: EG, BTG, SG) werden komplexe gesellschaftliche, naturwissenschaftliche und psychologische Prozesse durch abgeleitete Abstrakta auf -isierung, -ität, -ismus, -genese und -kompetenz ausgedrückt.",
       probe: "Dreischritt-Dekodierung im Abitur-Sachtext:\n1. Präfix abtrennen (Richtung/Verhältnis: ko-, sub-, trans-, auto-, hetero-)\n2. Wortstamm identifizieren (Kernbedeutung)\n3. Suffix bestimmen (-isierung = Prozess/Entwicklung; -ität = Eigenschaft/Zustand; -genese = Entstehung).",
       table: {
         headers: ["Wortbildungsmuster", "Bedeutungsfunktion", "Beispiele aus Pädagogik, Soziologie & Gesundheit", "Definition für Klausur & Abitur"],
@@ -197,7 +197,7 @@ window.SK_DATA.modules.wortbildung = {
       context: "pflege",
       type: "choice_task",
       title: "Wissenschaftliche Fachtermini im Abiturkontext präzise anwenden",
-      prompt: "In einer Klausur am Sozial- und Gesundheitswissenschaftlichen bzw. Ernährungswissenschaftlichen Gymnasium (SGG/EG) soll das Konzept von Aaron Antonovsky sowie die Eigenschaft fettlöslicher Vitamine (E, D, K, A) beschrieben werden. Welche Formulierung verwendet die Fachpräfixe und -suffixe vollkommen korrekt?",
+      prompt: "In einem Sachtext zur Gesundheits- und Ernährungswissenschaft werden das Konzept von Aaron Antonovsky sowie die Eigenschaft fettlöslicher Vitamine (E, D, K, A) beschrieben. Welche Formulierung verwendet die Fachpräfixe und -suffixe vollkommen korrekt?",
       hint: "Saluto-genese = Gesundheitsentstehung (vs. Patho-genese). Fettlöslich = lipophil / hydrophob (wasserabweisend).",
       options: [
         "Während die Salutogenese nach den Faktoren der Gesundheitsentstehung und -erhaltung fragt, sind die Vitamine E, D, K und A lipophil (bzw. hydrophob) und benötigen Nahrungsfette zur Resorption im Darm.",
@@ -465,7 +465,7 @@ window.SK_DATA.modules.konnektoren = {
       rule: "Mehrteilige (korrelative) Konnektoren strukturieren ganze Argumentationsabsätze in Erörterungen und Sachtextanalysen: Sie kündigen dem Leser bereits im ersten Teil an, dass ein zweiter Aspekt oder eine Einschränkung folgt.",
       probe: "Achte auf präzise Paarung:\n• sowohl ... als auch (Ergänzung)\n• nicht nur ..., sondern auch (Steigerung)\n• einerseits ..., andererseits (Abwägung Pro/Contra)\n• zwar ..., aber / jedoch (Einräumung mit anschließender Einschränkung)\n• je + Komparativ ..., desto/umso + Komparativ (proportionale Entwicklung)",
       table: {
-        headers: ["Mehrteiliger Konnektor", "Argumentative Funktion", "Mustersatz für Erörterung & Fachklausur (SGG / EG)"],
+        headers: ["Mehrteiliger Konnektor", "Argumentative Funktion", "Mustersatz für Erörterung & Sachtextanalyse (BG)"],
         rows: [
           ["zwar ..., aber / jedoch / dennoch", "Einräumung eines Gegenarguments mit sofortiger Entkräftung", "Zwar erfordert eine frische Zubereitung in Kitas einen höheren Personalaufwand, jedoch überwiegen langfristig die gesundheitlichen Vorteile für die Kinder."],
           ["einerseits ..., andererseits", "Gegenüberstellung zweier Perspektiven", "Einerseits entlastet digitale Pflegedokumentation das Personal zeitlich, andererseits setzt sie eine verlässliche technische Infrastruktur voraus."],

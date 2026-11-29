@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SprachKompass BW – Grammatik, Durchgängige Sprachbildung & Aufsatztrainer</title>
-  <meta name="description" content="Interaktiver Grammatik-, Fachsprachen- und Aufsatztrainer mit 4 Niveaustufen für berufliche Schulen in Baden-Württemberg (VABO, AVDual, 2BFS, BG).">
+  <title>SprachKompass – Mathilde-Weber-Schule</title>
+  <meta name="description" content="Grammatik-, Sprachbildungs- und Aufsatztrainer mit vier Niveaustufen für die Mathilde-Weber-Schule (VABO, AVDual, 2BFS, BG: EG, BTG, SG).">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -20,10 +20,9 @@
           <div>
             <div class="brand-title">
               <span>SprachKompass</span>
-              <span class="brand-badge">MWS</span>
             </div>
             <div class="brand-subtitle">
-              Mathilde-Weber-Schule • Deutsch & Sprachbildung
+              Mathilde-Weber-Schule
             </div>
           </div>
         </div>
@@ -34,14 +33,13 @@
       </nav>
 
       <div class="sidebar-footer">
-        <div><strong>Lernstand (LocalStorage)</strong></div>
-        <div>Offline und ohne Login im Browser gespeichert.</div>
+        <div class="sidebar-footer-title">Lernstand lokal gespeichert</div>
         <div class="sidebar-footer-actions">
-          <button type="button" class="btn btn-sm" id="sidebar-export-btn" style="flex:1; background:#1e293b; color:#e2e8f0; border-color:#334155;">
-            JSON-Export
+          <button type="button" class="btn-sidebar-action" id="sidebar-export-btn" title="Lernstand als Datei sichern">
+            Sichern
           </button>
-          <button type="button" class="btn btn-sm" id="sidebar-import-btn" style="flex:1; background:#1e293b; color:#e2e8f0; border-color:#334155;">
-            JSON-Import
+          <button type="button" class="btn-sidebar-action" id="sidebar-import-btn" title="Gesicherten Lernstand laden">
+            Laden
           </button>
           <input type="file" id="sidebar-import-input" accept=".json" style="display:none;">
         </div>
@@ -51,64 +49,58 @@
     <!-- Main Wrapper -->
     <div class="main-wrapper">
 
-      <!-- Sticky Topbar: Level Selector, Context Filter, Teacher Mode & Worksheet Generator -->
+      <!-- Sticky Topbar: Focused Student Controls + Teacher Switch -->
       <header class="topbar">
         <div class="topbar-row">
 
-          <!-- Neutral Proficiency Levels (Stufe 1-4) for Students -->
+          <!-- Proficiency Stages (Stufe 1-4; "Alle Stufen" only visible in Teacher Mode) -->
           <div class="level-selector" role="group" aria-label="Niveaustufe wählen">
-            <button type="button" class="level-btn active" data-level="all">
+            <button type="button" class="level-btn teacher-only-inline" data-level="all">
               Alle Stufen
             </button>
-            <button type="button" class="level-btn" data-level="1" title="Fundament & Orientierung">
+            <button type="button" class="level-btn active" data-level="1">
               <span class="level-dot"></span> Stufe 1: Basis
             </button>
-            <button type="button" class="level-btn" data-level="2" title="Sicherheit in Alltag & Beruf">
+            <button type="button" class="level-btn" data-level="2">
               <span class="level-dot"></span> Stufe 2: Aufbau
             </button>
-            <button type="button" class="level-btn" data-level="3" title="Bildungssprache & Mittlere Reife">
+            <button type="button" class="level-btn" data-level="3">
               <span class="level-dot"></span> Stufe 3: Vertiefung
             </button>
-            <button type="button" class="level-btn" data-level="4" title="Wissenschaftspropädeutik & Abitur">
+            <button type="button" class="level-btn" data-level="4">
               <span class="level-dot"></span> Stufe 4: Experte
             </button>
           </div>
 
-          <!-- Context Filter & Teacher / Worksheet Actions -->
+          <!-- Right Actions: Worksheet button is teacher-only; Lehrermodus toggle is subtle -->
           <div class="topbar-controls">
-            <select id="context-filter-select" class="control-select" aria-label="Fachkontext filtern">
-              <option value="all">Fachkontext: Alle (Alltag & Berufsfeld)</option>
-              <option value="alltag">Fachkontext: Alltag, Schule & Berufsorientierung</option>
-              <option value="pflege">Fachkontext: Gesundheit, Pflege, Ernährung & Soziales</option>
-            </select>
-
-            <button type="button" class="btn" id="btn-open-worksheet-modal" title="Arbeitsblatt- & PDF-Generator öffnen">
+            <button type="button" class="btn teacher-only-inline" id="btn-open-worksheet-modal" title="Arbeitsblatt- & PDF-Generator öffnen">
               Arbeitsblatt / PDF (<span id="worksheet-cart-count">0</span>)
             </button>
 
-            <button type="button" class="btn btn-teacher" id="btn-toggle-teacher" title="Lehrermodus für Bildungsgang-Filter, Tafelmodus und Lösungsansicht umschalten">
+            <button type="button" class="btn btn-teacher-toggle" id="btn-toggle-teacher" title="Ansicht für Lehrkräfte umschalten">
               Lehrermodus
             </button>
           </div>
         </div>
 
-        <!-- Collapsible Teacher Sub-Toolbar (visible when Teacher Mode is ON) -->
+        <!-- Collapsible Teacher Sub-Toolbar (strictly hidden in Student View) -->
         <div class="teacher-toolbar" id="teacher-toolbar">
           <div class="teacher-toolbar-group">
-            <span class="teacher-label">Bildungsgang-Filter (BW):</span>
-            <button type="button" class="track-pill active" data-track="all">Alle zeigen</button>
-            <button type="button" class="track-pill" data-track="VABO" title="Vorqualifizierungsjahr Arbeit/Beruf (Schwerpunkt Deutsch)">VABO</button>
-            <button type="button" class="track-pill" data-track="AVDual" title="Ausbildungsvorbereitung Dual (Hauptschulabschluss BW)">AVDual / HSA</button>
-            <button type="button" class="track-pill" data-track="2BFS" title="Zweijährige Berufsfachschule (Mittlere Reife BW, z. B. 2BFP / 2BFH)">2BFS (Mittlere Reife)</button>
-            <button type="button" class="track-pill" data-track="BG" title="Berufliches Gymnasium (Abitur BW, z. B. SGG / EG)">BG / Abitur (SGG / EG)</button>
+            <span class="teacher-label">Bildungsgang (MWS):</span>
+            <button type="button" class="track-pill active" data-track="all">Alle</button>
+            <button type="button" class="track-pill" data-track="VABO" title="Vorqualifizierungsjahr Arbeit/Beruf">VABO</button>
+            <button type="button" class="track-pill" data-track="AVDual" title="Ausbildungsvorbereitung Dual (Hauptschulabschluss)">AVDual</button>
+            <button type="button" class="track-pill" data-track="2BFS" title="Zweijährige Berufsfachschule (Pflege / Hauswirtschaft – Mittlere Reife)">2BFS</button>
+            <button type="button" class="track-pill" data-track="BG" title="Berufliches Gymnasium (EG, BTG, SG – Abitur)">BG (EG / BTG / SG)</button>
           </div>
 
           <div class="teacher-toolbar-group">
-            <button type="button" class="btn btn-sm" id="btn-toggle-presentation" title="Schrift und Kontrast für Smartboard / Beamer im Klassenzimmer vergrößern">
-              Tafel-/Beamer-Modus
+            <button type="button" class="btn btn-sm" id="btn-toggle-presentation" title="Große Schrift für Beamer und Smartboard">
+              Tafelmodus
             </button>
-            <button type="button" class="btn btn-sm" id="btn-toggle-all-solutions" title="Musterlösungen aller angezeigten Aufgaben sofort ein- oder ausblenden">
-              Alle Lösungen einblenden
+            <button type="button" class="btn btn-sm" id="btn-toggle-all-solutions" title="Musterlösungen aller angezeigten Aufgaben einblenden">
+              Alle Lösungen
             </button>
           </div>
         </div>
@@ -122,30 +114,29 @@
     </div>
   </div>
 
-  <!-- Worksheet / PDF Generator Modal -->
+  <!-- Worksheet / PDF Generator Modal (Teacher Tool) -->
   <div class="modal-backdrop" id="worksheet-modal" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <h2 id="ws-modal-title" style="font-size: 1.25rem; font-weight: 800;">Arbeitsblatt- & PDF-Generator (Unterricht & Selbstlernen)</h2>
+          <h2 id="ws-modal-title" style="font-size: 1.2rem; font-weight: 700;">Arbeitsblatt- & PDF-Generator</h2>
           <p style="font-size: 0.85rem; color: var(--text-secondary);">
-            Konfiguriere den Kopfbogen und wähle aus, ob ein separates Lösungsblatt für die Lehrkraft angehängt werden soll.
+            Kopfbogen anpassen und ausgewähltes Material als Schülerarbeitsblatt (optional mit Lösungsblatt) drucken.
           </p>
         </div>
         <button type="button" class="btn btn-sm" id="btn-close-ws-modal">Schließen</button>
       </div>
 
       <div class="modal-body">
-        <!-- Configuration Controls -->
         <div class="card" style="background: var(--bg-surface-alt); margin-bottom: 1.2rem; padding: 1rem;">
           <div class="grid-3" style="margin-bottom: 0.85rem;">
             <div>
-              <label for="ws-input-school" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Schule / Schulzentrum</label>
+              <label for="ws-input-school" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Schule</label>
               <input type="text" id="ws-input-school" class="exercise-input" style="width:100%;" value="Mathilde-Weber-Schule">
             </div>
             <div>
-              <label for="ws-input-track" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Bildungsgang / Fachbereich</label>
-              <input type="text" id="ws-input-track" class="exercise-input" style="width:100%;" value="Deutsch & Durchgängige Sprachbildung">
+              <label for="ws-input-track" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Bildungsgang / Klasse</label>
+              <input type="text" id="ws-input-track" class="exercise-input" style="width:100%;" value="Deutsch">
             </div>
             <div>
               <label for="ws-input-title" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">Titel des Arbeitsblatts</label>
@@ -153,24 +144,23 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.88rem; font-weight: 600;">
+          <div style="display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.88rem; font-weight: 500;">
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
-              <input type="checkbox" id="ws-cb-theory" checked> Erklärungen, Regeln & Tabellen einbinden
+              <input type="checkbox" id="ws-cb-theory" checked> Erklärungen & Tabellen
             </label>
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
-              <input type="checkbox" id="ws-cb-exercises" checked> Übungsaufgaben (mit Schreiblinien) einbinden
+              <input type="checkbox" id="ws-cb-exercises" checked> Übungsaufgaben
             </label>
             <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
-              <input type="checkbox" id="ws-cb-hints" checked> Tipps & Proben auf dem Schülerblatt anzeigen
+              <input type="checkbox" id="ws-cb-hints" checked> Tipps & Proben auf Schülerblatt
             </label>
-            <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer; color: var(--accent-teacher);">
-              <input type="checkbox" id="ws-cb-solutions" checked> Separates Lösungsblatt (Lehrkraft) anhängen
+            <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer; font-weight: 700;">
+              <input type="checkbox" id="ws-cb-solutions" checked> Separates Lösungsblatt anhängen
             </label>
           </div>
         </div>
 
-        <!-- Live Worksheet Preview -->
-        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem;">
+        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem;">
           Druckvorschau (DIN A4):
         </div>
         <div id="ws-preview-area" style="border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 1.5rem; background: #ffffff;">
@@ -180,27 +170,27 @@
 
       <div class="modal-footer">
         <button type="button" class="btn btn-sm" id="btn-ws-clear-cart">
-          Auswahl zurücksetzen
+          Auswahl leeren
         </button>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button type="button" class="btn" id="btn-ws-copy-all">
-            Als Text / Markdown (für Word & Moodle) kopieren
+            Als Text / Markdown kopieren
           </button>
           <button type="button" class="btn btn-primary" id="btn-ws-print">
-            Jetzt drucken / Als PDF speichern
+            Drucken / Als PDF speichern
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Dedicated Print Container (only visible during @media print) -->
+  <!-- Dedicated Print Container -->
   <div id="print-worksheet-container"></div>
 
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toast-container"></div>
 
-  <!-- Data & Application Scripts (Zero-Build, works via file://, GitHub Pages & School Server) -->
+  <!-- Data & Application Scripts -->
   <script src="data/meta.js"></script>
   <script src="data/grammatik.js"></script>
   <script src="data/feldermodell_satzbau.js"></script>
